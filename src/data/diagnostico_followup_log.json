@@ -108,5 +108,49 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU5Mjk1MDM4MTI1FQIAERgSMkNEOUJGNUIyNTFGMzg0MjZGAA==",
     "sentAt": "2026-11-28T12:33:47.908Z"
+  },
+  {
+    "ref": "AM-57",
+    "cnpj": "15769029000100",
+    "nome": "INSTITUTO MULHERES GUERREIRAS",
+    "phone": "5592991358461",
+    "simAtBrt": "28/11/2026, 08:51:52",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5MjkxMzU4NDYxFQIAERgSRkJGMDQ2RTVGREM5NDE1QkZEAA==",
+    "sentAt": "2026-11-28T20:27:24.615Z"
+  },
+  {
+    "ref": "AM-95",
+    "cnpj": "22407511000165",
+    "nome": "ASSOCIACAO COMUNIDADE SOLIDARIA",
+    "phone": "5597984086178",
+    "simAtBrt": "28/11/2026, 09:39:33",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5Nzg0MDg2MTc4FQIAERgSQ0FCMDRENkY0OUM0MDk5MTJBAA==",
+    "sentAt": "2026-11-28T20:27:34.034Z"
+  },
+  {
+    "ref": "AM-112",
+    "cnpj": "12284909000106",
+    "nome": "INSTITUTO IDE",
+    "phone": "5592999775537",
+    "simAtBrt": "28/11/2026, 09:51:52",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5Mjk5Nzc1NTM3FQIAERgSODk5MDUxNUJBMTA1MURBMkE1AA==",
+    "sentAt": "2026-11-28T20:27:45.838Z"
+  },
+  {
+    "ref": "AM-111",
+    "cnpj": "14656796000140",
+    "nome": "INSTITUTO BENFAZER - IBEN",
+    "phone": "5592991168557",
+    "simAtBrt": "28/11/2026, 11:41:39",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5MjkxMTY4NTU3FQIAERgSQUQwMjJFQ0Y4NDAyMTA5NTU3AA==",
+    "sentAt": "2026-11-28T20:27:58.570Z"
   }
 ]
