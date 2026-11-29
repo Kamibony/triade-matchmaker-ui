@@ -441,7 +441,10 @@ export const POST: RequestHandler = async ({ request }) => {
       uf,
       municipio,
       evaluation,
-      topEditais
+      opportunitiesSummary: {
+        count: topEditais.length,
+        abrangencias: [...new Set(topEditais.map((e) => e.abrangencia))]
+      }
     });
   } catch (err: any) {
     console.error('Erro em /api/diagnostico:', err);

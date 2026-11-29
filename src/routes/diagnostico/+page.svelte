@@ -483,55 +483,54 @@
         </div>
       </div>
 
-      <!-- TOP 3 EDITAIS COMPATÍVEIS -->
+      <!-- RADAR DE OPORTUNIDADES (CURADORIA EM REUNIÃO VIRTUAL) -->
+      {@const oppCount = result.opportunitiesSummary?.count ?? 0}
+      {@const oppAbrangencias = result.opportunitiesSummary?.abrangencias ?? []}
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
         <h2 class="text-lg font-bold text-slate-900">
-          Oportunidades Abertas no Nosso Radar ({result.topEditais.length})
+          Radar de Oportunidades da Tríade
         </h2>
         <p class="text-xs text-slate-500 mt-1">
-          Triagem inicial baseada no seu estado, tempo de CNPJ e áreas marcadas.
+          Triagem inicial baseada no seu estado, tempo de CNPJ, documentação e áreas de atuação.
         </p>
 
-        {#if result.topEditais.length > 0}
-          <div class="space-y-3 mt-4">
-            {#each result.topEditais as edital}
-              <div class="border border-slate-200 rounded-xl p-4 hover:border-teal-300 transition-colors">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <h3 class="text-sm font-bold text-slate-900 flex-1">{edital.titulo}</h3>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                    {edital.abrangencia}
-                  </span>
-                </div>
-                {#if edital.resumo}
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{edital.resumo}</p>
-                {/if}
-                <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-100 text-xs">
-                  <div class="flex flex-wrap gap-3 text-slate-700">
-                    <span><strong>Valor:</strong> {formatCurrency(edital.valor_maximo_reais)}</span>
-                    <span><strong>Prazo:</strong> {edital.prazo}</span>
-                  </div>
-                  {#if edital.url}
-                    <a
-                      href={edital.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-teal-700 font-semibold hover:underline"
-                    >
-                      Ver edital →
-                    </a>
-                  {/if}
-                </div>
-              </div>
-            {/each}
+        {#if oppCount > 0}
+          <div class="mt-4 bg-teal-50/70 border border-teal-200 rounded-xl p-5">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-teal-700 text-white">
+                {oppCount === 1
+                  ? '1 oportunidade aberta compatível identificada'
+                  : `${oppCount} oportunidades abertas compatíveis identificadas`}
+              </span>
+              {#each oppAbrangencias as abr}
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-teal-800 border border-teal-200">
+                  {abr}
+                </span>
+              {/each}
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed mt-2">
+              Já identificamos {oppCount === 1 ? 'uma chamada aberta' : `${oppCount} chamadas abertas`} com prazo hábil e aderência ao perfil da <strong>{result.razaoSocial || 'sua organização'}</strong>.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+              Para garantir o enquadramento técnico real (sem perder tempo escrevendo para editais fora do perfil), apresentamos os editais selecionados e o plano de submissão em uma <strong>reunião virtual rápida (20 min)</strong> com a equipe da Tríade.
+            </p>
           </div>
         {:else}
-          <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-600">
-            No momento não encontramos editais abertos com prazo suficiente para este perfil específico, mas sua organização já foi registrada para receber avisos assim que novas chamadas compatíveis abrirem.
+          <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-700 text-white mb-2">
+              Monitoramento prioritário ativado
+            </span>
+            <p class="text-sm text-slate-800 leading-relaxed mt-1">
+              No momento não há editais abertos com prazo hábil e encaixe ideal para este perfil específico — mas a <strong>{result.razaoSocial || 'sua organização'}</strong> já está no nosso <strong>monitoramento contínuo</strong> para ser avisada assim que surgir a próxima oportunidade compatível.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+              Se quiser, podemos agendar uma <strong>reunião virtual rápida (20 min)</strong> para revisar sua documentação e já deixar a organização pronta para a próxima abertura.
+            </p>
           </div>
         {/if}
 
         <p class="text-[11px] text-slate-500 mt-4 bg-slate-50 border border-slate-200 rounded-lg p-3">
-          <strong>Aviso importante:</strong> Esta triagem inicial é informativa e <strong>não substitui o parecer técnico de elegibilidade</strong> nem representa garantia de aprovação ou repasse de recursos. O enquadramento final depende sempre da leitura completa de cada edital.
+          <strong>Aviso importante:</strong> Esta triagem inicial é informativa e <strong>não substitui o parecer técnico de elegibilidade</strong> nem representa garantia de aprovação ou repasse de recursos. O enquadramento final depende sempre da análise técnica completa de cada edital.
         </p>
       </div>
 
@@ -546,10 +545,10 @@
         </button>
 
         <a
-          href={`mailto:${LGPD_PRIVACY_EMAIL}?subject=${encodeURIComponent(`Autodiagnóstico Tríade — ${result.razaoSocial} (${ev.tier} / ${ev.score} pts)`)}&body=${encodeURIComponent(`Olá, equipe da Tríade!\n\nAcabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com resultado ${ev.score}/100 (${ev.tier} — ${ev.tierLabel}), e gostaríamos de conversar sobre oportunidades de captação.`)}`}
+          href={`mailto:${LGPD_PRIVACY_EMAIL}?subject=${encodeURIComponent(`Reunião Virtual — Autodiagnóstico Tríade (${result.razaoSocial} • ${ev.tier} / ${ev.score} pts)`)}&body=${encodeURIComponent(`Olá, equipe da Tríade!\n\nAcabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com índice de prontidão documental ${ev.score}/100 (${ev.tier} — ${ev.tierLabel}), e gostaríamos de agendar uma reunião virtual de 20 minutos para conhecer as oportunidades compatíveis e próximos passos.`)}`}
           class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800 shadow-sm"
         >
-          Quero conversar com a equipe Tríade →
+          Agendar reunião virtual (20 min) com a Tríade →
         </a>
       </div>
     {:else}
@@ -562,7 +561,7 @@
           Sua organização está pronta para captar recursos em editais?
         </h1>
         <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-          Responda a {totalBlocks} blocos rápidos para receber na hora o <strong>Índice de Prontidão Documental (0 a 100)</strong>, um checklist do que falta regularizar e até <strong>3 editais abertos compatíveis</strong> com a sua organização — sem compromisso e sem promessa de aprovação.
+          Responda a {totalBlocks} blocos rápidos para receber na hora o <strong>Índice de Prontidão Documental (0 a 100)</strong>, um checklist do que falta regularizar e verificar se já existem <strong>oportunidades abertas compatíveis</strong> no nosso radar (ou ativar o monitoramento para a próxima chamada) — sem compromisso e sem promessa de aprovação.
         </p>
       </div>
 
