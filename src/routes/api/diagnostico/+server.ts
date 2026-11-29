@@ -4,6 +4,7 @@ import { google } from 'googleapis';
 import type { RequestHandler } from './$types';
 import { calculateMatches } from '../../../lib/matcher';
 import editaisData from '../../../data/editais_prosas.json';
+import { normalizeBrazilPhone, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
 import {
   AREAS_ATUACAO_OPTIONS,
   LGPD_CONSENT_VERSION,
@@ -432,10 +433,79 @@ export const POST: RequestHandler = async ({ request }) => {
       sheetNote = 'Diagnóstico gerado com sucesso; gravação em nuvem será sincronizada posteriormente.';
     }
 
+    // Notificação automática para o WhatsApp comercial da Tríade / Maria Angela (+55 83 99146-2510)
+    const angelaPhone = (env.ANGELA_ALERT_WHATSAPP || process.env.ANGELA_ALERT_WHATSAPP || '5583991462510').trim();
+    const disableAlert = (env.DISABLE_ANGELA_DIAGNOSTICO_ALERT || '').toLowerCase() === 'true';
+    let angelaAlertSent = false;
+
+    if (angelaPhone && !disableAlert) {
+      try {
+        const oscWaDigits = normalizeBrazilPhone(contatoWhatsapp) || contatoWhatsapp.replace(/\D/g, '');
+        const waLink = oscWaDigits ? `https://wa.me/${oscWaDigits}` : contatoWhatsapp || 'Telefone não informado';
+        const oppText =
+          topEditais.length > 0
+            ? `${topEditais.length} ${topEditais.length === 1 ? 'edital compatível' : 'editais compatíveis'} no radar`
+            : 'em monitoramento prioritário';
+
+        const alertLines = [
+          '🔔 *Novo Autodiagnóstico Concluído!*',
+          '',
+          `*OSC:* ${razaoSocial} (${municipio ? `${municipio}/` : ''}${uf})`,
+          `*Prontidão Documental:* ${evaluation.score}/100 (${evaluation.tier}) • ${oppText}`,
+          `*Contato:* ${contatoNome}${contatoEmail ? ` (${contatoEmail})` : ''}`,
+          necessidadePrincipal ? `*Necessidade:* ${necessidadePrincipal}` : null,
+          '',
+          '👉 *Entrar em contato para agendar reunião virtual (20 min):*',
+          waLink,
+          '',
+          '📋 Todos os detalhes (documentação e editais sugeridos) já estão salvos na planilha *OSCs_Qualificadas* no Google Drive — para conferir os detalhes e preparar a abordagem, pergunte ao *Claude*!'
+        ].filter((l) => l !== null);
+
+        const alertText = alertLines.join('\n');
+        const freeSend = await sendWhatsAppText(angelaPhone, alertText, {
+          simulateTypingMs: 0,
+          bypassOptOutCheck: true,
+          validateBeforeSend: false
+        });
+
+        if (freeSend.ok && !freeSend.simulated) {
+          angelaAlertSent = true;
+        } else {
+          // Fallback opcional via template UTILITY aprovado (funciona 24/7 fora da janela de 24h)
+          const alertTemplateName = (
+            env.WHATSAPP_ALERT_TEMPLATE_NAME ||
+            process.env.WHATSAPP_ALERT_TEMPLATE_NAME ||
+            ''
+          ).trim();
+          if (alertTemplateName) {
+            const tplSend = await sendWhatsAppText(angelaPhone, alertText, {
+              simulateTypingMs: 0,
+              bypassOptOutCheck: true,
+              validateBeforeSend: false,
+              metaTemplate: {
+                name: alertTemplateName,
+                languageCode: 'pt_BR',
+                bodyParameters: [
+                  `${razaoSocial} (${municipio ? `${municipio}/` : ''}${uf})`.slice(0, 120),
+                  `${evaluation.score}/100 (${evaluation.tier}) — ${oppText}`,
+                  `${contatoNome} (${waLink})`,
+                  'Planilha OSCs_Qualificadas no Google Drive (pergunte ao Claude)'
+                ]
+              }
+            });
+            angelaAlertSent = Boolean(tplSend.ok && !tplSend.simulated);
+          }
+        }
+      } catch (alertErr: any) {
+        console.warn('[diagnostico] Falha ao enviar alerta WhatsApp para Angela:', alertErr?.message || alertErr);
+      }
+    }
+
     return json({
       ok: true,
       savedToSheet,
       sheetNote,
+      angelaAlertSent,
       cnpj: formattedCnpj,
       razaoSocial,
       uf,
