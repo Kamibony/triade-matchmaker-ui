@@ -445,7 +445,7 @@ export function buildDiagnosticoLinkReplyMessage(
   return (
     `Prontinho! Aqui está o acesso gratuito do diagnóstico ${orgArt} ${orgName} (já preenchido):\n\n` +
     `${url}\n\n` +
-    `É só abrir pelo celular — leva cerca de 3 minutos e você já recebe na hora o índice de prontidão documental (0 a 100), o checklist e o panorama de oportunidades abertas (ou monitoramento prioritário para a próxima chamada).`
+    `É só abrir pelo celular — leva cerca de 3 minutos e você já recebe na hora o índice de prontidão documental (0 a 100), o checklist e a indicação de até 3 editais abertos compatíveis (quando disponíveis no momento, ou monitoramento prioritário para a próxima oportunidade).`
   );
 }
 

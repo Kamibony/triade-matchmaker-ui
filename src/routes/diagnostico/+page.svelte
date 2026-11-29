@@ -561,7 +561,7 @@
           Sua organização está pronta para captar recursos em editais?
         </h1>
         <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-          Responda a {totalBlocks} blocos rápidos para receber na hora o <strong>Índice de Prontidão Documental (0 a 100)</strong>, um checklist do que falta regularizar e verificar se já existem <strong>oportunidades abertas compatíveis</strong> no nosso radar (ou ativar o monitoramento para a próxima chamada) — sem compromisso e sem promessa de aprovação.
+          Responda a {totalBlocks} blocos rápidos para receber na hora o <strong>Índice de Prontidão Documental (0 a 100)</strong>, um checklist do que falta regularizar e descobrir até <strong>3 editais abertos compatíveis</strong> (quando disponíveis no momento — ou ativar o monitoramento prioritário para a próxima oportunidade) — sem compromisso e sem promessa de aprovação.
         </p>
       </div>
 
