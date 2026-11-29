@@ -87,10 +87,21 @@ function isEditalSuitableForNgos(edital: any): boolean {
     'bolsa ', 'bolsas ', 'pos-graduacao', 'iniciacao cientifica', 'pibex',
     'produtividade em pesquisa', 'catedra', 'subvencao economica',
     'inovacao para a industria', 'eficiencia energetica', 'pee/aneel',
-    'cpp 001/', 'cpp 002/'
+    'cpp 001/', 'cpp 002/',
+    // Formulários corporativos genéricos de patrocínio (não são editais estruturados)
+    'selecao da havan', 'patrocinios, projetos e doacoes', 'patrocinios claro',
+    'solicitacao de patrocinio', 'pedido de patrocinio',
+    // Chamadas universitárias sem repasse financeiro
+    'sem onus para a universidade', 'sem onus para a uems', 'incubadora ',
+    // Fundos internacionais sem elegibilidade confirmada no Brasil
+    'girls opportunity alliance'
   ];
   if (nonNgoPatterns.some((p) => nomeNorm.includes(p))) return false;
-  if (resumoNorm.includes('exclusivamente para pessoas fisicas') || resumoNorm.includes('empresas juniores')) {
+  if (
+    resumoNorm.includes('exclusivamente para pessoas fisicas') ||
+    resumoNorm.includes('empresas juniores') ||
+    resumoNorm.includes('empresa junior')
+  ) {
     return false;
   }
   return true;
@@ -107,8 +118,9 @@ function findTop3OpenEditais(params: {
   areas: string[];
   necessidade_principal: string;
 }) {
+  // Mínimo de 21 dias até a data de encerramento para haver tempo hábil de elaboração do projeto
   const now = new Date();
-  now.setDate(now.getDate() + 5);
+  now.setDate(now.getDate() + 21);
   const parts = new Intl.DateTimeFormat('pt-BR', {
     timeZone: 'America/Sao_Paulo',
     year: 'numeric',
@@ -132,9 +144,13 @@ function findTop3OpenEditais(params: {
     foco_atividades: `${areaKeywords.join(' ')} ${params.necessidade_principal} ${params.cnae_principal}`
   };
 
+  const hasCultureArea =
+    params.areas.some((a) => normalizeText(a).includes('cultura') || normalizeText(a).includes('esporte')) ||
+    /\b(cultura|audiovisual|cinema|arte|teatro|musica)\b/.test(normalizeText(params.necessidade_principal));
+
   const contextTokens = [
     ...new Set(
-      normalizeText(`${params.nome} ${areaKeywords.join(' ')} ${params.necessidade_principal} ${params.cnae_principal}`)
+      normalizeText(`${areaKeywords.join(' ')} ${params.necessidade_principal}`)
         .split(/[\s,.;:()/-]+/)
         .filter((w) => w.length > 3 && !PORTUGUESE_STOPWORDS.has(w))
     )
@@ -149,22 +165,43 @@ function findTop3OpenEditais(params: {
     const prazo = String(
       edital.deep_metadata.prazo_de_inscricao || edital.attributes?.data_fim || ''
     ).trim();
-    if (prazo && prazo.toLowerCase() !== 'não informado' && /^\d{4}-\d{2}-\d{2}/.test(prazo)) {
-      if (prazo.slice(0, 10) < threshold) continue;
+    const hasExplicitDate = Boolean(prazo && prazo.toLowerCase() !== 'não informado' && /^\d{4}-\d{2}-\d{2}/.test(prazo));
+    if (hasExplicitDate && prazo.slice(0, 10) < threshold) {
+      continue;
     }
 
     const matchResult = calculateMatches(edital.deep_metadata, [oscProfile]);
     if (!matchResult.length || !matchResult[0].eligibility.isEligible) continue;
 
     const temasNorm = normalizeText((edital.deep_metadata.temas_principais || []).join(' '));
+    const nomeEditalNorm = normalizeText(edital.attributes?.nome || '');
     const resumoNorm = normalizeText(`${edital.attributes?.nome || ''} ${edital.deep_metadata.resumo_objetivo || ''}`);
-    const nacional = !!edital.deep_metadata.criterios_eliminatorios.abrangencia_nacional;
 
-    let score = nacional ? 10 : 35; // Regional grants have lower competition
+    // Evita recomendar editais estritamente audiovisuais/cinema para OSCs que não atuam em Cultura
+    const isAudiovisualOnly = /\b(audiovisual|cinema|curta-metragem|longa-metragem|documentario)\b/.test(
+      `${nomeEditalNorm} ${temasNorm}`
+    );
+    if (isAudiovisualOnly && !hasCultureArea) continue;
+
+    let themeScore = 0;
+    let themeHits = 0;
     for (const token of contextTokens) {
-      if (temasNorm.includes(token)) score += 30;
-      else if (resumoNorm.includes(token)) score += 12;
+      if (temasNorm.includes(token)) {
+        themeScore += 30;
+        themeHits++;
+      } else if (resumoNorm.includes(token)) {
+        themeScore += 12;
+        themeHits++;
+      }
     }
+
+    // Exige aderência temática mínima real (evita recomendações apenas por coincidência de cidade/UF)
+    if (contextTokens.length > 0 && themeHits === 0) continue;
+
+    const nacional = !!edital.deep_metadata.criterios_eliminatorios.abrangencia_nacional;
+    const regionalBonus = nacional ? 10 : 30;
+    const deadlineBonus = hasExplicitDate ? 15 : 0; // Prioriza chamadas abertas datadas sobre fluxo contínuo genérico
+    const score = regionalBonus + deadlineBonus + themeScore;
 
     const rawValor = edital.deep_metadata.financeiro?.valor_maximo_ou_global_reais;
     const valor =
@@ -177,7 +214,7 @@ function findTop3OpenEditais(params: {
     ranked.push({
       edital,
       score,
-      prazo: prazo || 'Fluxo contínuo / verificar edital',
+      prazo: hasExplicitDate ? prazo.slice(0, 10) : 'Fluxo contínuo / verificar edital',
       valor,
       nacional
     });

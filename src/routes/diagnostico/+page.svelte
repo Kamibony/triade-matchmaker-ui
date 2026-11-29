@@ -397,7 +397,7 @@
             </div>
             <div class="bg-white/10 backdrop-blur rounded-2xl px-5 py-3 text-center border border-white/20">
               <div class="text-3xl sm:text-4xl font-extrabold leading-none">{ev.score}</div>
-              <div class="text-[11px] text-teal-100 mt-1">de 100 pontos</div>
+              <div class="text-[11px] text-teal-100 mt-1">de 100 • Prontidão Documental</div>
             </div>
           </div>
         </div>
@@ -413,6 +413,9 @@
           </div>
 
           <p class="text-sm text-slate-700 leading-relaxed">{ev.tierDescription}</p>
+          <p class="text-xs text-slate-500 mt-2">
+            <strong>Índice autodeclarado:</strong> esta pontuação mede a organização documental informada (não representa chance de aprovação em editais; certidões e CAUC são conferidos na etapa técnica).
+          </p>
 
           {#if ev.travasPendentes.length > 0}
             <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4">
