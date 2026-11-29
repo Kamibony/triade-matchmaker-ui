@@ -544,12 +544,22 @@
           ← Avaliar outro CNPJ
         </button>
 
-        <a
-          href={`mailto:${LGPD_PRIVACY_EMAIL}?subject=${encodeURIComponent(`Reunião Virtual — Autodiagnóstico Tríade (${result.razaoSocial} • ${ev.tier} / ${ev.score} pts)`)}&body=${encodeURIComponent(`Olá, equipe da Tríade!\n\nAcabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com índice de prontidão documental ${ev.score}/100 (${ev.tier} — ${ev.tierLabel}), e gostaríamos de agendar uma reunião virtual de 20 minutos para conhecer as oportunidades compatíveis e próximos passos.`)}`}
-          class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold hover:bg-teal-800 shadow-sm"
-        >
-          Agendar reunião virtual (20 min) com a Tríade →
-        </a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href={`mailto:${LGPD_PRIVACY_EMAIL}?subject=${encodeURIComponent(`Reunião Virtual — Autodiagnóstico Tríade (${result.razaoSocial} • ${ev.tier} / ${ev.score} pts)`)}&body=${encodeURIComponent(`Olá, equipe da Tríade!\n\nAcabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com índice de prontidão documental ${ev.score}/100 (${ev.tier} — ${ev.tierLabel}), e gostaríamos de agendar uma reunião virtual de 20 minutos para conhecer as oportunidades compatíveis e próximos passos.`)}`}
+            class="px-4 py-2.5 rounded-xl border border-teal-700 bg-white text-teal-800 text-sm font-bold hover:bg-teal-50"
+          >
+            Agendar por E-mail
+          </a>
+          <a
+            href={`https://wa.me/5583991462510?text=${encodeURIComponent(`Olá, Maria Angela! Acabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com índice de prontidão documental ${ev.score}/100 (${ev.tier}), e gostaríamos de agendar uma reunião virtual de 20 minutos para conhecer as oportunidades compatíveis.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm"
+          >
+            Agendar pelo WhatsApp da Tríade →
+          </a>
+        </div>
       </div>
     {:else}
       <!-- INTRO -->

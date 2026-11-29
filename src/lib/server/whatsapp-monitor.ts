@@ -4,7 +4,7 @@ import { google } from 'googleapis';
 const DEFAULT_MONITOR_SHEET_ID = '1okK96biPmEpSwxFYFakvjfdfaFJ6tM5DKE9A_64DMAU';
 
 export interface WhatsAppMonitorEvent {
-  eventType: 'ignored' | 'analyzed_only' | 'auto_replied' | 'opt_out' | 'error';
+  eventType: 'ignored' | 'analyzed_only' | 'auto_replied' | 'processed' | 'manual_reply' | 'opt_out' | 'error';
   isSimulator?: boolean;
   phone?: string | null;
   orgNome?: string | null;
@@ -110,8 +110,8 @@ export async function logWhatsAppWebhookEvent(event: WhatsAppMonitorEvent): Prom
             event.editalId ? String(event.editalId) : '',
             event.intent || '',
             event.crmStatus || '',
-            (event.incomingText || '').slice(0, 500),
-            (event.replyMessage || '').slice(0, 500),
+            (event.incomingText || '').slice(0, 1200),
+            (event.replyMessage || '').slice(0, 800),
             event.detail || ''
           ]
         ]

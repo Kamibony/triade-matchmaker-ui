@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { env } from '$env/dynamic/private';
-import { normalizeBrazilPhone, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
+import { normalizeBrazilPhone, resolveGatewayConfig, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
 import { logWhatsAppWebhookEvent, upsertFavorableContactToSheet } from '$lib/server/whatsapp-monitor';
 import { detectOptOutCommand, isPhoneOptedOut, recordOptOutPhone } from '$lib/server/whatsapp-optout';
 import dailyLeadsData from '../../../../data/daily_outbound_leads.json';
@@ -229,6 +229,8 @@ function extractIncomingPayload(body: any): {
   senderName?: string;
   mediaType?: ExtractedMediaType;
   sharedContacts?: SharedContactInfo[];
+  metaMediaId?: string;
+  metaMimeType?: string;
 } {
   // 1. Direct / UI Simulator payload (only when explicit incomingText is provided)
   if (body?.incomingText) {
@@ -430,12 +432,16 @@ function extractIncomingPayload(body: any): {
       msg.document?.caption ||
       null;
     let mediaType: ExtractedMediaType = text ? 'text' : null;
+    let metaMediaId: string | undefined;
+    let metaMimeType: string | undefined;
     if (contactSummary) {
       text = contactSummary;
       mediaType = 'contact';
-    } else if (!text && msg.type === 'audio') {
-      text = '[Áudio recebido — ouvir no WhatsApp]';
+    } else if (!text && (msg.type === 'audio' || msg.audio?.id)) {
+      text = '[Áudio recebido — transcrição pendente]';
       mediaType = 'audio';
+      metaMediaId = msg.audio?.id ? String(msg.audio.id) : undefined;
+      metaMimeType = msg.audio?.mime_type ? String(msg.audio.mime_type) : 'audio/ogg';
     }
     return {
       senderPhone: msg.from,
@@ -444,7 +450,9 @@ function extractIncomingPayload(body: any): {
       fromMe: false,
       senderName: metaChange.contacts?.[0]?.profile?.name,
       mediaType,
-      sharedContacts: sharedContacts.length ? sharedContacts : undefined
+      sharedContacts: sharedContacts.length ? sharedContacts : undefined,
+      metaMediaId,
+      metaMimeType
     };
   }
 
@@ -537,6 +545,53 @@ function parseGeminiJsonResponse(rawText: string): any {
   return JSON.parse(cleaned);
 }
 
+async function transcribeMetaWhatsAppAudio(mediaId: string, fallbackMimeType = 'audio/ogg'): Promise<string | null> {
+  try {
+    const { provider, apiUrl, apiToken } = resolveGatewayConfig();
+    const geminiKey = (env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '').trim();
+    if (provider !== 'meta' || !apiToken || !geminiKey) return null;
+
+    // 1. Resolve temporary download URL from Meta Graph API
+    const metaInfoRes = await fetch(`${apiUrl}/${encodeURIComponent(mediaId)}`, {
+      headers: { Authorization: `Bearer ${apiToken}` }
+    });
+    if (!metaInfoRes.ok) return null;
+    const metaInfo: any = await metaInfoRes.json().catch(() => null);
+    const downloadUrl = metaInfo?.url;
+    if (!downloadUrl) return null;
+
+    // 2. Download binary audio (limit 10MB)
+    const audioRes = await fetch(downloadUrl, {
+      headers: { Authorization: `Bearer ${apiToken}` }
+    });
+    if (!audioRes.ok) return null;
+    const buffer = Buffer.from(await audioRes.arrayBuffer());
+    if (!buffer.length || buffer.length > 10 * 1024 * 1024) return null;
+
+    const cleanMime = String(metaInfo?.mime_type || fallbackMimeType || 'audio/ogg').split(';')[0].trim();
+
+    // 3. Transcribe in PT-BR using Gemini 2.5 Flash
+    const genAI = new GoogleGenerativeAI(geminiKey);
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+    const result = await model.generateContent([
+      {
+        inlineData: {
+          mimeType: cleanMime,
+          data: buffer.toString('base64')
+        }
+      },
+      {
+        text: 'Transcreva fielmente este áudio em português do Brasil. Retorne apenas o texto falado, de forma limpa e direta, sem comentários extras.'
+      }
+    ]);
+    const transcript = result.response.text().trim();
+    return transcript || null;
+  } catch (err: any) {
+    console.warn('[whatsapp-webhook] Falha ao transcrever áudio Meta:', err?.message || err);
+    return null;
+  }
+}
+
 export async function POST({ request }) {
   let parsedBody: any = null;
   let senderPhone: string | null = null;
@@ -575,6 +630,16 @@ export async function POST({ request }) {
         rawChatId.includes('status@'))
     ) {
       return json({ ok: true, ignored: true, reason: 'Mensagem de grupo, canal ou status ignorada.' });
+    }
+
+    // Transcrição automática de áudios recebidos via Meta Cloud API
+    if (extracted.mediaType === 'audio' && extracted.metaMediaId) {
+      const transcript = await transcribeMetaWhatsAppAudio(extracted.metaMediaId, extracted.metaMimeType);
+      if (transcript) {
+        incomingText = `[Áudio transcrito] "${transcript}"`;
+      } else {
+        incomingText = `[Áudio recebido — não foi possível transcrever automaticamente (media_id: ${extracted.metaMediaId})]`;
+      }
     }
 
     if (!incomingText) {
