@@ -920,6 +920,18 @@
                     {/if}
                   </div>
                   <p class="text-gray-600 line-clamp-3">{selectedBancoEditalObj.resumo_objetivo}</p>
+                  <div class="pt-1.5 border-t border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] text-indigo-700 font-medium">Playbook A • Disparo WhatsApp (Blind Sniper)</span>
+                    <a
+                      href={`/disparo?playbook=sniper&editalId=${encodeURIComponent(selectedBancoEditalObj.id)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm transition-colors"
+                      title="Abrir este edital em nova aba na Central de Disparo (1 edital por aba)"
+                    >
+                      🚀 Abrir na Central de Disparo ↗
+                    </a>
+                  </div>
                 </div>
               {/if}
             </div>

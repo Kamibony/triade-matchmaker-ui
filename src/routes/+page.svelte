@@ -399,6 +399,14 @@
                 Gerar Dossiê de IA & Buscar Editais
               {/if}
             </button>
+
+            <a
+              href={`/disparo?playbook=single&cnpj=${encodeURIComponent(cnpj.replace(/\D/g, ''))}&nome=${encodeURIComponent(oscDetails.razao_social || '')}&uf=${encodeURIComponent(oscDetails.uf || '')}&mun=${encodeURIComponent(oscDetails.municipio || '')}&phone=${encodeURIComponent(oscDetails.telefone || '')}`}
+              class="shrink-0 inline-flex justify-center items-center px-4 py-2 border border-emerald-300 shadow-sm text-sm font-medium rounded-md text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition-colors"
+            >
+              <span class="mr-1.5">🚀</span>
+              Convidar p/ /diagnostico
+            </a>
           </div>
         </div>
 
