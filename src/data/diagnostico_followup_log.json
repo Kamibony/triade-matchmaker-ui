@@ -152,5 +152,16 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU5MjkxMTY4NTU3FQIAERgSQUQwMjJFQ0Y4NDAyMTA5NTU3AA==",
     "sentAt": "2026-11-28T20:27:58.570Z"
+  },
+  {
+    "ref": "AM-114",
+    "cnpj": "22787378000110",
+    "nome": "CENTRO DE SOLIDARIEDADE SAO JOSE",
+    "phone": "5592991137644",
+    "simAtBrt": "30/11/2026, 13:56:53",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5MjkxMTM3NjQ0FQIAERgSQzlDMEZBQjdFMjVFNzJGNEM0AA==",
+    "sentAt": "2026-11-30T18:12:58.857Z"
   }
 ]
