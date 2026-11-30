@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { chromium } from 'playwright-extra';
 import stealth from 'puppeteer-extra-plugin-stealth';
+import { getBrasiliaIsoDate, isRawEditalTitleSuitableForNgos } from '../src/lib/edital-filters';
 
 function formatGoogleDriveUrl(url: string) {
     if (!url || typeof url !== 'string') return url;
@@ -46,13 +47,28 @@ function scorePdfCandidate(href: string, linkText: string): number {
     if (href.toLowerCase().includes('prosas-prod') || href.toLowerCase().includes('objectstorage')) score += 50;
 
     // Hard negative signals for clearly unrelated documents (even if button says 'edital')
-    const hardJunkKeywords = ['iptu', 'isencao', 'requerimento', 'certidao', 'comprovante', 'curriculo'];
+    const hardJunkKeywords = [
+        'iptu', 'isencao', 'requerimento', 'certidao', 'comprovante', 'curriculo',
+        'privacidade', 'privacy', 'lgpd', 'cookie',
+        'termo-de-uso', 'termo_de_uso', 'termo de uso', 'terms-of-use',
+        'politica-de-privacidade', 'politica_de_privacidade', 'politica de privacidade',
+        'manual', 'tutorial', 'cartilha', 'constituicao',
+        'carta-de-servico', 'carta_de_servico', 'carta de servico', 'csc.pdf',
+        'budget_guidelines', 'require_login',
+        'resultado-final', 'resultado_final', 'resultado final',
+        'resultado-preliminar', 'resultado_preliminar', 'resultado preliminar',
+        'lista-dos-selecionados', 'lista_dos_selecionados', 'lista dos selecionados',
+        'lista-de-selecionados', 'lista_de_selecionados', 'lista de selecionados',
+        'lista-de-aprovados', 'lista_de_aprovados', 'lista de aprovados',
+        'lista-de-habilitados', 'lista_de_habilitados', 'relacao-de-habilitados',
+        'ata-de-reuniao', 'ata_de_reuniao', 'relatorio-anual', 'relatorio_anual'
+    ];
     if (hardJunkKeywords.some(kw => combined.includes(kw))) {
-        score -= 300;
+        score -= 350;
     }
 
     // Soft negative signals for municipal boilerplate / legal acts
-    const softJunkKeywords = ['diario-oficial', 'diario_oficial', 'diario oficial', 'estatuto', 'decreto', 'portaria', 'nota-tecnica'];
+    const softJunkKeywords = ['diario-oficial', 'diario_oficial', 'diario oficial', 'estatuto', 'decreto', 'portaria', 'nota-tecnica', 'prestacao-de-contas', 'prestacao_de_contas'];
     if (softJunkKeywords.some(kw => combined.includes(kw))) {
         score -= 140;
     }
@@ -81,7 +97,7 @@ function pickBestPdfLink(links: { href: string; text: string }[]): string | null
         }
     }
 
-    // Reject obviously unrelated municipal documents (e.g. IPTU exemption forms)
+    // Reject obviously unrelated municipal/policy/manual documents
     if (bestHref && bestScore < -60) {
         return null;
     }
@@ -227,8 +243,8 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
         const isBtnFound = await page.evaluate((btn: any) => btn !== null, btnSelector);
         if (buttonInfo?.isAnchor && buttonInfo.href) {
             let directHref = formatGoogleDriveUrl(buttonInfo.href);
-            if (directHref.toLowerCase().endsWith('.pdf') || directHref.toLowerCase().includes('.pdf?') || directHref.includes('drive.google.com/uc?export=download')) {
-                 return directHref;
+            if (isPdfLikeUrl(directHref)) {
+                 return scorePdfCandidate(directHref, 'acessar edital') >= -60 ? directHref : null;
             } else {
                  try {
                      newPage = await context.newPage();
@@ -239,7 +255,9 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
                  } catch (e) {}
             }
         } else if (isBtnFound) {
-            const pagePromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null);
+            // CRITICAL: Listen on THIS page's 'popup' event (NOT shared context.waitForEvent('page'))
+            // to prevent concurrent workers from stealing each other's opened tabs/PDFs!
+            const popupPromise = page.waitForEvent('popup', { timeout: 5000 }).catch(() => null);
             const downloadPromise = page.waitForEvent('download', { timeout: 5000 }).catch(() => null);
 
             try {
@@ -251,11 +269,12 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
 
             await page.waitForTimeout(2000);
 
-            newPage = await pagePromise;
+            newPage = await popupPromise;
 
             const download = await downloadPromise;
             if (download) {
-                return download.url();
+                const dlUrl = download.url();
+                return scorePdfCandidate(dlUrl, 'download edital') >= -60 ? dlUrl : null;
             }
 
             resolvedUrl = targetPage.url();
@@ -264,16 +283,17 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
             const count = await button.count();
             if (count === 0) return null;
 
-            const pagePromise = context.waitForEvent('page', { timeout: 5000 }).catch(() => null);
+            const popupPromise = page.waitForEvent('popup', { timeout: 5000 }).catch(() => null);
             const downloadPromise = page.waitForEvent('download', { timeout: 5000 }).catch(() => null);
             await button.click({ timeout: 5000 }).catch(() => null);
             await page.waitForTimeout(2000);
 
-            newPage = await pagePromise;
+            newPage = await popupPromise;
 
             const download = await downloadPromise;
             if (download) {
-                return download.url();
+                const dlUrl = download.url();
+                return scorePdfCandidate(dlUrl, 'download edital') >= -60 ? dlUrl : null;
             }
         }
 
@@ -287,8 +307,8 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
             resolvedUrl = targetPage.url();
         } else if (interceptedUrl) {
             interceptedUrl = formatGoogleDriveUrl(interceptedUrl);
-            if (interceptedUrl.toLowerCase().endsWith('.pdf') || interceptedUrl.toLowerCase().includes('.pdf?') || interceptedUrl.includes('drive.google.com/uc?export=download')) {
-                 return interceptedUrl;
+            if (isPdfLikeUrl(interceptedUrl)) {
+                 return scorePdfCandidate(interceptedUrl, 'acessar edital') >= -60 ? interceptedUrl : null;
             } else {
                  try {
                      newPage = await context.newPage();
@@ -305,8 +325,8 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
 
         // Scenario A: Direct PDF
         resolvedUrl = formatGoogleDriveUrl(resolvedUrl);
-        if (resolvedUrl.toLowerCase().endsWith('.pdf') || resolvedUrl.toLowerCase().includes('.pdf?') || resolvedUrl.includes('drive.google.com/uc?export=download')) {
-            return resolvedUrl;
+        if (isPdfLikeUrl(resolvedUrl)) {
+            return scorePdfCandidate(resolvedUrl, 'acessar edital') >= -60 ? resolvedUrl : null;
         }
 
         // Scenario B: HTML Landing Page -> Deep Hunter
@@ -336,6 +356,57 @@ async function capturePdfFromButton(page: any, context: any): Promise<string | n
     }
 }
 
+async function extractCleanPageText(workerPage: any): Promise<string> {
+    const raw = await workerPage.evaluate(() => {
+        let text = '';
+        const queue: Node[] = [document.body];
+        const visited = new Set<Node>();
+
+        while (queue.length > 0) {
+            const node = queue.shift();
+            if (!node || visited.has(node)) continue;
+            visited.add(node);
+
+            if (node.nodeType === Node.TEXT_NODE) {
+                const content = (node.nodeValue || '').trim();
+                if (content) {
+                    text += content + ' ';
+                }
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+                const el = node as Element;
+                const tag = el.tagName.toLowerCase();
+                // Skip navigation, header, footer, scripts, and SVG boilerplate
+                if (['script', 'style', 'noscript', 'svg', 'header', 'nav', 'footer'].includes(tag)) {
+                    continue;
+                }
+
+                if (el.shadowRoot) {
+                    if (!visited.has(el.shadowRoot)) {
+                         queue.push(el.shadowRoot);
+                    }
+                }
+
+                const childNodes = el.childNodes;
+                for (let i = 0; i < childNodes.length; i++) {
+                    queue.push(childNodes[i]);
+                }
+            } else if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
+                 const childNodes = node.childNodes;
+                 for (let i = 0; i < childNodes.length; i++) {
+                     queue.push(childNodes[i]);
+                 }
+            }
+        }
+        return text.replace(/\s+/g, ' ').trim();
+    });
+
+    // Strip residual Prosas navigation shell phrases before measuring meaningful text length
+    return String(raw || '')
+        .replace(/\b(Política de Privacidade|Termos de Uso|Central de Ajuda|Sobre o Prosas|Todos os direitos reservados)\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 
 async function runStandaloneScraper() {
     const username = process.env.PROSAS_USERNAME;
@@ -345,6 +416,7 @@ async function runStandaloneScraper() {
         throw new Error("[StandaloneProsasScraper] PROSAS_USERNAME or PROSAS_PASSWORD environment variables are not set.");
     }
 
+    const todayBrt = getBrasiliaIsoDate(0);
     chromium.use(stealth());
     let browser: any;
     let context: any;
@@ -375,7 +447,9 @@ async function runStandaloneScraper() {
 
         const allItems: any[] = [];
         const existingDataMap = new Map<string, any>();
+        const archivedDataMap = new Map<string, any>();
         const outPath = path.join(process.cwd(), 'src', 'data', 'editais_prosas.json');
+        const archivePath = path.join(process.cwd(), 'src', 'data', 'editais_historico.json');
 
         try {
             if (fs.existsSync(outPath)) {
@@ -386,6 +460,17 @@ async function runStandaloneScraper() {
             }
         } catch (e) {
             console.warn("[StandaloneProsasScraper] Failed to load existing data, starting fresh.");
+        }
+
+        try {
+            if (fs.existsSync(archivePath)) {
+                const archivedData = JSON.parse(fs.readFileSync(archivePath, 'utf-8'));
+                if (Array.isArray(archivedData)) {
+                    archivedData.forEach(item => archivedDataMap.set(String(item.id), item));
+                }
+            }
+        } catch (e) {
+            console.warn("[StandaloneProsasScraper] Failed to load editais_historico.json for anti-zombie filtering.");
         }
 
         let currentPage = 1;
@@ -469,23 +554,54 @@ async function runStandaloneScraper() {
         }
 
         const masterMap = new Map<string, any>(existingDataMap);
+        let skippedZombies = 0;
+        let skippedHardNoise = 0;
 
         allItems.forEach(item => {
-            const existing = masterMap.get(String(item.id));
+            const idKey = String(item.id);
+            const existing = masterMap.get(idKey);
+            const archived = archivedDataMap.get(idKey);
 
             const attrs = item.attributes || {};
+            const apiFim = normalizeIsoDate(attrs.data_fim);
             const cleanAttributes = {
                 nome: attrs.nome,
-                data_fim: attrs.data_fim,
-                data_inicio: attrs.data_inicio,
-                valor_total: attrs.valor_total,
-                patrocinador: attrs.patrocinador,
-                locais: attrs.locais,
-                areas_interesse: attrs.areas_interesse,
-                'e_central?': attrs['e_central?']
+                // Preserve existing data_fim when Prosas API omits it on subsequent refreshes
+                data_fim: attrs.data_fim || existing?.attributes?.data_fim || undefined,
+                data_inicio: attrs.data_inicio || existing?.attributes?.data_inicio || undefined,
+                valor_total: attrs.valor_total ?? existing?.attributes?.valor_total,
+                patrocinador: attrs.patrocinador || existing?.attributes?.patrocinador,
+                locais: attrs.locais || existing?.attributes?.locais,
+                areas_interesse: attrs.areas_interesse || existing?.attributes?.areas_interesse,
+                'e_central?': attrs['e_central?'] ?? existing?.attributes?.['e_central?']
             };
 
             const forceRescrape = process.env.FORCE_RESCRAPE === 'true';
+
+            // Anti-zombie guard: do not resurrect archived items unless genuinely extended into the future
+            if (!existing && archived) {
+                const archivedReason = archived.archived_reason || '';
+                const archivedPrazo = normalizeIsoDate(
+                    archived.deep_metadata?.prazo_de_inscricao || archived.attributes?.data_fim
+                );
+                const genuinelyExtended = Boolean(
+                    apiFim &&
+                    apiFim > todayBrt &&
+                    (!archivedPrazo || apiFim > archivedPrazo) &&
+                    archivedReason !== 'HARD_NOISE' &&
+                    archived.pipeline_status !== 'FAILED_PERMANENTLY'
+                );
+                if (!genuinelyExtended) {
+                    skippedZombies++;
+                    return;
+                }
+            }
+
+            // Early hard-noise filter for new items before spending Playwright/Gemini budget
+            if (!existing && !isRawEditalTitleSuitableForNgos({ attributes: cleanAttributes })) {
+                skippedHardNoise++;
+                return;
+            }
 
             if (existing) {
                 const syncedDeepMetadata = forceRescrape
@@ -495,7 +611,6 @@ async function runStandaloneScraper() {
                       : undefined;
 
                 if (syncedDeepMetadata) {
-                    const apiFim = normalizeIsoDate(cleanAttributes.data_fim);
                     const existingPrazo = normalizeIsoDate(syncedDeepMetadata.prazo_de_inscricao);
                     if (apiFim && (!existingPrazo || apiFim > existingPrazo)) {
                         syncedDeepMetadata.prazo_de_inscricao = apiFim;
@@ -514,7 +629,7 @@ async function runStandaloneScraper() {
                     pipeline_status: forceRescrape ? 'NEW_FROM_API' : existing.pipeline_status || 'NEW_FROM_API'
                 };
 
-                masterMap.set(String(item.id), {
+                masterMap.set(idKey, {
                     id: merged.id,
                     source_portal: existing.source_portal,
                     attributes: merged.attributes,
@@ -527,7 +642,7 @@ async function runStandaloneScraper() {
                     pipeline_status: merged.pipeline_status
                 });
             } else {
-                masterMap.set(String(item.id), {
+                masterMap.set(idKey, {
                     id: item.id,
                     attributes: cleanAttributes,
                     public_url: item.public_url,
@@ -540,6 +655,8 @@ async function runStandaloneScraper() {
                 });
             }
         });
+
+        console.log(`[StandaloneProsasScraper] API fetched: ${allItems.length} | Skipped archived zombies: ${skippedZombies} | Skipped hard-noise: ${skippedHardNoise}`);
 
         let deduplicatedItems = Array.from(masterMap.values());
 
@@ -592,47 +709,7 @@ async function runStandaloneScraper() {
                                 await workerPage.goto(detailUrl, { waitUntil: 'networkidle', timeout: 60000 });
                                 await workerPage.waitForTimeout(2000).catch(() => {});
 
-                                let pageText = await workerPage.evaluate(() => {
-                                    let text = '';
-                                    const queue: Node[] = [document.body];
-                                    const visited = new Set<Node>();
-
-                                    while (queue.length > 0) {
-                                        const node = queue.shift();
-                                        if (!node || visited.has(node)) continue;
-                                        visited.add(node);
-
-                                        if (node.nodeType === Node.TEXT_NODE) {
-                                            const content = (node.nodeValue || '').trim();
-                                            if (content) {
-                                                text += content + ' ';
-                                            }
-                                        } else if (node.nodeType === Node.ELEMENT_NODE) {
-                                            const el = node as Element;
-                                            const tag = el.tagName.toLowerCase();
-                                            if (['script', 'style', 'noscript', 'svg'].includes(tag)) {
-                                                continue;
-                                            }
-
-                                            if (el.shadowRoot) {
-                                                if (!visited.has(el.shadowRoot)) {
-                                                     queue.push(el.shadowRoot);
-                                                }
-                                            }
-
-                                            const childNodes = el.childNodes;
-                                            for (let i = 0; i < childNodes.length; i++) {
-                                                queue.push(childNodes[i]);
-                                            }
-                                        } else if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
-                                             const childNodes = node.childNodes;
-                                             for (let i = 0; i < childNodes.length; i++) {
-                                                 queue.push(childNodes[i]);
-                                             }
-                                        }
-                                    }
-                                    return text.replace(/\s+/g, ' ').trim();
-                                });
+                                let pageText = await extractCleanPageText(workerPage);
 
                                 if (pageText.includes("Você precisa se logar") || pageText.includes("You need to sign in or sign up")) {
                                     console.warn(`[StandaloneProsasScraper] Hit login wall on ${detailUrl}. Attempting to login.`);
@@ -644,47 +721,7 @@ async function runStandaloneScraper() {
 
                                         if (loginSuccess) {
                                             await workerPage.waitForTimeout(5000).catch(() => {});
-                                            pageText = await workerPage.evaluate(() => {
-                                                let text = '';
-                                                const queue: Node[] = [document.body];
-                                                const visited = new Set<Node>();
-
-                                                while (queue.length > 0) {
-                                                    const node = queue.shift();
-                                                    if (!node || visited.has(node)) continue;
-                                                    visited.add(node);
-
-                                                    if (node.nodeType === Node.TEXT_NODE) {
-                                                        const content = (node.nodeValue || '').trim();
-                                                        if (content) {
-                                                            text += content + ' ';
-                                                        }
-                                                    } else if (node.nodeType === Node.ELEMENT_NODE) {
-                                                        const el = node as Element;
-                                                        const tag = el.tagName.toLowerCase();
-                                                        if (['script', 'style', 'noscript', 'svg'].includes(tag)) {
-                                                            continue;
-                                                        }
-
-                                                        if (el.shadowRoot) {
-                                                            if (!visited.has(el.shadowRoot)) {
-                                                                 queue.push(el.shadowRoot);
-                                                            }
-                                                        }
-
-                                                        const childNodes = el.childNodes;
-                                                        for (let i = 0; i < childNodes.length; i++) {
-                                                            queue.push(childNodes[i]);
-                                                        }
-                                                    } else if (node.nodeType === Node.DOCUMENT_FRAGMENT_NODE) {
-                                                         const childNodes = node.childNodes;
-                                                         for (let i = 0; i < childNodes.length; i++) {
-                                                             queue.push(childNodes[i]);
-                                                         }
-                                                    }
-                                                }
-                                                return text.replace(/\s+/g, ' ').trim();
-                                            });
+                                            pageText = await extractCleanPageText(workerPage);
                                         }
                                     }
 
@@ -746,7 +783,8 @@ async function runStandaloneScraper() {
                                 } else {
                                      item.pipeline_status = 'PENDING_EXTRACTION';
                                      item.last_error = undefined;
-                                     item.retry_count = undefined;
+                                     // Preserve retry_count unless explicitly forcing a full rescrape
+                                     if (forceRescrape) item.retry_count = undefined;
                                 }
 
                             } catch (err: any) {

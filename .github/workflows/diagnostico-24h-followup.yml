@@ -1,9 +1,6 @@
 name: Autodiagnóstico OSC — Lembrete Gratuito (Janela 24h)
 
 on:
-  # Execução única agendada para Sábado, 28/11 às 09:30 BRT (12:30 UTC)
-  schedule:
-    - cron: '30 12 28 11 *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,6 +42,7 @@ jobs:
       - name: Run 24h Free-Window Follow-Up
         env:
           GCP_DRIVE_CREDENTIALS: ${{ secrets.GCP_DRIVE_CREDENTIALS }}
+          INTERNAL_API_SECRET: ${{ secrets.INTERNAL_API_SECRET }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           MIN_HOURS_SINCE_SIM: ${{ inputs.min_hours_since_sim || '2' }}
           MAX_HOURS_SINCE_INBOUND: '23'

@@ -315,6 +315,8 @@
     preIdentifiedFromLink = false;
     editingCnpj = true;
     cnpjLoaded = false;
+    manualOrgMode = false;
+    cnpjError = null;
     cnpjInput = '';
     razaoSocial = '';
     uf = '';
@@ -322,6 +324,22 @@
     naturezaJuridica = '';
     idadeCnpjAnos = 0;
     cnaePrincipal = '';
+    contatoNome = '';
+    contatoCargo = 'Presidente / Diretoria';
+    contatoWhatsapp = '';
+    contatoEmail = '';
+    selectedAreas = [];
+    estatuto = '';
+    ata = '';
+    cnd = '';
+    caucCepim = '';
+    balanco = '';
+    porteOrcamento = '';
+    experiencia = '';
+    contaPjAtiva = null;
+    selectedSelos = [];
+    necessidadePrincipal = '';
+    optInLgpd = false;
     waPrefilledFromLink = false;
   }
 </script>

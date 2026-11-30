@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { getBrasiliaIsoDate, isRawEditalTitleSuitableForNgos } from '../src/lib/edital-filters';
 
 const DATA_FILE = path.join(process.cwd(), 'src', 'data', 'editais_prosas.json');
 const ARCHIVE_FILE = path.join(process.cwd(), 'src', 'data', 'editais_historico.json');
@@ -66,7 +67,7 @@ function extractPdfLinkFromHtml(html: string, baseUrl: string): string | null {
   let bestScore = -Infinity;
 
   for (const m of matches) {
-    const rawHref = m[1].trim();
+    const rawHref = m[1].replace(/&amp;/gi, '&').trim();
     if (!rawHref) continue;
     let absUrl = rawHref;
     try {
@@ -80,7 +81,24 @@ function extractPdfLinkFromHtml(html: string, baseUrl: string): string | null {
     if (lower.includes('chamada') || lower.includes('regulamento')) score += 80;
     if (lower.includes('retifica') || lower.includes('prorroga')) score += 90;
     if (lower.includes('anexo') || lower.includes('formulario') || lower.includes('modelo')) score -= 40;
-    if (lower.includes('relatorio') || lower.includes('balanco') || lower.includes('estatuto')) score -= 120;
+    if (
+      lower.includes('relatorio') ||
+      lower.includes('balanco') ||
+      lower.includes('estatuto') ||
+      lower.includes('privacidade') ||
+      lower.includes('privacy') ||
+      lower.includes('lgpd') ||
+      lower.includes('manual') ||
+      lower.includes('cartilha') ||
+      lower.includes('constituicao') ||
+      lower.includes('resultado') ||
+      lower.includes('selecionados') ||
+      lower.includes('aprovados') ||
+      lower.includes('prestacao-de-contas') ||
+      lower.includes('prestacao_de_contas')
+    ) {
+      score -= 250;
+    }
 
     if (score > bestScore) {
       bestScore = score;
@@ -157,10 +175,6 @@ async function collectFromPncp(
     'termo de colaboracao',
     'acordo de cooperacao',
     'mrosc',
-    'chamamento publico',
-    'chamada publica',
-    'agricultura familiar',
-    'pnae',
     'aldir blanc',
     'paulo gustavo',
     'fomento a cultura',
@@ -194,25 +208,35 @@ async function collectFromPncp(
     'cartorio',
     'tabelionato',
     'serventia',
-    'credenciamento de empresas',
-    'credenciamento de clinicas',
+    'credenciamento de',
     'credenciamento medico',
     'servicos medicos',
     'consultas medicas',
     'exames medicos',
     'exames laboratoriais',
-    'credenciamento de hoteis',
     'hospedagem',
     'passagens aereas',
     'combustivel',
     'lubrificante',
     'pecas automotivas',
     'manutencao de veiculos',
-    'aquisicao de veiculo',
-    'aluguel de veiculos',
+    'aquisicao de',
+    'fornecimento de',
+    'aluguel de',
+    'locacao de',
     'material de expediente',
     'material de limpeza',
-    'prestacao de servicos graficos'
+    'prestacao de servicos graficos',
+    'generos alimenticios',
+    'merenda',
+    'alimentacao escolar',
+    'pnae',
+    'agricultura familiar',
+    'mercado imobiliario',
+    'prestacao de contas',
+    'contratacao de empresa',
+    'obra de engenharia',
+    'pavimentacao'
   ];
 
   for (const mod of modalities) {
@@ -326,6 +350,8 @@ async function collectFromPncp(
           pipeline_status: 'PENDING_EXTRACTION'
         };
 
+        if (!isRawEditalTitleSuitableForNgos(record)) continue;
+
         seenIds.add(id);
         seenUrls.add(publicUrl);
         seenSignatures.add(sig);
@@ -358,9 +384,7 @@ async function collectFromMapasCulturais(
     { uf: 'RN', name: 'Mapa Cultural RN', baseUrl: 'https://mapacultural.natal.rn.gov.br' }
   ];
 
-  const maxFutureDate = new Date();
-  maxFutureDate.setDate(maxFutureDate.getDate() + 540);
-  const maxFutureIso = maxFutureDate.toISOString().split('T')[0];
+  const maxFutureIso = getBrasiliaIsoDate(540);
 
   const maxPerPortal = Math.max(3, Math.ceil(MAX_MAPAS_NEW / 4));
 
@@ -384,12 +408,17 @@ async function collectFromMapasCulturais(
       const titleNorm = normalizeText(title);
       const typeNorm = normalizeText(opp.type?.name || '');
 
-      // Exclude courses, workshops, registries, committee elections, and peer-reviewer calls
+      // Exclude courses, workshops, registries, committee elections, accountability calls, and peer-reviewer calls
       if (
         titleNorm.includes('parecerista') ||
         titleNorm.includes('aula de') ||
         titleNorm.includes('aulas de') ||
         titleNorm.includes('cadastro estadual') ||
+        titleNorm.includes('cadastro municipal') ||
+        titleNorm.includes('cadastro cultural') ||
+        titleNorm.includes('mapeamento') ||
+        titleNorm.includes('prestacao de contas') ||
+        titleNorm.includes('credenciamento de') ||
         titleNorm.includes('adesao ao sistema') ||
         titleNorm.includes('eleitor') ||
         titleNorm.includes('candidatura') ||
@@ -479,6 +508,8 @@ async function collectFromMapasCulturais(
         full_text: fullText,
         pipeline_status: 'PENDING_EXTRACTION'
       };
+
+      if (!isRawEditalTitleSuitableForNgos(record)) continue;
 
       seenIds.add(id);
       seenUrls.add(publicUrl);
@@ -578,8 +609,20 @@ async function collectFromFoundationsBrave(
       continue;
     }
 
-    // Avoid news articles / old reports without actual grant call signals
-    if (combinedMeta.includes('/noticias/') && !combinedMeta.includes('inscri') && !cand.url.toLowerCase().endsWith('.pdf')) {
+    // Block press releases, news portals, result announcements, and non-grant corporate news
+    const isNewsOrResultNoise =
+      combinedMeta.includes('/noticia/') ||
+      combinedMeta.includes('/noticias/') ||
+      combinedMeta.includes('agenciadenoticias') ||
+      combinedMeta.includes('agencia.petrobras') ||
+      combinedMeta.includes('agenciabrasil') ||
+      combinedMeta.includes('mercado imobiliario') ||
+      combinedMeta.includes('relatorio anual') ||
+      combinedMeta.includes('balanco social') ||
+      /\b(anuncia|divulga|confira|conheca)\b.{0,40}\b(selecionad|aprovad|vencedor|premiad|contemplad)/.test(combinedMeta) ||
+      /\b(resultado final|lista de selecionad|lista dos selecionad|lista de aprovad)\b/.test(combinedMeta);
+
+    if (isNewsOrResultNoise && !cand.url.toLowerCase().endsWith('.pdf')) {
       stateSeenSet.add(cand.url);
       continue;
     }
@@ -626,16 +669,12 @@ async function collectFromFoundationsBrave(
     const sig = buildDedupSignature(cand.title || cand.url, null);
     if (seenIds.has(id) || seenSignatures.has(sig)) continue;
 
-    seenIds.add(id);
-    seenUrls.add(cand.url);
-    seenSignatures.add(sig);
-
     let host = 'Fundação / Instituto';
     try {
       host = new URL(cand.url).hostname.replace(/^www\./, '');
     } catch {}
 
-    records.push({
+    const record = {
       id,
       source_portal: 'Fundações (Brave)',
       attributes: {
@@ -648,7 +687,14 @@ async function collectFromFoundationsBrave(
       pdf_link: pdfLink,
       full_text: pageText,
       pipeline_status: 'PENDING_EXTRACTION'
-    });
+    };
+
+    if (!isRawEditalTitleSuitableForNgos(record)) continue;
+
+    seenIds.add(id);
+    seenUrls.add(cand.url);
+    seenSignatures.add(sig);
+    records.push(record);
   }
 
   state.last_foundations_run_at = new Date().toISOString();
@@ -658,7 +704,7 @@ async function collectFromFoundationsBrave(
 }
 
 async function runExtraSourcesScraper() {
-  const todayIso = new Date().toISOString().split('T')[0];
+  const todayIso = getBrasiliaIsoDate(0);
 
   let editais: any[] = [];
   try {

@@ -97,9 +97,24 @@ const KNOWN_ACRONYMS = new Set([
 
 function normalizePhoneDigits(raw: string | null | undefined): string {
   const digits = String(raw || '').replace(/\D/g, '');
-  if (digits.length < 10) return '';
-  if (digits.startsWith('55') && digits.length >= 12) return digits;
-  return `55${digits}`;
+  if (digits.length < 10 || digits.length > 15) return '';
+  let d = digits;
+  if (d.startsWith('55') && (d.length === 12 || d.length === 13)) d = d.slice(2);
+  while (d.startsWith('0') && d.length > 10) d = d.slice(1);
+  if (d.length !== 10 && d.length !== 11) return '';
+  const ddd = d.slice(0, 2);
+  const sub = d.slice(2);
+  if (sub.length === 9 && sub.startsWith('9')) return `55${ddd}${sub}`;
+  if (sub.length === 8 && (sub[0] >= '6' && sub[0] <= '9')) return `55${ddd}9${sub}`;
+  return `55${ddd}${sub}`;
+}
+
+function canonicalPhoneKey(raw: string | null | undefined): string {
+  const norm = normalizePhoneDigits(raw);
+  if (!norm) return '';
+  const ddd = norm.slice(2, 4);
+  const last8 = norm.slice(-8);
+  return `55${ddd}${last8}`;
 }
 
 function normalizeCnpj(raw: string | null | undefined): string {
@@ -171,14 +186,27 @@ function buildDiagnosticoUrl(lead: CampaignLead): string {
   return `${cleanBase}/diagnostico?${params.toString()}`;
 }
 
+function getBrtGreeting(): string {
+  const hourStr = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    hour: '2-digit',
+    hour12: false
+  }).format(new Date());
+  const hour = parseInt(hourStr, 10);
+  if (hour >= 5 && hour < 12) return 'Bom dia';
+  if (hour >= 12 && hour < 18) return 'Boa tarde';
+  return 'Olá';
+}
+
 function buildFollowupMessage(lead: CampaignLead): string {
   const orgName = humanizeOrgName(lead.nome);
   const orgArt = getOrgArticle(orgName);
   const url = buildDiagnosticoUrl(lead);
+  const greeting = getBrtGreeting();
 
   return (
-    `Bom dia, pessoal ${orgArt} ${orgName}! 😊\n\n` +
-    `Passando só para deixar fácil o acesso ao diagnóstico gratuito que vocês solicitaram ontem — leva cerca de 3 minutinhos e já mostra na hora os editais abertos compatíveis com a instituição:\n\n` +
+    `${greeting}, pessoal ${orgArt} ${orgName}! 😊\n\n` +
+    `Passando só para deixar fácil o acesso ao diagnóstico gratuito que vocês solicitaram — leva cerca de 3 minutinhos e já mostra na hora o índice de prontidão documental e o panorama de oportunidades para a instituição:\n\n` +
     `${url}\n\n` +
     `Se tiverem qualquer dúvida no preenchimento, podem responder por aqui mesmo!`
   );
@@ -243,17 +271,17 @@ async function run() {
     fs.readFile(FOLLOWUP_LOG_PATH, 'utf-8').catch(() => '[]'),
     sheets.spreadsheets.values.get({
       spreadsheetId: WHATSAPP_LOG_SHEET_ID,
-      range: 'WhatsApp_Log!A2:H1000'
+      range: 'WhatsApp_Log!A2:J'
     }),
     sheets.spreadsheets.values
       .get({
         spreadsheetId: WHATSAPP_LOG_SHEET_ID,
-        range: 'Opt_Out!A2:C1000'
+        range: 'Opt_Out!A2:E'
       })
       .catch(() => ({ data: { values: [] } })),
     sheets.spreadsheets.values.get({
       spreadsheetId: DIAGNOSTICO_SHEET_ID,
-      range: 'OSCs_Qualificadas!A2:C1000'
+      range: 'OSCs_Qualificadas!A2:C'
     })
   ]);
 
@@ -267,62 +295,66 @@ async function run() {
     if (cnpj.length === 14) completedCnpjs.add(cnpj);
   }
 
-  // Build Opt_Out phone set (both full normalized and last 8 digits)
-  const optedOutLast8 = new Set<string>();
+  // Build Opt_Out phone set explicitly from Column B (row[1]) using DDD-preserving key!
+  const optedOutKeys = new Set<string>();
   for (const row of optOutRes.data.values || []) {
-    const phone = normalizePhoneDigits(row[0] || row[1]);
-    if (phone.length >= 10) optedOutLast8.add(phone.slice(-8));
+    const key = canonicalPhoneKey(row[1]);
+    if (key) optedOutKeys.add(key);
   }
 
   // Build already-nudged sets from diagnostico_followup_log.json
   const alreadyNudgedCnpjs = new Set(
     followupLog.filter((e) => e.status === 'sent' || e.status === 'blocked_opt_out').map((e) => normalizeCnpj(e.cnpj))
   );
-  const alreadyNudgedLast8 = new Set(
+  const alreadyNudgedKeys = new Set(
     followupLog
       .filter((e) => e.status === 'sent' || e.status === 'blocked_opt_out')
-      .map((e) => normalizePhoneDigits(e.phone).slice(-8))
+      .map((e) => canonicalPhoneKey(e.phone))
       .filter(Boolean)
   );
 
-  // Parse WhatsApp_Log for diagnostico_sim, latest inbound timestamp, and opt_out events
-  const simByLast8 = new Map<string, { phone: string; simDate: Date; simAtBrt: string }>();
-  const latestInboundByLast8 = new Map<string, Date>();
+  // Parse WhatsApp_Log for diagnostico_sim, latest TRUE user-initiated inbound timestamp, and opt_out events
+  const simByKey = new Map<string, { phone: string; simDate: Date; simAtBrt: string }>();
+  const latestInboundByKey = new Map<string, Date>();
 
   for (const row of waLogRes.data.values || []) {
     const tsRaw = String(row[0] || '').trim();
     const status = String(row[1] || '').trim().toLowerCase();
     const phone = normalizePhoneDigits(row[2]);
     const intent = String(row[5] || '').trim().toLowerCase();
+    const incomingText = String(row[7] || '').trim();
     if (!phone) continue;
 
-    const last8 = phone.slice(-8);
+    const phoneKey = canonicalPhoneKey(phone);
+    if (!phoneKey) continue;
     const parsedDate = parseBrtTimestamp(tsRaw);
 
     if (status === 'opt_out' || intent === 'diagnostico_nao') {
-      optedOutLast8.add(last8);
+      optedOutKeys.add(phoneKey);
     }
 
-    if (parsedDate) {
-      const prevLatest = latestInboundByLast8.get(last8);
+    // Only real user-initiated inbound messages open/reset Meta's 24h free window!
+    if (parsedDate && incomingText && status !== 'manual_reply' && status !== 'error') {
+      const prevLatest = latestInboundByKey.get(phoneKey);
       if (!prevLatest || parsedDate > prevLatest) {
-        latestInboundByLast8.set(last8, parsedDate);
+        latestInboundByKey.set(phoneKey, parsedDate);
       }
     }
 
     if (intent === 'diagnostico_sim' && status === 'processed' && parsedDate) {
-      const prevSim = simByLast8.get(last8);
+      const prevSim = simByKey.get(phoneKey);
       if (!prevSim || parsedDate > prevSim.simDate) {
-        simByLast8.set(last8, { phone, simDate: parsedDate, simAtBrt: tsRaw });
+        simByKey.set(phoneKey, { phone, simDate: parsedDate, simAtBrt: tsRaw });
       }
     }
   }
 
-  // Match static leads by phone last 8 digits
-  const leadByLast8 = new Map<string, CampaignLead>();
+  // Match static leads by DDD-preserving canonical phone key
+  const leadByKey = new Map<string, CampaignLead>();
   for (const lead of leads) {
+    const key = canonicalPhoneKey(lead.phone);
     const norm = normalizePhoneDigits(lead.phone);
-    if (norm) leadByLast8.set(norm.slice(-8), { ...lead, phone: norm });
+    if (key) leadByKey.set(key, { ...lead, phone: norm || lead.phone });
   }
 
   const eligible: Array<{
@@ -339,8 +371,8 @@ async function run() {
   let skippedTooRecent = 0;
   let skippedUnknownLead = 0;
 
-  for (const [last8, simInfo] of simByLast8.entries()) {
-    const lead = leadByLast8.get(last8);
+  for (const [phoneKey, simInfo] of simByKey.entries()) {
+    const lead = leadByKey.get(phoneKey);
     if (!lead) {
       skippedUnknownLead++;
       continue;
@@ -353,19 +385,19 @@ async function run() {
       continue;
     }
 
-    if (optedOutLast8.has(last8)) {
+    if (optedOutKeys.has(phoneKey)) {
       skippedOptOut++;
       console.log(`🛑 ${lead.ref} (${humanizeOrgName(lead.nome)}) — está em Opt-Out.`);
       continue;
     }
 
-    if (alreadyNudgedCnpjs.has(cleanCnpj) || alreadyNudgedLast8.has(last8)) {
+    if (alreadyNudgedCnpjs.has(cleanCnpj) || alreadyNudgedKeys.has(phoneKey)) {
       skippedAlreadyNudged++;
       console.log(`⏭️  ${lead.ref} (${humanizeOrgName(lead.nome)}) — lembrete já enviado anteriormente.`);
       continue;
     }
 
-    const latestInbound = latestInboundByLast8.get(last8) || simInfo.simDate;
+    const latestInbound = latestInboundByKey.get(phoneKey) || simInfo.simDate;
     const hoursSinceSim = (now.getTime() - simInfo.simDate.getTime()) / (1000 * 60 * 60);
     const hoursSinceInbound = (now.getTime() - latestInbound.getTime()) / (1000 * 60 * 60);
 
@@ -397,7 +429,7 @@ async function run() {
   const batch = eligible.slice(0, MAX_MESSAGES);
 
   console.log('\n📊 Resumo da triagem:');
-  console.log(`   - Total "Sim" no WhatsApp_Log: ${simByLast8.size}`);
+  console.log(`   - Total "Sim" no WhatsApp_Log: ${simByKey.size}`);
   console.log(`   - Já concluíram /diagnostico: ${skippedCompleted}`);
   console.log(`   - Opt-Out: ${skippedOptOut} | Já receberam lembrete: ${skippedAlreadyNudged}`);
   console.log(`   - Fora da janela 24h: ${skippedOutsideWindow} | Muito recente (<${MIN_HOURS_SINCE_SIM}h): ${skippedTooRecent} | Fora da lista: ${skippedUnknownLead}`);
@@ -407,6 +439,10 @@ async function run() {
     console.log('\nNenhum lead pendente dentro da janela gratuita de 24h. Encerrando.');
     return;
   }
+
+  const internalSecret = (process.env.INTERNAL_API_SECRET || process.env.TRIADE_APP_PASSWORD || '').trim();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (internalSecret) headers['Authorization'] = `Bearer ${internalSecret}`;
 
   let sentCount = 0;
   let blockedCount = 0;
@@ -437,7 +473,7 @@ async function run() {
     try {
       const res = await fetch(VERCEL_SEND_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           mode: 'diagnostico',
           phone: lead.phone,

@@ -36,8 +36,7 @@ export async function POST({ request }) {
       enforceBusinessHours = true,
       forceSendOutsideHours = false,
       validateBeforeSend,
-      metaTemplate,
-      overrideConfig
+      metaTemplate
     } = body;
 
     const timeInfo = getBrasiliaTimeInfo();
@@ -78,7 +77,7 @@ export async function POST({ request }) {
       return json({ ok: false, error: 'Telefone ou texto da mensagem ausente.' }, { status: 400 });
     }
 
-    const activeProvider = getActiveWhatsAppProvider(overrideConfig);
+    const activeProvider = getActiveWhatsAppProvider();
     const resolvedMetaTemplate =
       metaTemplate ||
       (isDiagnosticoMode && activeProvider === 'meta' && !message
@@ -97,8 +96,7 @@ export async function POST({ request }) {
     const result = await sendWhatsAppText(rawPhone, finalMessage, {
       simulateTypingMs: 3500,
       validateBeforeSend: typeof validateBeforeSend === 'boolean' ? validateBeforeSend : isDiagnosticoMode,
-      metaTemplate: resolvedMetaTemplate,
-      overrideConfig
+      metaTemplate: resolvedMetaTemplate
     });
 
     if (isDiagnosticoMode && result.ok && (diagnosticoLead?.cnpj || lead?.osc?.cnpj)) {

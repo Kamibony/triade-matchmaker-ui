@@ -232,6 +232,15 @@
             >
               ✅ Diagnóstico ({conversations.filter((c) => c.completedDiagnostico).length})
             </button>
+            <button
+              type="button"
+              onclick={() => (filterMode = 'optout')}
+              class="px-2.5 py-1 rounded-full border {filterMode === 'optout'
+                ? 'bg-rose-600 text-white border-rose-600'
+                : 'bg-rose-50 text-rose-800 border-rose-200'}"
+            >
+              🛑 Opt-Out ({conversations.filter((c) => c.isOptedOut).length})
+            </button>
           </div>
         </div>
 
@@ -390,12 +399,15 @@
                 <textarea
                   bind:value={replyText}
                   rows="2"
-                  placeholder="Escreva uma resposta para enviar pelo canal oficial da Tríade..."
-                  class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+                  disabled={!selectedThread.window24hOpen}
+                  placeholder={selectedThread.window24hOpen
+                    ? 'Escreva uma resposta para enviar pelo canal oficial da Tríade...'
+                    : 'Janela de 24h encerrada — use "Abrir no WhatsApp pessoal" acima.'}
+                  class="flex-1 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none disabled:bg-slate-100 disabled:text-slate-400"
                 ></textarea>
                 <button
                   type="submit"
-                  disabled={sending || !replyText.trim()}
+                  disabled={sending || !replyText.trim() || !selectedThread.window24hOpen}
                   class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold disabled:opacity-50 shrink-0"
                 >
                   {sending ? 'Enviando...' : 'Enviar →'}

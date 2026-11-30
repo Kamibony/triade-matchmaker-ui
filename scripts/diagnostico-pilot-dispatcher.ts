@@ -117,12 +117,21 @@ async function run() {
     return;
   }
 
+  const canonicalPhoneKey = (raw: string | undefined) => {
+    const d = String(raw || '').replace(/\D/g, '');
+    if (d.length < 10) return d;
+    const nat = d.startsWith('55') && d.length >= 12 ? d.slice(2) : d;
+    return `55${nat.slice(0, 2)}${nat.slice(-8)}`;
+  };
+
   const terminalStatuses = new Set(['sent', 'blocked_opt_out', 'not_on_whatsapp']);
   const alreadyDoneCnpjs = new Set(sentLog.filter((e) => terminalStatuses.has(e.status)).map((e) => e.cnpj));
-  const alreadyDonePhones = new Set(sentLog.filter((e) => terminalStatuses.has(e.status)).map((e) => e.phone));
+  const alreadyDonePhones = new Set(
+    sentLog.filter((e) => terminalStatuses.has(e.status)).map((e) => canonicalPhoneKey(e.phone))
+  );
 
   const pending = leads.filter((l) => {
-    if (alreadyDoneCnpjs.has(l.cnpj) || alreadyDonePhones.has(l.phone)) return false;
+    if (alreadyDoneCnpjs.has(l.cnpj) || alreadyDonePhones.has(canonicalPhoneKey(l.phone))) return false;
     if (TARGET_LOTE && String(l.lote || '') !== TARGET_LOTE) return false;
     return true;
   });
@@ -137,6 +146,10 @@ async function run() {
     console.log('Nenhum lead pendente para este lote. Tudo pronto!');
     return;
   }
+
+  const internalSecret = (process.env.INTERNAL_API_SECRET || process.env.TRIADE_APP_PASSWORD || '').trim();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (internalSecret) headers['Authorization'] = `Bearer ${internalSecret}`;
 
   let sentCount = 0;
   let blockedCount = 0;
@@ -161,7 +174,7 @@ async function run() {
     try {
       const res = await fetch(VERCEL_SEND_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           mode: 'diagnostico',
           phone: lead.phone,
@@ -229,10 +242,15 @@ async function run() {
           sentAt: new Date().toISOString()
         });
 
-        // Fail-fast: se o canal Whapi perdeu autorização (QR/INIT) ou foi bloqueado/banido, encerra imediatamente
-        if (/need channel authorization|unauthorized|not authorized|banned|disconnected|channel.*error/i.test(errMsg)) {
+        // Fail-fast: se perdeu autorização (HTTP 401, Meta #190/#131042 pagamento/token, ou canal banido), encerra imediatamente
+        if (
+          res.status === 401 ||
+          /need channel authorization|unauthorized|not authorized|banned|disconnected|channel.*error|190|131042|payment|billing|access token/i.test(
+            errMsg
+          )
+        ) {
           await fs.writeFile(LOG_PATH, JSON.stringify(sentLog, null, 2) + '\n');
-          console.error('\n🛑 FAIL-FAST: Canal Whapi sem autorização ou banido. Encerrando onda imediatamente para evitar erros repetidos.');
+          console.error('\n🛑 FAIL-FAST: Erro de autenticação/billing/canal. Encerrando onda imediatamente.');
           abortedDueToAuth = true;
           break;
         }

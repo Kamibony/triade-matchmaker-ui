@@ -4,6 +4,23 @@ import fs from 'fs/promises';
 import path from 'path';
 import pdfParse from 'pdf-parse/lib/pdf-parse.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import {
+  DEFAULT_MIN_DEADLINE_DAYS,
+  PORTUGUESE_STOPWORDS,
+  isEditalSuitableForNgos,
+  isEditalWithinDeadlineBuffer,
+  isNonOscOrgName,
+  resolveEditalDeadlineIso,
+  resolveEditalUrl,
+  resolveEditalValorBrl
+} from '../src/lib/edital-filters';
+import { calculateMatches } from '../src/lib/matcher';
+import {
+  canonicalBrazilPhoneKey,
+  classifyBrazilPhone,
+  normalizeBrazilPhoneCanonical
+} from '../src/lib/phone-utils';
+import { checkPartnerBlocklist } from '../src/lib/server/outbound-blocklist';
 
 // --- Types ---
 interface OSC {
@@ -34,9 +51,11 @@ interface CacheEntry {
 }
 
 interface MatchResult {
-  edital_url?: string;
+  edital_url?: string | null;
   edital_id: string;
   edital_titulo: string;
+  edital_valor?: number | null;
+  edital_prazo?: string | null;
   osc: OSC;
   score: number;
   motivo_match: string;
@@ -83,21 +102,6 @@ const modelWithSearch = genAI.getGenerativeModel({
 });
 
 const currentYear = new Date().getFullYear();
-
-const PORTUGUESE_STOPWORDS = new Set([
-  'associação', 'associacao', 'associações', 'associacoes', 'direitos', 'sociais', 'social',
-  'atividades', 'organizações', 'organizacoes', 'organização', 'organizacao', 'defesa',
-  'desenvolvimento', 'projeto', 'projetos', 'apoio', 'brasil', 'nacional', 'estadual',
-  'municipal', 'público', 'publico', 'pública', 'publica', 'seleção', 'selecao',
-  'chamamento', 'edital', 'fomento', 'recursos', 'execução', 'execucao', 'ações', 'acoes',
-  'através', 'atraves', 'meio', 'forma', 'valor', 'instituições', 'instituicoes',
-  'entidades', 'civil', 'sociedade', 'serviços', 'servicos', 'outros', 'outras',
-  'especificados', 'anteriormente', 'ligadas', 'privada', 'fundação', 'fundacao',
-  'instituto', 'comunitário', 'comunitario', 'comunitária', 'comunitaria', 'interesse',
-  'geral', 'públicas', 'publicas', 'políticas', 'politicas', 'fortalecimento',
-  'promoção', 'promocao', 'programas', 'programa', 'iniciativas', 'estado', 'município',
-  'municipio', 'região', 'regiao', 'objetivo', 'visando', 'celebrar', 'termo'
-]);
 
 const NATIONAL_ROTATION_CITIES = [
   'São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Recife',
@@ -161,25 +165,30 @@ function resolveUfEntry(stateInput: string): { uf: string; code: string; name: s
 }
 
 function hasValidPhone(osc: OSC): boolean {
-  const raw = osc.official_contacts?.ddd_telefone_1 || osc.official_contacts?.ddd_telefone_2 || '';
-  const digits = raw.replace(/\D/g, '');
-  return digits.length >= 10;
+  return Boolean(
+    normalizeBrazilPhoneCanonical(osc.official_contacts?.ddd_telefone_1) ||
+    normalizeBrazilPhoneCanonical(osc.official_contacts?.ddd_telefone_2)
+  );
 }
 
 function isMobilePhone(osc: OSC): boolean {
   const candidates = [osc.official_contacts?.ddd_telefone_1, osc.official_contacts?.ddd_telefone_2];
-  for (const raw of candidates) {
-    let digits = (raw || '').replace(/\D/g, '');
-    if (digits.startsWith('55') && digits.length >= 12) digits = digits.slice(2);
-    if (digits.length >= 10 && ['6', '7', '8', '9'].includes(digits[2])) return true;
-  }
-  return false;
+  return candidates.some(raw => classifyBrazilPhone(raw) === 'mobile');
+}
+
+function isValidEmailString(raw?: string | null): boolean {
+  if (!raw) return false;
+  const val = String(raw).trim();
+  if (!val || /^(n\/a|nao|não|none|null|indisponivel|indisponível)/i.test(val)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
 }
 
 async function fetchIpeaDadosGerais(ipeaId?: number): Promise<string> {
   if (!ipeaId) return '';
   try {
-    const res = await fetch(`https://mapaosc.ipea.gov.br/api/api/osc/dados_gerais/${ipeaId}`);
+    const res = await fetch(`https://mapaosc.ipea.gov.br/api/api/osc/dados_gerais/${ipeaId}`, {
+      signal: AbortSignal.timeout(6000)
+    });
     if (!res.ok) return '';
     const d = await res.json();
     const parts: string[] = [];
@@ -203,7 +212,8 @@ async function fetchBraveWebContext(osc: OSC): Promise<string> {
         Accept: 'application/json',
         'Accept-Encoding': 'gzip',
         'X-Subscription-Token': BRAVE_SEARCH_API_KEY
-      }
+      },
+      signal: AbortSignal.timeout(8000)
     });
     if (!res.ok) {
       console.warn(`  -> Brave Search HTTP ${res.status} for ${osc.nome}`);
@@ -222,20 +232,9 @@ async function fetchBraveWebContext(osc: OSC): Promise<string> {
   }
 }
 
-function normalizePhone(raw?: string | null): string | null {
-  if (!raw) return null;
-  let digits = raw.replace(/\D/g, '');
-  if (!digits) return null;
-  if (digits.startsWith('0')) digits = digits.slice(1);
-  if (digits.length === 10 || digits.length === 11) {
-    digits = `55${digits}`;
-  }
-  return digits.length >= 12 ? digits : null;
-}
-
-async function loadSentPhonesAndKeys(): Promise<{ sentKeys: Set<string>; sentPhones: Set<string> }> {
+async function loadSentPhonesAndKeys(): Promise<{ sentKeys: Set<string>; sentPhoneKeys: Set<string> }> {
   const sentKeys = new Set<string>();
-  const sentPhones = new Set<string>();
+  const sentPhoneKeys = new Set<string>();
   try {
     const raw = await fs.readFile(SENT_LOG_PATH, 'utf-8');
     const parsed = JSON.parse(raw);
@@ -243,14 +242,14 @@ async function loadSentPhonesAndKeys(): Promise<{ sentKeys: Set<string>; sentPho
     for (const [key, val] of Object.entries<any>(entries)) {
       sentKeys.add(key);
       if (val?.phone) {
-        const norm = normalizePhone(val.phone);
-        if (norm) sentPhones.add(norm);
+        const k = canonicalBrazilPhoneKey(val.phone);
+        if (k) sentPhoneKeys.add(k);
       }
     }
   } catch {
     // No sent log yet
   }
-  return { sentKeys, sentPhones };
+  return { sentKeys, sentPhoneKeys };
 }
 
 async function parseCustomPdfEdital(pdfUrl: string): Promise<any> {
@@ -261,7 +260,10 @@ async function parseCustomPdfEdital(pdfUrl: string): Promise<any> {
   }
 
   console.log(`📄 Downloading custom PDF edital from: ${resolvedUrl}`);
-  const response = await fetch(resolvedUrl, { headers: { 'User-Agent': 'TriadeMatchmaker/1.0' } });
+  const response = await fetch(resolvedUrl, {
+    headers: { 'User-Agent': 'TriadeMatchmaker/1.0' },
+    signal: AbortSignal.timeout(15000)
+  });
   if (!response.ok) {
     throw new Error(`Falha ao baixar PDF (${response.status}): ${resolvedUrl}`);
   }
@@ -273,7 +275,10 @@ async function parseCustomPdfEdital(pdfUrl: string): Promise<any> {
 
   const pdfBuffer = Buffer.from(arrayBuffer);
   const parsedPdf = await pdfParse(pdfBuffer).catch(() => ({ text: '' }));
-  const textSlice = (parsedPdf?.text || '').slice(0, 35000);
+  const fullPdfText = parsedPdf?.text || '';
+  const textSlice = fullPdfText.length > 35000
+    ? `${fullPdfText.slice(0, 26000)}\n...\n${fullPdfText.slice(-9000)}`
+    : fullPdfText;
   const useMultimodalPdf = textSlice.trim().length < 200;
 
   if (useMultimodalPdf && pdfBuffer.byteLength > 10 * 1024 * 1024) {
@@ -349,7 +354,7 @@ function isValidLeadRecord(m: any): boolean {
 }
 
 async function fetchFromIpea(url: string) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!response.ok) {
     throw new Error(`IPEA API error: ${response.status} - ${url}`);
   }
@@ -365,7 +370,8 @@ async function fetchBrasilAPIWithBackoff(cnpj: string): Promise<any> {
       const response = await fetch(url, {
         headers: {
           'User-Agent': 'TriadeMatchmaker/1.0'
-        }
+        },
+        signal: AbortSignal.timeout(8000)
       });
       if (response.status === 404) return null;
       if (!response.ok) throw new Error(`BrasilAPI error: ${response.status}`);
@@ -426,71 +432,29 @@ async function loadExistingLeads(cache: Record<string, CacheEntry>): Promise<Mat
   }
 }
 
-function isEditalSuitableForNgos(edital: any): boolean {
-  const nomeNorm = normalizeText(edital.attributes?.nome || '');
-  const resumoNorm = normalizeText(edital.deep_metadata?.resumo_objetivo || '');
-
-  // Exclude individual scholarships (Bolsas), graduate academic programs (Mestrado/Doutorado), corporate subsidies, and utility engineering calls
-  const nonNgoTitlePatterns = [
-    'bolsa ', 'bolsas ', 'pos-graduacao', 'mestrado', 'doutorado', 'iniciacao cientifica', 'pibex',
-    'produtividade em pesquisa', 'catedra', 'subvencao economica',
-    'inovacao para a industria', 'eficiencia energetica', 'pee/aneel',
-    'cpp 001/', 'cpp 002/', 'premio de fotografia', 'longa-metragem'
-  ];
-  if (nonNgoTitlePatterns.some(pattern => nomeNorm.includes(pattern))) {
-    return false;
-  }
-
-  const exclList: string[] = edital.deep_metadata?.criterios_eliminatorios?.natureza_juridica_excluida || [];
-  const forbidsNonProfits = exclList.some(item => {
-    const norm = normalizeText(item);
-    return (
-      norm.includes('sem fins lucrativos') ||
-      norm.includes('exclusivo para pessoa fisica') ||
-      norm.includes('pessoa juridica nao prevista') ||
-      norm === 'pessoa juridica'
-    );
-  });
-
-  if (forbidsNonProfits) return false;
-
-  if (resumoNorm.includes('exclusivamente para pessoas fisicas') || resumoNorm.includes('empresas juniores')) {
-    return false;
-  }
-
-  return true;
-}
-
-async function getTopEditais(existingLeads: MatchResult[]) {
-  const editaisData = await fs.readFile(EDITAIS_PATH, 'utf-8');
-  const editais = JSON.parse(editaisData);
-
+async function getTopEditais(existingLeads: MatchResult[], allEditais: any[]) {
   const now = new Date();
-  const fifteenDaysFromNow = new Date();
-  fifteenDaysFromNow.setDate(now.getDate() + 15);
 
-  const validEditais = editais.filter((edital: any) => {
+  const validEditais = allEditais.filter((edital: any) => {
     if (!edital.deep_metadata) return false;
 
     const criterios = edital.deep_metadata.criterios_eliminatorios;
     if (!criterios || typeof criterios !== 'object' || Object.keys(criterios).length === 0) return false;
 
-    const valor = edital.deep_metadata.financeiro?.valor_maximo_ou_global_reais || 0;
+    const valor = resolveEditalValorBrl(edital) || 0;
     if (valor < 100000) return false;
 
     if (!isEditalSuitableForNgos(edital)) return false;
 
-    const prazo = edital.deep_metadata.prazo_de_inscricao;
-    if (!prazo || prazo === 'Não informado') return true;
+    if (!isEditalWithinDeadlineBuffer(edital, DEFAULT_MIN_DEADLINE_DAYS).valid) return false;
 
-    const prazoDate = new Date(prazo);
-    return prazoDate > fifteenDaysFromNow;
+    return true;
   });
 
   // Sort by value descending
   validEditais.sort((a: any, b: any) => {
-    const valA = a.deep_metadata.financeiro?.valor_maximo_ou_global_reais || 0;
-    const valB = b.deep_metadata.financeiro?.valor_maximo_ou_global_reais || 0;
+    const valA = resolveEditalValorBrl(a) || 0;
+    const valB = resolveEditalValorBrl(b) || 0;
     return valB - valA;
   });
 
@@ -562,9 +526,10 @@ async function getIpeaIdsForRegion(criterios: any, editalId: string, cache: Reco
   if (criterios.municipios_permitidos && criterios.municipios_permitidos.length > 0) {
     const perMuniCap = Math.max(30, Math.ceil(poolTarget / criterios.municipios_permitidos.length) + 10);
     for (const cityString of criterios.municipios_permitidos) {
-      const parts = String(cityString).split(/[-/]/).map(s => s.trim()).filter(Boolean);
-      const cityPart = parts[0] || String(cityString).trim();
-      const rawUfPart = parts.length > 1 ? parts[parts.length - 1] : '';
+      const trimmedCity = String(cityString).trim();
+      const tailMatch = trimmedCity.match(/^(.*?)\s*[-/,]\s*([A-Za-z]{2})$/);
+      const cityPart = tailMatch ? tailMatch[1].trim() : trimmedCity;
+      const rawUfPart = tailMatch ? tailMatch[2].trim() : '';
       const ufEntry = rawUfPart ? resolveUfEntry(rawUfPart) : null;
       const targetUf = ufEntry?.uf || (/^[A-Za-z]{2}$/.test(rawUfPart) ? rawUfPart.toUpperCase() : null);
 
@@ -687,14 +652,19 @@ async function runPipeline() {
   const maxPerEdital = Math.max(1, parseInt(process.env.MAX_CANDIDATES_PER_EDITAL || (isSniperMode ? '80' : '6'), 10));
   const replaceUnsent = (process.env.REPLACE_UNSENT_LEADS || (isSniperMode ? 'true' : 'false')).toLowerCase() === 'true';
 
+  const allEditais: any[] = JSON.parse(await fs.readFile(EDITAIS_PATH, 'utf-8'));
+  const editaisById = new Map<string, any>();
+  for (const e of allEditais) {
+    if (e?.id !== undefined) editaisById.set(String(e.id), e);
+  }
+
   const cache = await loadCache();
   const existingLeads = await loadExistingLeads(cache);
-  const { sentKeys, sentPhones } = await loadSentPhonesAndKeys();
+  const { sentKeys, sentPhoneKeys } = await loadSentPhonesAndKeys();
 
   let topEditais: any[] = [];
   if (targetEditalId) {
-    const editaisRaw = JSON.parse(await fs.readFile(EDITAIS_PATH, 'utf-8'));
-    const found = editaisRaw.find((e: any) => String(e.id) === targetEditalId);
+    const found = editaisById.get(targetEditalId);
     if (!found) {
       throw new Error(`TARGET_EDITAL_ID=${targetEditalId} not found in ${EDITAIS_PATH}`);
     }
@@ -705,8 +675,8 @@ async function runPipeline() {
     topEditais = [parsedEdital];
     console.log(`🎯 Sniper Mode (External PDF): targeting [${parsedEdital.id}] ${parsedEdital.attributes?.nome}`);
   } else {
-    topEditais = await getTopEditais(existingLeads);
-    console.log(`Selected ${topEditais.length} NGO-suitable editais for today's run.`);
+    topEditais = await getTopEditais(existingLeads, allEditais);
+    console.log(`Selected ${topEditais.length} NGO-suitable editais (>= ${DEFAULT_MIN_DEADLINE_DAYS}d BRT) for today's run.`);
   }
 
   const newMatches: MatchResult[] = [];
@@ -724,22 +694,31 @@ async function runPipeline() {
     console.log(`Retrieved ${rawCnpjs.length} fresh CNPJs for this edital from IPEA.`);
 
     if (rawCnpjs.length < (isSniperMode ? poolTarget : 30)) {
-      const allowedStates: string[] = (criterios.estados_permitidos || []).map(
-        (s: string) => resolveUfEntry(String(s))?.uf || String(s).trim().toUpperCase()
-      );
       const cachedCnpjs = Object.keys(cache).filter(cnpj => {
         const entry = cache[cnpj];
         const osc = entry?.osc;
         if (!osc || osc.situacao_cadastral !== 'ATIVA') return false;
         if (entry.evaluated_editais?.includes(String(edital.id))) return false;
-        if (!criterios.abrangencia_nacional && allowedStates.length > 0 && !allowedStates.includes((osc.uf || '').toUpperCase())) {
-          return false;
-        }
-        return true;
+        const age = Math.max(0, currentYear - (osc.ano_fundacao || currentYear));
+        const matchRes = calculateMatches(edital.deep_metadata, [
+          {
+            uf: osc.uf || '',
+            municipio: osc.municipio || '',
+            natureza_juridica: osc.natureza_juridica || '',
+            nome: osc.nome || '',
+            cnae_principal: osc.cnae_primario_descricao || '',
+            idade_anos: age
+          }
+        ]);
+        return Boolean(matchRes[0]?.eligibility?.isEligible);
       });
 
-      const shuffled = cachedCnpjs.sort(() => 0.5 - Math.random());
-      rawCnpjs = [...new Set([...rawCnpjs, ...shuffled])].slice(0, Math.max(150, poolTarget));
+      // Fisher-Yates shuffle for unbiased rotation
+      for (let idx = cachedCnpjs.length - 1; idx > 0; idx--) {
+        const j = Math.floor(Math.random() * (idx + 1));
+        [cachedCnpjs[idx], cachedCnpjs[j]] = [cachedCnpjs[j], cachedCnpjs[idx]];
+      }
+      rawCnpjs = [...new Set([...rawCnpjs, ...cachedCnpjs])].slice(0, Math.max(150, poolTarget));
       console.log(`Total candidate pool after cache supplement: ${rawCnpjs.length} CNPJs.`);
     }
 
@@ -747,19 +726,6 @@ async function runPipeline() {
     const seenRoots = new Map<string, number>();
     const seenNames = new Map<string, number>();
     let apiCalls = 0;
-
-    const globalBlacklist = [
-      'igreja', 'religiosa', 'templo', 'arquidiocese', 'diocese', 'paróquia', 'paroquia',
-      'loja maçônica', 'maconica', 'arls', 'sindicato', 'partido político', 'partido politico',
-      'condomínio', 'condominio', 'escola municipal', 'escola estadual', 'caixa escolar',
-      'colégio municipal', 'colégio estadual', 'conselho estadual', 'conselho municipal',
-      'conselho escolar', 'conselho regional', 'prefeitura', 'secretaria', 'advogados',
-      'escritório', 'contábil', 'contabilidade', 'assessoria contábil', 'assessoria contabil',
-      'comércio', 'associação comercial', 'associacao comercial', 'comercial e empresarial', 'cdl ',
-      'esporte clube', 'futebol clube', 'clube de', 'servidores', 'câmara', 'ministério público',
-      'tribunal', 'polícia', 'bombeiros', 'crea', 'oab', 'cartório', 'hospital municipal',
-      'protecao veicular', 'moto - taxistas', 'motoristas de taxi'
-    ];
 
     for (const cnpj of rawCnpjs) {
       const cached = cache[cnpj];
@@ -774,7 +740,7 @@ async function runPipeline() {
         const bApiData = await fetchBrasilAPIWithBackoff(cnpj);
         await sleep(150);
         if (bApiData && bApiData.descricao_situacao_cadastral === 'ATIVA') {
-          const ano_fundacao = parseInt(bApiData.data_inicio_atividade.split('-')[0], 10);
+          const ano_fundacao = parseInt(String(bApiData.data_inicio_atividade || '').split('-')[0], 10) || currentYear;
 
           oscData = {
             cnpj,
@@ -802,27 +768,36 @@ async function runPipeline() {
       }
 
       if (oscData && oscData.situacao_cadastral === 'ATIVA') {
-        const age = currentYear - oscData.ano_fundacao;
-        const excludedNatures = criterios.natureza_juridica_excluida || [];
+        if (isNonOscOrgName(oscData.nome, oscData.natureza_juridica)) continue;
 
-        const nomeLower = (oscData.nome || '').toLowerCase();
-        const natLower = (oscData.natureza_juridica || '').toLowerCase();
+        const age = Math.max(0, currentYear - (oscData.ano_fundacao || currentYear));
+        const matchRes = calculateMatches(edital.deep_metadata, [
+          {
+            uf: oscData.uf || '',
+            municipio: oscData.municipio || '',
+            natureza_juridica: oscData.natureza_juridica || '',
+            nome: oscData.nome || '',
+            cnae_principal: oscData.cnae_primario_descricao || '',
+            idade_anos: age
+          }
+        ]);
+        if (!matchRes[0]?.eligibility?.isEligible) continue;
 
-        const isGloballyBlacklisted = globalBlacklist.some(kw =>
-          natLower.includes(kw) || nomeLower.includes(kw)
-        );
-
-        const isNaturezaProibida = excludedNatures.some((n: string) => {
-          const nLower = n.toLowerCase();
-          if (nLower.includes('fins lucrativos') && !nLower.includes('sem fins lucrativos')) return false;
-          return natLower.includes(nLower);
+        const rawPhone = oscData.official_contacts?.ddd_telefone_1 || oscData.official_contacts?.ddd_telefone_2;
+        const blockCheck = await checkPartnerBlocklist({
+          cnpj: oscData.cnpj,
+          phone: rawPhone,
+          name: oscData.nome
         });
+        if (blockCheck.blocked) {
+          console.log(`  -> Skipping partner-blocklisted org: ${oscData.nome} (${blockCheck.reason})`);
+          continue;
+        }
 
-        const minAge = criterios.idade_minima_cnpj_anos || 0;
-        const phoneNorm = normalizePhone(oscData.official_contacts?.ddd_telefone_1 || oscData.official_contacts?.ddd_telefone_2);
-        const alreadyContacted = phoneNorm ? sentPhones.has(phoneNorm) : false;
+        const phoneKey = canonicalBrazilPhoneKey(rawPhone);
+        const alreadyContacted = phoneKey ? sentPhoneKeys.has(phoneKey) : false;
         const phoneOk = !isSniperMode || hasValidPhone(oscData);
-        if (age >= minAge && !isNaturezaProibida && !isGloballyBlacklisted && !alreadyContacted && phoneOk) {
+        if (!alreadyContacted && phoneOk) {
           const cnpjRoot = oscData.cnpj.slice(0, 8);
           const orgNameKey = normalizeText(oscData.nome).replace(/[^a-z0-9]/g, '');
           const existingIdx = seenRoots.get(cnpjRoot) ?? (orgNameKey ? seenNames.get(orgNameKey) : undefined);
@@ -914,6 +889,10 @@ async function runPipeline() {
     const topFinalists = await batchAiPreScreen(edital, topHeuristic, maxPerEdital);
     console.log(`Batch AI selected ${topFinalists.length} high-probability finalists for Edital ${edital.id}.`);
 
+    const resolvedEditalValor = resolveEditalValorBrl(edital);
+    const resolvedEditalPrazo = resolveEditalDeadlineIso(edital);
+    const resolvedEditalUrl = resolveEditalUrl(edital);
+
     // --- Stage 2: Dossier + Final Evaluation ---
     for (let i = 0; i < topFinalists.length; i++) {
       const osc = topFinalists[i];
@@ -969,8 +948,8 @@ Resuma de forma enxuta e factual em Markdown:
         await sleep(2500);
       }
 
-      const valorEdital = edital.deep_metadata?.financeiro?.valor_maximo_ou_global_reais
-        ? `R$ ${Number(edital.deep_metadata.financeiro.valor_maximo_ou_global_reais).toLocaleString('pt-BR')}`
+      const valorEdital = resolvedEditalValor
+        ? `R$ ${Number(resolvedEditalValor).toLocaleString('pt-BR')}`
         : 'valor atrativo';
 
       const matchPrompt = `You are a senior grant consultant in Brazil. Evaluate this NGO against the grant below.
@@ -1032,22 +1011,34 @@ Return ONLY a valid JSON object containing:
 
       const finalScore = Number(aiResult.score) || 0;
       if (finalScore >= 55 && aiResult.motivo_match && aiResult.whatsapp_message) {
-        const extractedWa = normalizePhone(aiResult.contatos_encontrados?.whatsapp);
-        const officialPhone = osc.official_contacts?.ddd_telefone_1 || osc.official_contacts?.ddd_telefone_2 || undefined;
-        const preferredWhatsapp = extractedWa && (!isMobilePhone(osc) || extractedWa.length >= 12)
-          ? extractedWa
-          : (aiResult.contatos_encontrados?.whatsapp || officialPhone);
+        const extractedWa = normalizeBrazilPhoneCanonical(aiResult.contatos_encontrados?.whatsapp);
+        const officialCanonical =
+          normalizeBrazilPhoneCanonical(osc.official_contacts?.ddd_telefone_1) ||
+          normalizeBrazilPhoneCanonical(osc.official_contacts?.ddd_telefone_2);
+        const preferredWhatsapp =
+          extractedWa && (classifyBrazilPhone(extractedWa) === 'mobile' || !officialCanonical)
+            ? extractedWa
+            : (officialCanonical || extractedWa || undefined);
+
+        const aiEmail = isValidEmailString(aiResult.contatos_encontrados?.email)
+          ? String(aiResult.contatos_encontrados.email).trim()
+          : undefined;
+        const officialEmail = isValidEmailString(osc.official_contacts?.email)
+          ? String(osc.official_contacts!.email).trim()
+          : undefined;
 
         const resolvedContacts = {
           ...(aiResult.contatos_encontrados || {}),
           whatsapp: preferredWhatsapp,
-          email: aiResult.contatos_encontrados?.email || osc.official_contacts?.email || undefined
+          email: aiEmail || officialEmail || undefined
         };
 
         newMatches.push({
           edital_id: String(edital.id),
           edital_titulo: edital.attributes.nome,
-          edital_url: edital.deep_metadata?.drive_pdf_link || edital.deep_metadata?.link_google_drive || edital.pdf_link || edital.public_url || null,
+          edital_valor: resolvedEditalValor,
+          edital_prazo: resolvedEditalPrazo,
+          edital_url: resolvedEditalUrl,
           osc,
           score: finalScore,
           motivo_match: aiResult.motivo_match,
@@ -1064,7 +1055,7 @@ Return ONLY a valid JSON object containing:
     }
   }
 
-  // Merge new matches with valid rolling history (deduplicate by edital_id + cnpj, keep up to 250 valid leads)
+  // Merge new matches with valid rolling history (purge expired/unsuitable editais and blocklisted partners)
   const previousLeadsToKeep = replaceUnsent
     ? existingLeads.filter(m => sentKeys.has(`${m.edital_id}_${m.osc?.cnpj}`))
     : existingLeads;
@@ -1076,16 +1067,32 @@ Return ONLY a valid JSON object containing:
   const mergedMap = new Map<string, MatchResult>();
   for (const m of [...newMatches, ...previousLeadsToKeep]) {
     if (!isValidLeadRecord(m)) continue;
-    const titleNorm = normalizeText(m.edital_titulo || '');
-    if (
-      titleNorm.includes('bolsas de produtividade') ||
-      titleNorm.includes('eficiencia energetica') ||
-      titleNorm.includes('mestrado') ||
-      titleNorm.includes('doutorado')
-    ) {
+    const key = `${m.edital_id}_${m.osc.cnpj}`;
+    const wasAlreadySent = sentKeys.has(key);
+
+    // Always block partners / competitors (e.g. CESAR, Somax, Pulsar, Lusmar clients)
+    const blockCheck = await checkPartnerBlocklist({
+      cnpj: m.osc?.cnpj,
+      phone: m.contatos_encontrados?.whatsapp || m.osc?.official_contacts?.ddd_telefone_1,
+      name: m.osc?.nome
+    });
+    if (blockCheck.blocked) continue;
+
+    // For unsent leads, verify the underlying edital is still active, NGO-suitable, and within >=21d buffer
+    const linkedEdital = editaisById.get(String(m.edital_id));
+    if (!wasAlreadySent && linkedEdital) {
+      if (!isEditalSuitableForNgos(linkedEdital) || !isEditalWithinDeadlineBuffer(linkedEdital, DEFAULT_MIN_DEADLINE_DAYS).valid) {
+        continue;
+      }
+      // Refresh canonical value/deadline/url on kept records
+      m.edital_valor = m.edital_valor ?? resolveEditalValorBrl(linkedEdital);
+      m.edital_prazo = m.edital_prazo ?? resolveEditalDeadlineIso(linkedEdital);
+      m.edital_url = resolveEditalUrl(linkedEdital) || m.edital_url;
+    } else if (!wasAlreadySent && !String(m.edital_id).startsWith('pdf_')) {
+      // Underlying edital was archived/removed from active DB
       continue;
     }
-    const key = `${m.edital_id}_${m.osc.cnpj}`;
+
     if (!mergedMap.has(key)) {
       mergedMap.set(key, m);
     }
@@ -1100,4 +1107,7 @@ Return ONLY a valid JSON object containing:
   console.log(`Added ${newMatches.length} new quality leads (Total active valid leads saved: ${finalLeads.length}).`);
 }
 
-runPipeline().catch(console.error);
+runPipeline().catch((err) => {
+  console.error('[outbound-match] Fatal error:', err);
+  process.exit(1);
+});

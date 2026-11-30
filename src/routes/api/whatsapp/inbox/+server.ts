@@ -1,7 +1,8 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { google } from 'googleapis';
-import { normalizeBrazilPhone, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
+import { canonicalBrazilPhoneKey, normalizeBrazilPhoneCanonical } from '$lib/phone-utils';
+import { sendWhatsAppText } from '$lib/server/whatsapp-gateway';
 import { logWhatsAppWebhookEvent } from '$lib/server/whatsapp-monitor';
 import diagnosticoCampaignLeadsData from '../../../../data/diagnostico_campaign_leads.json';
 
@@ -43,60 +44,70 @@ function normalizeDigits(raw: string | null | undefined): string {
   return String(raw || '').replace(/\D/g, '');
 }
 
+async function fetchInboxData() {
+  const auth = getGoogleAuth();
+  if (!auth) throw new Error('GCP_DRIVE_CREDENTIALS não configurada.');
+
+  const sheets = google.sheets({ version: 'v4', auth });
+  const waSheetId =
+    (env.WHATSAPP_MONITOR_SHEET_ID || process.env.WHATSAPP_MONITOR_SHEET_ID || '').trim() ||
+    DEFAULT_WHATSAPP_SHEET_ID;
+  const diagSheetId =
+    (env.OSC_DIAGNOSTICO_SHEET_ID || process.env.OSC_DIAGNOSTICO_SHEET_ID || '').trim() ||
+    DEFAULT_DIAGNOSTICO_SHEET_ID;
+
+  // Unbounded column ranges so rows are never silently truncated beyond 500/1000/1200
+  const [waRes, optOutRes, qualRes] = await Promise.all([
+    sheets.spreadsheets.values.get({
+      spreadsheetId: waSheetId,
+      range: 'WhatsApp_Log!A2:J'
+    }),
+    sheets.spreadsheets.values
+      .get({
+        spreadsheetId: waSheetId,
+        range: 'Opt_Out!A2:E'
+      })
+      .catch(() => ({ data: { values: [] } })),
+    sheets.spreadsheets.values
+      .get({
+        spreadsheetId: diagSheetId,
+        range: 'OSCs_Qualificadas!A2:AJ'
+      })
+      .catch(() => ({ data: { values: [] } }))
+  ]);
+
+  return {
+    waRows: waRes.data.values || [],
+    optOutRows: optOutRes.data.values || [],
+    qualRows: qualRes.data.values || []
+  };
+}
+
 export async function GET() {
   try {
-    const auth = getGoogleAuth();
-    if (!auth) {
-      return json({ ok: false, error: 'GCP_DRIVE_CREDENTIALS não configurada.' }, { status: 500 });
-    }
+    const { waRows, optOutRows, qualRows } = await fetchInboxData();
 
-    const sheets = google.sheets({ version: 'v4', auth });
-    const waSheetId =
-      (env.WHATSAPP_MONITOR_SHEET_ID || process.env.WHATSAPP_MONITOR_SHEET_ID || '').trim() ||
-      DEFAULT_WHATSAPP_SHEET_ID;
-    const diagSheetId =
-      (env.OSC_DIAGNOSTICO_SHEET_ID || process.env.OSC_DIAGNOSTICO_SHEET_ID || '').trim() ||
-      DEFAULT_DIAGNOSTICO_SHEET_ID;
-
-    const [waRes, optOutRes, qualRes] = await Promise.all([
-      sheets.spreadsheets.values.get({
-        spreadsheetId: waSheetId,
-        range: 'WhatsApp_Log!A2:J1200'
-      }),
-      sheets.spreadsheets.values
-        .get({
-          spreadsheetId: waSheetId,
-          range: 'Opt_Out!A2:C500'
-        })
-        .catch(() => ({ data: { values: [] } })),
-      sheets.spreadsheets.values
-        .get({
-          spreadsheetId: diagSheetId,
-          range: 'OSCs_Qualificadas!A2:Z500'
-        })
-        .catch(() => ({ data: { values: [] } }))
-    ]);
-
-    // Map static campaign leads by last 8 digits
-    const leadsByLast8 = new Map<string, any>();
+    // Map static campaign leads by DDD-preserving 12-digit canonical key
+    const leadsByKey = new Map<string, any>();
     for (const lead of diagnosticoCampaignLeadsData as any[]) {
-      const norm = normalizeBrazilPhone(lead.phone);
-      if (norm) leadsByLast8.set(norm.slice(-8), { ...lead, phone: norm });
+      const key = canonicalBrazilPhoneKey(lead.phone);
+      const norm = normalizeBrazilPhoneCanonical(lead.phone);
+      if (key) leadsByKey.set(key, { ...lead, phone: norm || lead.phone });
     }
 
-    // Build opted-out phone set (last 8 digits)
-    const optedOutLast8 = new Set<string>();
-    for (const row of optOutRes.data.values || []) {
-      const digits = normalizeDigits(row[1] || row[0]);
-      if (digits.length >= 8) optedOutLast8.add(digits.slice(-8));
+    // Build opted-out phone set using Column B (phone) + DDD-preserving key
+    const optedOutKeys = new Set<string>();
+    for (const row of optOutRows) {
+      const key = canonicalBrazilPhoneKey(row[1]);
+      if (key) optedOutKeys.add(key);
     }
 
-    // Build completed diagnostics map (by CNPJ and by phone last 8)
+    // Build completed diagnostics map (by CNPJ and by DDD-preserving phone key)
     const completedByCnpj = new Map<string, { score: string; tier: string; contatoNome: string; contatoEmail: string }>();
-    const completedByLast8 = new Map<string, { score: string; tier: string; contatoNome: string; contatoEmail: string }>();
-    for (const row of qualRes.data.values || []) {
+    const completedByKey = new Map<string, { score: string; tier: string; contatoNome: string; contatoEmail: string }>();
+    for (const row of qualRows) {
       const cnpj = normalizeDigits(row[1]);
-      const phone = normalizeDigits(row[10]);
+      const phoneKey = canonicalBrazilPhoneKey(row[10]);
       const info = {
         score: String(row[23] || ''),
         tier: String(row[24] || ''),
@@ -104,7 +115,7 @@ export async function GET() {
         contatoEmail: String(row[11] || '')
       };
       if (cnpj.length === 14) completedByCnpj.set(cnpj, info);
-      if (phone.length >= 8) completedByLast8.set(phone.slice(-8), info);
+      if (phoneKey) completedByKey.set(phoneKey, info);
     }
 
     interface InboxMessage {
@@ -146,10 +157,9 @@ export async function GET() {
     }
 
     const threadsMap = new Map<string, ConversationThread>();
-    const rows = waRes.data.values || [];
 
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
+    for (let i = 0; i < waRows.length; i++) {
+      const row = waRows[i];
       const tsBrt = String(row[0] || '').trim();
       const eventType = String(row[1] || '').trim().toLowerCase();
       const rawPhone = String(row[2] || '').trim();
@@ -159,20 +169,20 @@ export async function GET() {
       const replyMessage = String(row[8] || '').trim();
 
       if (!rawPhone || eventType === 'error') continue;
-      const normPhone = normalizeBrazilPhone(rawPhone) || normalizeDigits(rawPhone);
-      if (normPhone.length < 10) continue;
+      const phoneKey = canonicalBrazilPhoneKey(rawPhone);
+      const normPhone = normalizeBrazilPhoneCanonical(rawPhone);
+      if (!phoneKey || !normPhone) continue;
 
-      const last8 = normPhone.slice(-8);
       const parsedDate = parseBrtTimestamp(tsBrt);
       const tsMs = parsedDate ? parsedDate.getTime() : i;
-      const lead = leadsByLast8.get(last8);
+      const lead = leadsByKey.get(phoneKey);
 
-      let thread = threadsMap.get(last8);
+      let thread = threadsMap.get(phoneKey);
       if (!thread) {
         const cleanCnpj = lead?.cnpj ? normalizeDigits(lead.cnpj) : null;
-        const diagInfo = (cleanCnpj && completedByCnpj.get(cleanCnpj)) || completedByLast8.get(last8) || null;
+        const diagInfo = (cleanCnpj && completedByCnpj.get(cleanCnpj)) || completedByKey.get(phoneKey) || null;
         thread = {
-          key: last8,
+          key: phoneKey,
           phone: lead?.phone || normPhone,
           orgNome: lead?.nome || rowOrg || `+${normPhone}`,
           ref: lead?.ref || null,
@@ -183,7 +193,7 @@ export async function GET() {
           cnpj: cleanCnpj,
           hasSim: false,
           hasAudio: false,
-          isOptedOut: optedOutLast8.has(last8),
+          isOptedOut: optedOutKeys.has(phoneKey),
           completedDiagnostico: Boolean(diagInfo),
           diagnosticoScore: diagInfo?.score || null,
           diagnosticoTier: diagInfo?.tier || null,
@@ -197,7 +207,7 @@ export async function GET() {
           lastMessagePreview: '',
           messages: []
         };
-        threadsMap.set(last8, thread);
+        threadsMap.set(phoneKey, thread);
       }
 
       if (eventType === 'opt_out' || intent === 'diagnostico_nao') {
@@ -207,7 +217,7 @@ export async function GET() {
         thread.hasSim = true;
       }
 
-      if (incomingText) {
+      if (incomingText && eventType !== 'manual_reply') {
         const isAudio = incomingText.includes('[Áudio');
         if (isAudio) thread.hasAudio = true;
         thread.messages.push({
@@ -265,6 +275,7 @@ export async function GET() {
       openWindowCount: conversations.filter((c) => c.window24hOpen).length,
       simCount: conversations.filter((c) => c.hasSim).length,
       audioCount: conversations.filter((c) => c.hasAudio).length,
+      optOutCount: conversations.filter((c) => c.isOptedOut).length,
       conversations
     });
   } catch (err: any) {
@@ -282,6 +293,37 @@ export async function POST({ request }) {
 
     if (!phone || !message) {
       return json({ ok: false, error: 'Telefone e mensagem são obrigatórios.' }, { status: 400 });
+    }
+
+    const targetKey = canonicalBrazilPhoneKey(phone);
+    if (!targetKey) {
+      return json({ ok: false, error: 'Número de telefone brasileiro inválido.' }, { status: 400 });
+    }
+
+    // Server-side 24h Meta Cloud API window guard (prevents silent async #131047 failure!)
+    const { waRows } = await fetchInboxData();
+    let lastInboundMs = 0;
+    for (const row of waRows) {
+      const eventType = String(row[1] || '').trim().toLowerCase();
+      const rowKey = canonicalBrazilPhoneKey(row[2]);
+      const incomingText = String(row[7] || '').trim();
+      if (!rowKey || rowKey !== targetKey) continue;
+      if (!incomingText || eventType === 'manual_reply' || eventType === 'error') continue;
+      const d = parseBrtTimestamp(row[0]);
+      if (d && d.getTime() > lastInboundMs) lastInboundMs = d.getTime();
+    }
+
+    const hoursSinceInbound = lastInboundMs > 0 ? (Date.now() - lastInboundMs) / (1000 * 60 * 60) : 999;
+    if (hoursSinceInbound > 23.8) {
+      return json(
+        {
+          ok: false,
+          windowClosed: true,
+          error:
+            'Janela gratuita de 24h da Meta encerrada para este contato. A Meta rejeitaria texto livre (#131047). Use "Abrir no WhatsApp pessoal" (+55 83 99146-2510).'
+        },
+        { status: 422 }
+      );
     }
 
     const result = await sendWhatsAppText(phone, message, {

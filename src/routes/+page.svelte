@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { marked } from 'marked';
+  import DOMPurify from 'dompurify';
+  import { normalizeBrazilPhoneCanonical } from '$lib/phone-utils';
 
   let cnpj = $state('');
   let focoAtividades = $state('');
@@ -21,6 +23,21 @@
   let idadeAnosState = $state(0);
   let cnaeDataState = $state('');
   let whatsappMode = $state<'web' | 'app'>('web');
+
+  function formatDeadlinePtBr(raw: string | null | undefined): string {
+    if (!raw || raw === 'Não informado') return 'Não informado';
+    const isoMatch = String(raw).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) {
+      return `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`;
+    }
+    const parsed = new Date(raw);
+    return Number.isNaN(parsed.getTime()) ? String(raw) : parsed.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  }
+
+  function renderSafeMarkdown(md: string): string {
+    const rawHtml = String(marked.parse(md || ''));
+    return DOMPurify.sanitize(rawHtml);
+  }
 
   onMount(async () => {
     try {
@@ -43,18 +60,17 @@
 
   function openReceptiveWhatsApp(event: MouseEvent, rawPhone: string, orgName: string, editalTitulo: string) {
     event.preventDefault();
-    const digits = (rawPhone || '').replace(/\D/g, '');
-    if (!digits) return;
-    const cleanPhone = digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
+    const canonicalPhone = normalizeBrazilPhoneCanonical(rawPhone);
+    if (!canonicalPhone) return;
     const text = `Olá, equipe da *${orgName}*! Nosso sistema mapeou um edital perfeito para vocês: _${editalTitulo}_. Teriam 5 minutinhos para eu apresentar essa oportunidade?`;
     try {
       navigator.clipboard?.writeText(text);
     } catch {}
     const encoded = encodeURIComponent(text);
     if (whatsappMode === 'app') {
-      window.location.href = `whatsapp://send?phone=55${cleanPhone}&text=${encoded}`;
+      window.location.href = `whatsapp://send?phone=${canonicalPhone}&text=${encoded}`;
     } else {
-      const win = window.open(`https://web.whatsapp.com/send?phone=55${cleanPhone}&text=${encoded}`, 'whatsapp_triade');
+      const win = window.open(`https://web.whatsapp.com/send?phone=${canonicalPhone}&text=${encoded}`, 'whatsapp_triade');
       if (win) win.focus();
     }
   }
@@ -63,6 +79,9 @@
     loading = true;
     errorMsg = null;
     results = null;
+    deepDiveReports = {};
+    deepDiveErrors = {};
+    deepDiveLoading = {};
 
     try {
       const response = await fetch('/api/match', {
@@ -84,7 +103,8 @@
       });
 
       if (!response.ok) {
-        throw new Error('Falha ao buscar matches. Verifique os dados e tente novamente.');
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || 'Falha ao buscar matches. Verifique os dados e tente novamente.');
       }
 
       const data = await response.json();
@@ -185,61 +205,78 @@
     oscDetails = null;
     results = null;
     dossierResult = null;
+    dossierError = null;
+    deepDiveReports = {};
+    deepDiveErrors = {};
+    deepDiveLoading = {};
+    ufState = '';
+    municipioState = '';
+    naturezaJuridicaState = '';
+    idadeAnosState = 0;
+    cnaeDataState = '';
 
     try {
       const cleanCnpj = cnpj.replace(/[^\d]/g, '');
+      if (cleanCnpj.length !== 14) {
+        throw new Error('CNPJ inválido. Informe exatamente 14 dígitos numéricos.');
+      }
 
-      if (cleanCnpj) {
-        try {
-          const brasilApiResponse = await fetch(`/api/cnpj/${cleanCnpj}`);
-          if (brasilApiResponse.ok) {
-            const cnpjData = await brasilApiResponse.json();
+      try {
+        const brasilApiResponse = await fetch(`/api/cnpj/${cleanCnpj}`);
+        if (brasilApiResponse.ok) {
+          const cnpjData = await brasilApiResponse.json();
 
-            oscDetails = {
-              razao_social: cnpjData.razao_social,
-              nome_fantasia: cnpjData.nome_fantasia,
-              email: cnpjData.email,
-              telefone: cnpjData.ddd_telefone_1,
-              logradouro: cnpjData.logradouro,
-              bairro: cnpjData.bairro,
-              municipio: cnpjData.municipio,
-              uf: cnpjData.uf,
-            };
+          oscDetails = {
+            razao_social: cnpjData.razao_social,
+            nome_fantasia: cnpjData.nome_fantasia,
+            email: cnpjData.email,
+            telefone: cnpjData.ddd_telefone_1,
+            logradouro: cnpjData.logradouro,
+            bairro: cnpjData.bairro,
+            municipio: cnpjData.municipio,
+            uf: cnpjData.uf,
+          };
 
-            ufState = cnpjData.uf || '';
-            municipioState = cnpjData.municipio || '';
-            naturezaJuridicaState = cnpjData.natureza_juridica || '';
+          ufState = cnpjData.uf || '';
+          municipioState = cnpjData.municipio || '';
+          naturezaJuridicaState = cnpjData.natureza_juridica || '';
 
-            if (cnpjData.data_inicio_atividade) {
-              const inicioAtividade = new Date(cnpjData.data_inicio_atividade);
+          if (cnpjData.data_inicio_atividade) {
+            const isoMatch = String(cnpjData.data_inicio_atividade).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+            const inicioAtividade = isoMatch
+              ? new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]))
+              : new Date(cnpjData.data_inicio_atividade);
+            if (!Number.isNaN(inicioAtividade.getTime())) {
               const hoje = new Date();
               let idade = hoje.getFullYear() - inicioAtividade.getFullYear();
               const m = hoje.getMonth() - inicioAtividade.getMonth();
               if (m < 0 || (m === 0 && hoje.getDate() < inicioAtividade.getDate())) {
                 idade--;
               }
-              idadeAnosState = idade;
+              idadeAnosState = Math.max(0, idade);
             } else {
               idadeAnosState = 0;
             }
-
-            let cnaeDesc = '';
-            if (cnpjData.cnae_fiscal_descricao) {
-              cnaeDesc += cnpjData.cnae_fiscal_descricao;
-            }
-            if (cnpjData.cnaes_secundarios && Array.isArray(cnpjData.cnaes_secundarios)) {
-              for (const cnae of cnpjData.cnaes_secundarios) {
-                if (cnae.descricao) cnaeDesc += `, ${cnae.descricao}`;
-              }
-            }
-            cnaeDataState = cnaeDesc;
           } else {
-            const errorData = await brasilApiResponse.json().catch(() => ({}));
-            throw new Error(errorData.message || `Falha ao buscar CNPJ (status ${brasilApiResponse.status}). Verifique o número e tente novamente.`);
+            idadeAnosState = 0;
           }
-        } catch (err: any) {
-          throw new Error(err.message || 'Erro de rede ao buscar dados do CNPJ.');
+
+          let cnaeDesc = '';
+          if (cnpjData.cnae_fiscal_descricao) {
+            cnaeDesc += cnpjData.cnae_fiscal_descricao;
+          }
+          if (cnpjData.cnaes_secundarios && Array.isArray(cnpjData.cnaes_secundarios)) {
+            for (const cnae of cnpjData.cnaes_secundarios) {
+              if (cnae.descricao) cnaeDesc += `, ${cnae.descricao}`;
+            }
+          }
+          cnaeDataState = cnaeDesc;
+        } else {
+          const errorData = await brasilApiResponse.json().catch(() => ({}));
+          throw new Error(errorData.message || `Falha ao buscar CNPJ (status ${brasilApiResponse.status}). Verifique o número e tente novamente.`);
         }
+      } catch (err: any) {
+        throw new Error(err.message || 'Erro de rede ao buscar dados do CNPJ.');
       }
     } catch (err: any) {
       errorMsg = err.message || 'Ocorreu um erro desconhecido.';
@@ -393,7 +430,7 @@
           <div class="mt-6 border-t border-gray-200 pt-6">
             <h4 class="text-lg font-bold text-gray-900 mb-4">Dossiê da Organização</h4>
             <div class="prose prose-sm max-w-none text-gray-700 prose-headings:text-gray-900 prose-a:text-blue-600">
-              {@html marked.parse(dossierResult)}
+              {@html renderSafeMarkdown(dossierResult)}
             </div>
           </div>
         {/if}
@@ -417,6 +454,8 @@
         {:else}
           <div class="grid grid-cols-1 gap-4">
             {#each results as match}
+              {@const editalHref = match.public_url || match.deep_metadata?.drive_link || match.pdf_url}
+              {@const waCanonical = normalizeBrazilPhoneCanonical(oscDetails?.telefone)}
               <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
                 <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                   <div class="flex-1">
@@ -433,7 +472,7 @@
 
                       {#if match.prazo_de_inscricao && match.prazo_de_inscricao !== 'Não informado'}
                         <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-50 text-yellow-700 border border-yellow-100">
-                          Prazo: {new Date(match.prazo_de_inscricao).toLocaleDateString('pt-BR')}
+                          Prazo: {formatDeadlinePtBr(match.prazo_de_inscricao)}
                         </div>
                       {:else}
                         <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-50 text-gray-700 border border-gray-200">
@@ -444,9 +483,9 @@
                   </div>
 
                   <div class="flex items-center gap-2">
-                    {#if match.deep_metadata?.drive_link || match.pdf_url}
+                    {#if editalHref}
                       <a
-                        href={match.deep_metadata?.drive_link || match.pdf_url}
+                        href={editalHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="shrink-0 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
@@ -455,9 +494,9 @@
                         Ver Edital
                       </a>
                     {/if}
-                    {#if oscDetails?.telefone}
+                    {#if waCanonical}
                       <a
-                        href="https://web.whatsapp.com/send?phone=55{oscDetails.telefone.replace(/[^\d]/g, '')}"
+                        href="https://web.whatsapp.com/send?phone={waCanonical}"
                         target="whatsapp_triade"
                         onclick={(e) => openReceptiveWhatsApp(e, oscDetails.telefone, oscDetails.nome_fantasia || oscDetails.razao_social, match.titulo)}
                         class="shrink-0 inline-flex items-center px-4 py-2 border border-green-300 shadow-sm text-sm font-medium rounded-md text-green-700 bg-green-50 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors"
@@ -476,7 +515,7 @@
                           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        Reading PDF...
+                        Analisando PDF...
                       {:else}
                         {#if dossierResult}
                           <span class="mr-2">✨</span>
@@ -504,7 +543,7 @@
                 {#if deepDiveReports[match.edital_id]}
                   <div class="mt-6 border-t border-gray-200 pt-6">
                     <div class="flex items-center justify-between mb-4">
-                      <h4 class="text-lg font-bold text-gray-900">Deep Dive Consulting Report</h4>
+                      <h4 class="text-lg font-bold text-gray-900">Relatório Consultivo de Profundidade</h4>
                       {#if deepDiveReports[match.edital_id].used_dossier}
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 border border-purple-200">
                           Contexto: Dados Oficiais + Web Dossiê Avançado
@@ -531,7 +570,7 @@
                           <span class="text-xl mr-2">📄</span> Documentos Faltantes/Requeridos
                         </h5>
                         <ul class="list-disc pl-8 space-y-1 text-sm text-gray-700">
-                          {#each deepDiveReports[match.edital_id].missing_documents as doc}
+                          {#each (deepDiveReports[match.edital_id].missing_documents || []) as doc}
                             <li>{doc}</li>
                           {/each}
                         </ul>
@@ -542,7 +581,7 @@
                           <span class="text-xl mr-2">⚖️</span> Requisitos Estatutários
                         </h5>
                         <ul class="list-disc pl-8 space-y-1 text-sm text-gray-700">
-                          {#each deepDiveReports[match.edital_id].statute_requirements as req}
+                          {#each (deepDiveReports[match.edital_id].statute_requirements || []) as req}
                             <li>{req}</li>
                           {/each}
                         </ul>
@@ -553,7 +592,7 @@
                           <span class="text-xl mr-2">💡</span> Ideias de Projetos Customizadas
                         </h5>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {#each deepDiveReports[match.edital_id].project_ideas as idea}
+                          {#each (deepDiveReports[match.edital_id].project_ideas || []) as idea}
                             <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
                               <h6 class="font-bold text-blue-900 text-sm mb-2">{idea.title}</h6>
                               <p class="text-sm text-blue-800">{idea.description}</p>

@@ -2,7 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { marked } from 'marked';
   import DOMPurify from 'dompurify';
-  import MondayFollowupPanel from './MondayFollowupPanel.svelte';
+  import { normalizeBrazilPhoneCanonical, classifyBrazilPhone } from '$lib/phone-utils';
 
   export let leads: any[] = [];
   export let bancoEditais: any[] = [];
@@ -18,7 +18,7 @@
   let hideContactedOrArchived = false;
   let onlyStarred = false;
   let onlyWhatsApp = false;
-  let minDaysFilter = 15;
+  let minDaysFilter = 21;
 
   // WhatsApp Launch Mode (configured inside Automação WA tab; defaults to 'web')
   let whatsappMode: 'api' | 'app' | 'web' = 'web';
@@ -29,16 +29,7 @@
   let messageModeByCard: Record<string, 'opener' | 'initial' | 'followup'> = {};
   let customMessagesByCardMode: Record<string, string> = {};
 
-  // --- In-Browser Gateway Configuration (for 7-day experiment setup) ---
-  let customGatewayConfig = {
-    provider: 'whapi' as 'whapi' | 'zapi' | 'greenapi' | 'evolution',
-    apiUrl: 'https://gate.whapi.cloud',
-    apiToken: '',
-    instanceId: 'triade'
-  };
-  let gatewayConfigSavedMsg = '';
-
-  // --- Business-Hours Automation Queue & 7-Day Experiment Analytics ---
+  // --- Business-Hours Automation Queue & Experiment Analytics ---
   interface QueuedLeadItem {
     key: string;
     lead: any;
@@ -104,6 +95,9 @@
     clockTimer = setInterval(updateBrasiliaClock, 20000);
 
     try {
+      // Remove legacy plaintext browser-stored WhatsApp API token if present
+      localStorage.removeItem('triade_whatsapp_gateway_v1');
+
       const saved = localStorage.getItem('triade_outbound_crm_v1');
       if (saved) crmState = JSON.parse(saved);
 
@@ -114,11 +108,6 @@
 
       const savedQueue = localStorage.getItem('triade_whatsapp_queue_v1');
       if (savedQueue) autoQueue = JSON.parse(savedQueue);
-
-      const savedGw = localStorage.getItem('triade_whatsapp_gateway_v1');
-      if (savedGw) {
-        customGatewayConfig = { ...customGatewayConfig, ...JSON.parse(savedGw) };
-      }
     } catch {
       crmState = {};
     }
@@ -128,8 +117,8 @@
       if (res.ok) {
         const data = await res.json();
         gatewayStatus = {
-          provider: customGatewayConfig.apiToken ? customGatewayConfig.provider : data.provider,
-          configured: !!customGatewayConfig.apiToken || data.configured
+          provider: data.provider || 'simulation',
+          configured: !!data.configured
         };
       }
     } catch {}
@@ -139,22 +128,6 @@
     if (queueTimer) clearTimeout(queueTimer);
     if (clockTimer) clearInterval(clockTimer);
   });
-
-  function saveGatewayConfig() {
-    try {
-      localStorage.setItem('triade_whatsapp_gateway_v1', JSON.stringify(customGatewayConfig));
-      gatewayStatus = {
-        provider: customGatewayConfig.apiToken ? customGatewayConfig.provider : 'simulation',
-        configured: !!customGatewayConfig.apiToken
-      };
-      if (customGatewayConfig.apiToken) {
-        whatsappMode = 'api';
-        localStorage.setItem('triade_whatsapp_mode', 'api');
-      }
-      gatewayConfigSavedMsg = '✓ Configuração salva! Disparo sem abrir abas ativado.';
-      setTimeout(() => { gatewayConfigSavedMsg = ''; }, 4000);
-    } catch {}
-  }
 
   function saveQueue() {
     try {
@@ -212,7 +185,7 @@
       if (diasRestantes < 0) {
         return { label: `Encerrado (${dateFormatted})`, color: 'bg-red-100 text-red-800 border-red-200' };
       }
-      if (diasRestantes <= 15) {
+      if (diasRestantes <= 21) {
         return { label: `⚠️ ${dateFormatted} (${diasRestantes}d)`, color: 'bg-amber-100 text-amber-800 border-amber-300' };
       }
       return { label: `⏳ ${dateFormatted} (${diasRestantes}d)`, color: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
@@ -220,10 +193,12 @@
     return { label: `⏳ ${dateFormatted}`, color: 'bg-gray-100 text-gray-700 border-gray-200' };
   }
 
-  // Group valid leads by Edital and sort explicitly by highest score & value (never rely on JS numeric object key order!)
+  // Unified filtered leads meeting score and active deadline buffer
+  let activeLeads: any[] = [];
   let groupedLeads: Record<string, any> = {};
   let groupedEditaisList: Array<[string, any]> = [];
   $: {
+    const validLeads: any[] = [];
     const map: Record<string, any> = {};
     for (const lead of leads) {
       if (!lead || !lead.score || lead.score <= 0 || lead.motivo_match === 'Failed') continue;
@@ -231,6 +206,7 @@
       if (minDaysFilter > 0 && dias !== null && dias !== undefined && dias < minDaysFilter) {
         continue;
       }
+      validLeads.push(lead);
       const id = String(lead.edital_id);
       if (!map[id]) {
         map[id] = {
@@ -249,6 +225,7 @@
         map[id].maxScore = lead.score;
       }
     }
+    activeLeads = validLeads;
     groupedLeads = map;
     groupedEditaisList = Object.entries(map).sort((a, b) => {
       if (b[1].maxScore !== a[1].maxScore) return b[1].maxScore - a[1].maxScore;
@@ -261,24 +238,27 @@
     selectedEditalId = groupedEditaisList[0][0];
   }
 
-  $: if (!sdrSelectedLeadKey && leads.length > 0) {
-    const firstLead = leads[0];
+  $: if (
+    (!sdrSelectedLeadKey || !activeLeads.some(l => getLeadKey(l.edital_id, l.osc?.cnpj) === sdrSelectedLeadKey)) &&
+    activeLeads.length > 0
+  ) {
+    const firstLead = activeLeads[0];
     sdrSelectedLeadKey = getLeadKey(firstLead.edital_id, firstLead.osc?.cnpj);
   }
 
-  // --- 7-Day Experiment Analytics Computed Metrics ---
-  $: totalLeadsWithPhone = leads.filter(l => hasAnyPhone(l)).length;
-  $: totalMobileLeads = leads.filter(l => getPhoneType(l) === 'mobile').length;
+  // --- Experiment Analytics Computed Metrics (based on active filtered leads) ---
+  $: totalLeadsWithPhone = activeLeads.filter(l => hasAnyPhone(l)).length;
+  $: totalMobileLeads = activeLeads.filter(l => getPhoneType(l) === 'mobile').length;
   $: sentQueueItems = autoQueue.filter(i => i.status === 'sent');
   $: repliedQueueItems = autoQueue.filter(i => !!i.replyIntent);
 
-  let openDossierIndex: number | null = null;
+  let openDossierKey: string | null = null;
 
   // Navigation Tabs: 'daily' | 'manual' | 'automation'
   let activeTab: 'daily' | 'manual' | 'automation' = 'daily';
   let editalSource: 'banco' | 'link' = 'banco';
   let bancoSearchFilter = '';
-  let bancoMinDays = 20;
+  let bancoMinDays = 21;
   let manualSearchPdfUrl = '';
   let manualSearchKeywords = '';
   let manualSearchEditalId = '';
@@ -308,29 +288,32 @@
     return 'text-orange-700 bg-orange-100 border border-orange-200';
   }
 
-  function toggleDossier(index: number) {
-    openDossierIndex = openDossierIndex === index ? null : index;
+  function toggleDossier(key: string) {
+    openDossierKey = openDossierKey === key ? null : key;
   }
 
-  function getCleanPhoneNumber(lead: any): string | null {
-    const raw = lead.contatos_encontrados?.whatsapp || lead.osc?.official_contacts?.ddd_telefone_1 || lead.osc?.official_contacts?.ddd_telefone_2;
-    if (!raw) return null;
-    const digits = raw.toString().replace(/\D/g, '');
-    if (digits.length < 10) return null;
-    return digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
+  function getCanonicalPhone(lead: any): string | null {
+    const candidates = [
+      lead.contatos_encontrados?.whatsapp,
+      lead.osc?.official_contacts?.ddd_telefone_1,
+      lead.osc?.official_contacts?.ddd_telefone_2
+    ];
+    for (const raw of candidates) {
+      const canonical = normalizeBrazilPhoneCanonical(raw);
+      if (canonical) return canonical;
+    }
+    return null;
   }
 
   function getPhoneType(lead: any): 'mobile' | 'landline' | null {
-    const clean = getCleanPhoneNumber(lead);
-    if (!clean || clean.length < 10) return null;
-    const local = clean.slice(2);
-    if (local.length === 9 && local.startsWith('9')) return 'mobile';
-    if (local.length === 8 && (local.startsWith('8') || local.startsWith('9') || local.startsWith('7'))) return 'mobile';
-    return 'landline';
+    const canonical = getCanonicalPhone(lead);
+    if (!canonical) return null;
+    const kind = classifyBrazilPhone(canonical);
+    return kind === 'mobile' ? 'mobile' : kind === 'landline' ? 'landline' : null;
   }
 
   function hasAnyPhone(lead: any): boolean {
-    return !!getCleanPhoneNumber(lead);
+    return !!getCanonicalPhone(lead);
   }
 
   function buildAntiBanOpener(lead: any): string {
@@ -367,13 +350,13 @@
   }
 
   function getWhatsAppLink(lead: any, message: string): string | null {
-    const cleanPhone = getCleanPhoneNumber(lead);
-    if (!cleanPhone) return null;
+    const canonicalPhone = getCanonicalPhone(lead);
+    if (!canonicalPhone) return null;
     const encoded = encodeURIComponent(message || '');
     if (whatsappMode === 'app') {
-      return `whatsapp://send?phone=55${cleanPhone}&text=${encoded}`;
+      return `whatsapp://send?phone=${canonicalPhone}&text=${encoded}`;
     }
-    return `https://web.whatsapp.com/send?phone=55${cleanPhone}&text=${encoded}`;
+    return `https://web.whatsapp.com/send?phone=${canonicalPhone}&text=${encoded}`;
   }
 
   function copyMessageOnly(lead: any, message: string) {
@@ -389,8 +372,8 @@
 
   async function openWhatsAppSmart(event: MouseEvent, lead: any, message: string, markContacted = true) {
     event.preventDefault();
-    const cleanPhone = getCleanPhoneNumber(lead);
-    if (!cleanPhone) return;
+    const canonicalPhone = getCanonicalPhone(lead);
+    if (!canonicalPhone) return;
     const key = getLeadKey(lead.edital_id || 'manual', lead.osc?.cnpj || '');
 
     try {
@@ -408,13 +391,12 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            phone: `55${cleanPhone}`,
+            phone: canonicalPhone,
             message,
             lead,
             useTwoStepOpener: false,
             enforceBusinessHours: false,
-            forceSendOutsideHours: true,
-            overrideConfig: customGatewayConfig.apiToken ? customGatewayConfig : undefined
+            forceSendOutsideHours: true
           })
         });
       } catch {}
@@ -426,9 +408,9 @@
 
     const encoded = encodeURIComponent(message || '');
     if (whatsappMode === 'app') {
-      window.location.href = `whatsapp://send?phone=55${cleanPhone}&text=${encoded}`;
+      window.location.href = `whatsapp://send?phone=${canonicalPhone}&text=${encoded}`;
     } else {
-      const url = `https://web.whatsapp.com/send?phone=55${cleanPhone}&text=${encoded}`;
+      const url = `https://web.whatsapp.com/send?phone=${canonicalPhone}&text=${encoded}`;
       const win = window.open(url, 'whatsapp_triade');
       if (win) {
         win.focus();
@@ -438,8 +420,8 @@
 
   // --- Business-Hours Queue Functions ---
   function addLeadToAutoQueue(lead: any, customMsg?: string) {
-    const cleanPhone = getCleanPhoneNumber(lead);
-    if (!cleanPhone) return;
+    const canonicalPhone = getCanonicalPhone(lead);
+    if (!canonicalPhone) return;
     const key = getLeadKey(lead.edital_id, lead.osc?.cnpj);
     if (autoQueue.some(item => item.key === key)) return;
 
@@ -450,7 +432,7 @@
       {
         key,
         lead,
-        phone: `55${cleanPhone}`,
+        phone: canonicalPhone,
         phoneType: pType,
         message: msg,
         useTwoStepOpener: useTwoStepAntiBan,
@@ -462,7 +444,7 @@
   }
 
   function enqueueAllLeadsForExperiment(minScore = 0, onlyMobile = false) {
-    const sorted = [...leads].sort((a, b) => {
+    const sorted = [...activeLeads].sort((a, b) => {
       const mA = getPhoneType(a) === 'mobile' ? 1 : 0;
       const mB = getPhoneType(b) === 'mobile' ? 1 : 0;
       if (mA !== mB) return mB - mA;
@@ -491,6 +473,14 @@
     saveQueue();
   }
 
+  function escapeCsvCell(raw: unknown): string {
+    let str = String(raw ?? '').replace(/\r?\n/g, ' ');
+    if (/^[=+\-@\t\r]/.test(str)) {
+      str = `'${str}`;
+    }
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
   function exportExperimentCsv() {
     const headers = [
       'CNPJ',
@@ -510,29 +500,31 @@
     const rows = autoQueue.map(item => {
       const crmSt = crmState[item.key]?.status || 'pending';
       return [
-        item.lead?.osc?.cnpj || '',
-        `"${(item.lead?.osc?.nome || '').replace(/"/g, '""')}"`,
-        item.lead?.osc?.uf || '',
-        `"${(item.lead?.osc?.municipio || '').replace(/"/g, '""')}"`,
-        item.lead?.edital_id || '',
-        item.lead?.score || 0,
-        item.phone,
-        item.phoneType,
-        item.useTwoStepOpener ? 'Anti-Ban 2 Linhas' : 'Pitch Completo',
-        item.status,
-        item.sentAt || '',
-        crmSt,
-        `"${(item.replyIntent || '').replace(/"/g, '""')}"`
+        escapeCsvCell(item.lead?.osc?.cnpj || ''),
+        escapeCsvCell(item.lead?.osc?.nome || ''),
+        escapeCsvCell(item.lead?.osc?.uf || ''),
+        escapeCsvCell(item.lead?.osc?.municipio || ''),
+        escapeCsvCell(item.lead?.edital_id || ''),
+        escapeCsvCell(item.lead?.score || 0),
+        escapeCsvCell(item.phone),
+        escapeCsvCell(item.phoneType),
+        escapeCsvCell(item.useTwoStepOpener ? 'Anti-Ban 2 Linhas' : 'Pitch Completo'),
+        escapeCsvCell(item.status),
+        escapeCsvCell(item.sentAt || ''),
+        escapeCsvCell(crmSt),
+        escapeCsvCell(item.replyIntent || '')
       ].join(',');
     });
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
-    const encodedUri = encodeURI(csvContent);
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
+    link.setAttribute('href', url);
     link.setAttribute('download', `experimento_whatsapp_triade_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function processNextInQueue() {
@@ -566,8 +558,7 @@
           lead: item.lead,
           useTwoStepOpener: item.useTwoStepOpener,
           enforceBusinessHours: !forceSendOutsideBusinessHours,
-          forceSendOutsideHours: forceSendOutsideBusinessHours,
-          overrideConfig: customGatewayConfig.apiToken ? customGatewayConfig : undefined
+          forceSendOutsideHours: forceSendOutsideBusinessHours
         })
       });
 
@@ -609,7 +600,7 @@
     if (!textToSend) return;
 
     const selectedLead =
-      leads.find(l => getLeadKey(l.edital_id, l.osc?.cnpj) === sdrSelectedLeadKey) || leads[0] || null;
+      activeLeads.find(l => getLeadKey(l.edital_id, l.osc?.cnpj) === sdrSelectedLeadKey) || activeLeads[0] || null;
 
     const nowStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     sdrConversation = [
@@ -627,8 +618,7 @@
           simulator: true,
           incomingText: textToSend,
           lead: selectedLead,
-          history: sdrConversation.map(m => ({ role: m.role, text: m.text })),
-          overrideConfig: customGatewayConfig.apiToken ? customGatewayConfig : undefined
+          history: sdrConversation.map(m => ({ role: m.role, text: m.text }))
         })
       });
 
@@ -799,7 +789,7 @@
       <div class="flex items-center justify-between">
         <h1 class="text-xl font-bold text-gray-900">Radar de Prospecção</h1>
         <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
-          {bancoEditais.length} editais ativos
+          {filteredBancoEditais.length} editais ativos
         </span>
       </div>
 
@@ -815,7 +805,7 @@
           class="pb-2 font-medium {activeTab === 'manual' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-gray-500 hover:text-gray-700'}"
           onclick={() => { activeTab = 'manual'; }}
         >
-          Busca Manual ({bancoEditais.length})
+          Busca Manual ({filteredBancoEditais.length})
         </button>
         <button
           class="pb-2 font-semibold flex items-center gap-1 {activeTab === 'automation' ? 'text-green-700 border-b-2 border-green-600' : 'text-gray-500 hover:text-gray-700'}"
@@ -837,7 +827,7 @@
           {@const badge = formatPrazoBadge(data.prazo, data.dias_restantes)}
           <button
             class="w-full text-left p-4 border-b border-gray-100 hover:bg-indigo-50 transition-colors {selectedEditalId === id ? 'bg-indigo-50 border-l-4 border-indigo-600' : 'border-l-4 border-transparent'}"
-            onclick={() => { selectedEditalId = id; openDossierIndex = null; }}
+            onclick={() => { selectedEditalId = id; openDossierKey = null; }}
           >
             <div class="flex justify-between items-start gap-2">
               <h3 class="font-semibold text-sm text-gray-900 line-clamp-2">{data.titulo}</h3>
@@ -864,7 +854,7 @@
           <div class="flex space-x-4 mb-2">
             <label class="inline-flex items-center cursor-pointer">
               <input type="radio" bind:group={editalSource} value="banco" class="form-radio text-indigo-600 h-4 w-4" />
-              <span class="ml-2 text-sm font-medium text-gray-700">Banco Prosas ({filteredBancoEditais.length})</span>
+              <span class="ml-2 text-sm font-medium text-gray-700">Banco de Editais ({filteredBancoEditais.length})</span>
             </label>
             <label class="inline-flex items-center cursor-pointer">
               <input type="radio" bind:group={editalSource} value="link" class="form-radio text-indigo-600 h-4 w-4" />
@@ -879,7 +869,7 @@
                 <select bind:value={bancoMinDays} class="border border-gray-300 rounded px-2 py-1 text-xs bg-white">
                   <option value={0}>Qualquer prazo aberto</option>
                   <option value={15}>Mínimo 15 dias restantes</option>
-                  <option value={20}>Mínimo 20 dias restantes</option>
+                  <option value={21}>Mínimo 21 dias restantes (Padrão)</option>
                   <option value={30}>Mínimo 30 dias restantes</option>
                 </select>
               </div>
@@ -975,7 +965,7 @@
               type="text"
               bind:value={manualSearchKeywords}
               placeholder="Ex: mulheres, reciclagem, idosos, musical..."
-              class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              class="mt-1 block w-full px-3 py-2 text-sm border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />
           </div>
 
@@ -1008,56 +998,26 @@
             </p>
           </div>
 
-          <!-- Instant Gateway Configurator -->
+          <!-- Server-side Gateway Status (credentials managed safely via server env vars) -->
           <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-2.5 text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-gray-800">🔌 Conectar WhatsApp via API (0 Abas):</span>
+              <span class="font-bold text-gray-800">🔌 Gateway WhatsApp (Servidor):</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {gatewayStatus.configured ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">
                 {gatewayStatus.configured ? `Ativo (${gatewayStatus.provider})` : 'Modo Simulação'}
               </span>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-medium text-gray-600">Provedor API:</label>
-                <select bind:value={customGatewayConfig.provider} class="mt-0.5 w-full px-2 py-1 text-xs border border-gray-300 rounded bg-white">
-                  <option value="whapi">Whapi.cloud (5d Grátis)</option>
-                  <option value="zapi">Z-API (BR)</option>
-                  <option value="greenapi">Green-API</option>
-                  <option value="evolution">Evolution API</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-gray-600">Modo do Botão Manual:</label>
-                <select bind:value={whatsappMode} onchange={() => setWhatsAppMode(whatsappMode)} class="mt-0.5 w-full px-2 py-1 text-xs border border-gray-300 rounded bg-white">
-                  <option value="web">🌐 WhatsApp Web</option>
-                  <option value="app">⚡ App Windows</option>
-                  <option value="api">🚀 API Direto (0 Abas)</option>
-                </select>
-              </div>
-            </div>
-
             <div>
-              <label class="block text-[11px] font-medium text-gray-600">API Token (Whapi / Z-API):</label>
-              <div class="flex gap-1.5 mt-0.5">
-                <input
-                  type="password"
-                  bind:value={customGatewayConfig.apiToken}
-                  placeholder="Cole o Token da sua instância..."
-                  class="flex-1 px-2 py-1 text-xs border border-gray-300 rounded bg-white"
-                />
-                <button
-                  type="button"
-                  onclick={saveGatewayConfig}
-                  class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700"
-                >
-                  Salvar
-                </button>
-              </div>
-              {#if gatewayConfigSavedMsg}
-                <p class="text-[11px] text-emerald-700 font-semibold mt-1">{gatewayConfigSavedMsg}</p>
-              {/if}
+              <label class="block text-[11px] font-medium text-gray-600">Modo do Botão Manual:</label>
+              <select bind:value={whatsappMode} onchange={() => setWhatsAppMode(whatsappMode)} class="mt-0.5 w-full px-2 py-1.5 text-xs border border-gray-300 rounded bg-white">
+                <option value="web">🌐 WhatsApp Web</option>
+                <option value="app">⚡ App Desktop</option>
+                <option value="api">🚀 API Oficial (Servidor)</option>
+              </select>
             </div>
+            <p class="text-[11px] text-gray-500">
+              Credenciais da Meta Cloud API são gerenciadas exclusivamente no servidor (Vercel Env) para segurança LGPD.
+            </p>
           </div>
 
           <div class="space-y-2">
@@ -1270,9 +1230,9 @@
                   <div class="flex items-center space-x-2">
                     <button
                       class="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
-                      onclick={() => toggleDossier(index)}
+                      onclick={() => toggleDossier(leadKey)}
                     >
-                      {openDossierIndex === index ? '▲ Ocultar Dossiê' : '▼ Ver Dossiê'}
+                      {openDossierKey === leadKey ? '▲ Ocultar Dossiê' : '▼ Ver Dossiê'}
                     </button>
                     <span class="text-gray-300">|</span>
                     <button
@@ -1332,7 +1292,7 @@
                   </div>
                 </div>
 
-                {#if openDossierIndex === index}
+                {#if openDossierKey === leadKey}
                   <div class="mt-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <div class="prose prose-sm max-w-none text-gray-700">
                       {@html DOMPurify.sanitize(marked.parse(lead.dossieText || '*Dossiê não disponível*') as string)}
@@ -1360,10 +1320,11 @@
       <div class="flex-1 overflow-y-auto p-6 space-y-6">
         {#if manualSearchResults.length === 0 && !manualSearchLoading}
           <div class="flex flex-col items-center justify-center text-gray-500 h-full space-y-2">
-            <p class="font-medium">Escolha qualquer um dos {bancoEditais.length} editais abertos à esquerda (ou cole o link de um PDF) e clique em Prospectar.</p>
+            <p class="font-medium">Escolha qualquer um dos {filteredBancoEditais.length} editais abertos à esquerda (ou cole o link de um PDF) e clique em Prospectar.</p>
           </div>
         {:else}
           {#each manualSearchResults as lead, index}
+            {@const manualKey = `manual_${getLeadKey(lead.edital_id || 'pdf', lead.osc?.cnpj || String(index))}`}
             {#if lead.loading}
               <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 animate-pulse flex justify-between items-center">
                 <div>
@@ -1406,9 +1367,9 @@
                   <div class="flex justify-between items-center pt-2">
                     <button
                       class="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
-                      onclick={() => toggleDossier(index + 1000)}
+                      onclick={() => toggleDossier(manualKey)}
                     >
-                      {openDossierIndex === (index + 1000) ? '▲ Ocultar Dossiê' : '▼ Ver Dossiê'}
+                      {openDossierKey === manualKey ? '▲ Ocultar Dossiê' : '▼ Ver Dossiê'}
                     </button>
                     <div class="flex space-x-2">
                       {#if lead.edital_url}
@@ -1433,7 +1394,7 @@
                       {/if}
                     </div>
                   </div>
-                  {#if openDossierIndex === (index + 1000)}
+                  {#if openDossierKey === manualKey}
                     <div class="mt-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                       <div class="prose prose-sm max-w-none text-gray-700">
                         {@html DOMPurify.sanitize(marked.parse(lead.dossieText || '*Dossiê não disponível*') as string)}
@@ -1447,16 +1408,14 @@
         {/if}
       </div>
     {:else}
-      <!-- Right Pane for Automation Tab: Monday 16/11 Approved Batch + 7-Day Experiment Analytics + Queue + AI SDR Simulator -->
+      <!-- Right Pane for Automation Tab: Analytics + Queue + AI SDR Simulator -->
       <div class="flex-1 overflow-y-auto p-6 space-y-6">
-        <MondayFollowupPanel overrideConfig={customGatewayConfig.apiToken ? customGatewayConfig : undefined} />
-
         <div class="bg-white rounded-xl shadow-sm border border-purple-200 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-purple-900">📊 Telemetria do Experimento de 7 Dias (Todos os Leads)</h3>
+              <h3 class="text-sm font-bold text-purple-900">📊 Telemetria de Prospecção (Leads Ativos ≥ {minDaysFilter}d)</h3>
               <p class="text-xs text-gray-600">
-                Acompanhe quantos e quais perfis de OSCs recebem e respondem às mensagens da Angela.
+                Acompanhe quantos e quais perfis de OSCs recebem e respondem às mensagens da Tríade.
               </p>
             </div>
             <button
@@ -1532,7 +1491,7 @@
           <div class="divide-y divide-gray-100 max-h-72 overflow-y-auto">
             {#if autoQueue.length === 0}
               <div class="p-6 text-center text-xs text-gray-500">
-                Nenhuma ONG na fila. Clique em <strong>"🧪 Enfileirar TODOS os Leads"</strong> à esquerda para carregar todos os leads para o experimento!
+                Nenhuma ONG na fila. Clique em <strong>"🧪 Enfileirar TODOS os Leads"</strong> à esquerda para carregar todos os leads ativos!
               </div>
             {:else}
               {#each autoQueue as item}
@@ -1614,7 +1573,7 @@
                 bind:value={sdrSelectedLeadKey}
                 class="w-full px-3 py-1.5 text-xs border border-gray-300 rounded-md bg-white"
               >
-                {#each leads.slice(0, 60) as l}
+                {#each activeLeads.slice(0, 60) as l}
                   <option value={getLeadKey(l.edital_id, l.osc?.cnpj)}>
                     [{l.score}%] {l.osc?.nome} ({l.osc?.municipio}/{l.osc?.uf}) — Edital: {formatCurrency(l.edital_valor)}
                   </option>
@@ -1690,7 +1649,7 @@
             {#if sdrLoading}
               <div class="flex justify-end">
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5 text-xs text-emerald-800 animate-pulse font-medium">
-                  🧠 Gemini 2.5 analisando intenção, consultando edital e redigindo resposta...
+                  🧠 IA analisando intenção, consultando edital e redigindo resposta...
                 </div>
               </div>
             {/if}

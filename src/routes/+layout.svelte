@@ -3,10 +3,12 @@
   import { page } from '$app/state';
 
   let { children } = $props();
-  const isPublicDiagnostico = $derived(page.url.pathname.startsWith('/diagnostico'));
+  const isStandalonePage = $derived(
+    page.url.pathname.startsWith('/diagnostico') || page.url.pathname.startsWith('/login')
+  );
 </script>
 
-{#if isPublicDiagnostico}
+{#if isStandalonePage}
   {@render children()}
 {:else}
 <div class="flex h-screen bg-gray-50 font-sans">
@@ -52,7 +54,7 @@
       </a>
     </nav>
 
-    <div class="p-4 border-t border-indigo-800">
+    <div class="p-4 border-t border-indigo-800 flex items-center justify-between gap-2">
       <div class="flex items-center">
         <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold">
           A
@@ -62,6 +64,15 @@
           <p class="text-xs text-indigo-300">Consultora</p>
         </div>
       </div>
+      <form method="POST" action="/logout">
+        <button
+          type="submit"
+          title="Sair do painel"
+          class="text-xs px-2.5 py-1 rounded-md bg-indigo-800 hover:bg-indigo-700 text-indigo-200 hover:text-white transition-colors"
+        >
+          Sair
+        </button>
+      </form>
     </div>
   </div>
 

@@ -46,6 +46,11 @@ export interface DiagnosticoInput {
   experiencia: ExperienciaStatus;
   conta_pj_ativa: boolean;
   selos: string[];
+  /** Optional server-verified Receita Federal status (e.g., 'ATIVA', 'BAIXADA', 'INAPTA') */
+  situacao_cadastral?: string;
+  /** Optional Receita Federal legal nature + name for MROSC suitability warnings */
+  natureza_juridica?: string;
+  razao_social?: string;
 }
 
 export interface DiagnosticoPendencia {
@@ -75,6 +80,8 @@ export interface DiagnosticoResult {
   };
 }
 
+const VALID_SELO_IDS = new Set<string>(SELOS_OPTIONS.map((s) => s.id));
+
 /**
  * Calcula o Índice de Prontidão (0 a 100) e classificação Tier A / B / C.
  * Orçamento anual é mantido apenas como filtro de porte (0 pts) para não penalizar
@@ -89,19 +96,42 @@ export function evaluateDiagnostico(input: DiagnosticoInput): DiagnosticoResult 
   const cnd = input.cnd === 'em_dia' ? 20 : input.cnd === 'regularizando' ? 5 : 0;
   const caucCepim = input.cauc_cepim === 'em_dia' ? 10 : input.cauc_cepim === 'regularizando' ? 3 : 0;
   const balanco = input.balanco === 'sim_2anos' ? 10 : input.balanco === 'parcial_1ano' ? 5 : 0;
-  const experiencia = input.experiencia === 'executou' ? 10 : input.experiencia === 'submeteu' ? 4 : 1;
+  const experiencia = input.experiencia === 'executou' ? 10 : input.experiencia === 'submeteu' ? 4 : 0;
   const contaPj = input.conta_pj_ativa ? 5 : 0;
 
-  const validSelosCount = Array.isArray(input.selos) ? new Set(input.selos.filter(Boolean)).size : 0;
-  const selos = Math.min(5, validSelosCount * 2);
+  // Whitelist against SELOS_OPTIONS; 2+ selos achieve the full 5 pts (prevents awkward 99/100 ceiling)
+  const validSelosCount = Array.isArray(input.selos)
+    ? new Set(input.selos.filter((id) => VALID_SELO_IDS.has(String(id)))).size
+    : 0;
+  const selos = validSelosCount >= 2 ? 5 : validSelosCount === 1 ? 3 : 0;
 
   const score = Math.min(
     100,
     idadeCnpj + estatuto + ata + cnd + caucCepim + balanco + experiencia + contaPj + selos
   );
 
-  // 5 travas obrigatórias do Tier A (Balanço/DRE e Experiência pontuam mas NÃO travam o Tier A)
+  // Travas obrigatórias do Tier A (incluindo conferência cadastral da Receita Federal quando disponível)
   const travasPendentes: string[] = [];
+  const sitNorm = String(input.situacao_cadastral || '').trim().toUpperCase();
+  if (sitNorm && sitNorm !== 'ATIVA') {
+    travasPendentes.push(`Situação cadastral na Receita Federal irregular (${sitNorm}) — exige regularização imediata`);
+  }
+
+  const natNorm = String(input.natureza_juridica || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const nomeNorm = String(input.razao_social || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const isForProfit = /\b(sociedade empresaria|empresario|limitada|ltda|mei|microempreendedor|eireli|sociedade anonima)\b/.test(natNorm);
+  const isSindicalOrColonia =
+    /\b(entidade sindical|sindicato)\b/.test(natNorm) || /\bcolonia de pescadores\b/.test(nomeNorm);
+
+  if (isForProfit) {
+    travasPendentes.push('Natureza jurídica com fins lucrativos — maioria dos editais do Terceiro Setor exige OSC sem fins lucrativos (MROSC)');
+  }
   if (idade < 2) travasPendentes.push('CNPJ com menos de 2 anos de constituição');
   if (input.estatuto !== 'sim') travasPendentes.push('Estatuto Social registrado e atualizado');
   if (input.ata === 'vencida') travasPendentes.push('Ata de Eleição da Diretoria vigente');
@@ -115,9 +145,10 @@ export function evaluateDiagnostico(input: DiagnosticoInput): DiagnosticoResult 
   if (score >= 80 && travasPendentes.length === 0) {
     tier = 'Tier A';
     tierLabel = 'Pronta para Captar';
-    tierDescription =
-      'Sua organização reúne a base jurídica, fiscal e documental exigida pela maioria dos editais públicos e privados abertos hoje.';
-  } else if (score >= 50) {
+    tierDescription = isSindicalOrColonia
+      ? 'Sua entidade reúne ótima base documental. Obs.: por atuar como entidade sindical/colônia de pescadores, a equipe técnica conferirá o enquadramento jurídico (MROSC / Lei 11.699) em cada edital.'
+      : 'Sua organização reúne a base jurídica, fiscal e documental exigida pela maioria dos editais públicos e privados abertos hoje.';
+  } else if (score >= 50 && (!sitNorm || sitNorm === 'ATIVA') && !isForProfit) {
     tier = 'Tier B';
     tierLabel = 'Quase Pronta';
     tierDescription =
@@ -128,7 +159,7 @@ export function evaluateDiagnostico(input: DiagnosticoInput): DiagnosticoResult 
     tier = 'Tier C';
     tierLabel = 'Em Estruturação';
     tierDescription =
-      'Recomendamos focar primeiro na regularização documental básica (estatuto, ata, certidões e CAUC/CEPIM) e em chamadas locais de menor porte.';
+      'Recomendamos focar primeiro na regularização cadastral e documental básica (situação do CNPJ, estatuto, ata, certidões e CAUC/CEPIM) antes de submeter projetos.';
   }
 
   const pontosFortes: string[] = [];

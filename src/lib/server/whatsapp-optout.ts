@@ -1,5 +1,10 @@
 import { env } from '$env/dynamic/private';
 import { google } from 'googleapis';
+import {
+  getBrazilPhoneVariants,
+  normalizeBrazilPhoneCanonical
+} from '$lib/phone-utils';
+import { checkPartnerBlocklist } from '$lib/server/outbound-blocklist';
 
 const DEFAULT_MONITOR_SHEET_ID = '1okK96biPmEpSwxFYFakvjfdfaFJ6tM5DKE9A_64DMAU';
 
@@ -7,29 +12,16 @@ const DEFAULT_MONITOR_SHEET_ID = '1okK96biPmEpSwxFYFakvjfdfaFJ6tM5DKE9A_64DMAU';
  * Contatos com bloqueio permanente hardcoded (ex: CESAR Recife +55 81 3419-6700).
  * Nunca devem receber mensagens automáticas ou manuais do sistema.
  */
-export const HARD_BLOCKED_PHONES = new Set<string>([
-  '558134196700', // CESAR - Bot institucional Finep (exclusão definitiva)
-  '8134196700'
-]);
+export const HARD_BLOCKED_PHONES = new Set<string>(getBrazilPhoneVariants('558134196700'));
 
-const optOutMemoryCache = new Set<string>();
+let optOutMemoryCache = new Set<string>();
+const localRecordedOptOuts = new Set<string>();
 let lastSheetSyncAt = 0;
+let hasEverSyncedSheet = false;
 const SHEET_CACHE_TTL_MS = 30_000;
 
-function normalizeDigits(raw: string | null | undefined): string {
-  if (!raw) return '';
-  const digits = String(raw).replace(/\D/g, '');
-  if (digits.length < 10) return '';
-  if (digits.startsWith('55') && digits.length >= 12) return digits;
-  return `55${digits}`;
-}
-
 function getPhoneVariants(raw: string | null | undefined): string[] {
-  const norm = normalizeDigits(raw);
-  if (!norm) return [];
-  const last8 = norm.slice(-8);
-  const withoutCountry = norm.startsWith('55') ? norm.slice(2) : norm;
-  return Array.from(new Set([norm, withoutCountry, last8].filter(Boolean)));
+  return getBrazilPhoneVariants(raw);
 }
 
 function getGoogleSheetsAuth() {
@@ -79,7 +71,6 @@ export function detectOptOutCommand(text: string | null | undefined): boolean {
 
   if (!normalized) return false;
 
-  // Palavra exata ou início direto com comando de saída
   if (/^(parar|pare|stop|sair|cancelar|descadastrar|remover)[\s.!?,;:]*$/i.test(normalized)) {
     return true;
   }
@@ -87,7 +78,6 @@ export function detectOptOutCommand(text: string | null | undefined): boolean {
     return true;
   }
 
-  // Frases explícitas pedindo para não mandar mais mensagens
   if (
     /\b(nao quero|nao mandar|nao envie|nao enviar|pare de mandar|parar de mandar|pode parar|favor parar|nao tenho interesse.*parar|tirar.*lista|remover.*lista)\b/i.test(
       normalized
@@ -99,13 +89,17 @@ export function detectOptOutCommand(text: string | null | undefined): boolean {
   return false;
 }
 
-async function syncOptOutFromSheet(force = false): Promise<void> {
+async function syncOptOutFromSheet(force = false): Promise<{ ok: boolean; error?: string }> {
   const now = Date.now();
-  if (!force && now - lastSheetSyncAt < SHEET_CACHE_TTL_MS) return;
+  if (!force && hasEverSyncedSheet && now - lastSheetSyncAt < SHEET_CACHE_TTL_MS) {
+    return { ok: true };
+  }
 
   try {
     const auth = getGoogleSheetsAuth();
-    if (!auth) return;
+    if (!auth) {
+      return { ok: true };
+    }
 
     const spreadsheetId =
       (env.WHATSAPP_MONITOR_SHEET_ID || process.env.WHATSAPP_MONITOR_SHEET_ID || '').trim() ||
@@ -117,17 +111,22 @@ async function syncOptOutFromSheet(force = false): Promise<void> {
       range: 'Opt_Out!B:B'
     });
 
+    const freshSet = new Set<string>(localRecordedOptOuts);
     const rows = res.data.values || [];
     for (const row of rows) {
       const cell = String(row?.[0] || '').trim();
       if (!cell || cell.toLowerCase().includes('telefone')) continue;
       for (const variant of getPhoneVariants(cell)) {
-        optOutMemoryCache.add(variant);
+        freshSet.add(variant);
       }
     }
+    optOutMemoryCache = freshSet;
     lastSheetSyncAt = now;
+    hasEverSyncedSheet = true;
+    return { ok: true };
   } catch (err: any) {
     console.warn('[whatsapp-optout] Aviso ao ler aba Opt_Out:', err?.message || err);
+    return { ok: false, error: err?.message || 'Erro ao consultar Opt_Out' };
   }
 }
 
@@ -143,27 +142,41 @@ export async function isPhoneOptedOut(rawPhone: string | null | undefined): Prom
     if (HARD_BLOCKED_PHONES.has(v)) {
       return {
         blocked: true,
-        reason: `Contato bloqueado permanentemente (${rawPhone} — exclusão definitiva / CESAR).`
+        reason: `Contato bloqueado permanentemente (exclusão definitiva / CESAR).`
       };
     }
   }
 
-  // 2. Checa cache em memória + sincroniza aba Opt_Out do Google Sheets
+  // 2. Checa blocklist de parceiros/clientes (Tríade / Somax / Pulsar / Lusmar)
+  const partnerCheck = await checkPartnerBlocklist({ phone: rawPhone });
+  if (partnerCheck.blocked) {
+    return { blocked: true, reason: partnerCheck.reason };
+  }
+
+  // 3. Checa cache em memória + sincroniza aba Opt_Out do Google Sheets
   for (const v of variants) {
     if (optOutMemoryCache.has(v)) {
       return {
         blocked: true,
-        reason: `Contato em lista Opt-Out / PARAR (${rawPhone}).`
+        reason: `Contato em lista Opt-Out / PARAR.`
       };
     }
   }
 
-  await syncOptOutFromSheet();
+  const syncRes = await syncOptOutFromSheet();
+  if (!syncRes.ok && !hasEverSyncedSheet) {
+    // Fail-closed: se nunca conseguiu sincronizar Opt_Out em produção, bloqueia envio por segurança LGPD
+    return {
+      blocked: true,
+      reason: 'Bloqueio preventivo LGPD: não foi possível consultar a lista Opt_Out no Google Sheets.'
+    };
+  }
+
   for (const v of variants) {
     if (optOutMemoryCache.has(v)) {
       return {
         blocked: true,
-        reason: `Contato em lista Opt-Out / PARAR (${rawPhone}).`
+        reason: `Contato em lista Opt-Out / PARAR.`
       };
     }
   }
@@ -176,13 +189,14 @@ export async function recordOptOutPhone(params: {
   orgNome?: string | null;
   reason?: string | null;
 }): Promise<{ ok: boolean; recordedToSheets: boolean; error?: string }> {
-  const norm = normalizeDigits(params.phone);
+  const norm = normalizeBrazilPhoneCanonical(params.phone);
   if (!norm) {
     return { ok: false, recordedToSheets: false, error: 'Telefone inválido para opt-out.' };
   }
 
   for (const v of getPhoneVariants(norm)) {
     optOutMemoryCache.add(v);
+    localRecordedOptOuts.add(v);
   }
 
   try {
@@ -199,7 +213,7 @@ export async function recordOptOutPhone(params: {
     await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: 'Opt_Out!A:E',
-      valueInputOption: 'USER_ENTERED',
+      valueInputOption: 'RAW',
       requestBody: {
         values: [
           [

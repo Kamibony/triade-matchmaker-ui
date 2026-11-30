@@ -1,4 +1,5 @@
 import { detectOptOutCommand } from '$lib/server/whatsapp-optout';
+import { canonicalBrazilPhoneKey, normalizeBrazilPhoneCanonical } from '$lib/phone-utils';
 
 export const DEFAULT_DIAGNOSTICO_BASE_URL = 'https://triade-matchmaker-ui.vercel.app';
 
@@ -30,11 +31,7 @@ const linkSentByPhone = new Map<string, number>();
 const STATE_TTL_MS = 24 * 60 * 60 * 1000;
 
 function normalizePhoneDigits(raw: string | null | undefined): string {
-  if (!raw) return '';
-  const digits = String(raw).replace(/\D/g, '');
-  if (digits.length < 10) return '';
-  if (digits.startsWith('55') && digits.length >= 12) return digits;
-  return `55${digits}`;
+  return canonicalBrazilPhoneKey(raw) || normalizeBrazilPhoneCanonical(raw) || '';
 }
 
 function normalizeText(text: string | null | undefined): string {
@@ -303,22 +300,17 @@ export function findDiagnosticoCampaignLead(
     };
   }
 
-  const norm = normalizePhoneDigits(senderPhone);
-  if (!norm) return null;
-  const last8 = norm.slice(-8);
+  const key = normalizePhoneDigits(senderPhone);
+  if (!key) return null;
 
-  const fromRuntime = runtimeSentLeads.get(norm);
+  const fromRuntime = runtimeSentLeads.get(key);
   if (fromRuntime) return fromRuntime;
 
-  for (const item of runtimeSentLeads.values()) {
-    if (item.phone.slice(-8) === last8) return item;
-  }
-
   for (const item of staticLeads) {
-    const itemNorm = normalizePhoneDigits(item.phone);
-    if (!itemNorm) continue;
-    if (itemNorm === norm || itemNorm.slice(-8) === last8) {
-      return { ...item, phone: itemNorm };
+    const itemKey = normalizePhoneDigits(item.phone);
+    if (!itemKey) continue;
+    if (itemKey === key) {
+      return { ...item, phone: normalizeBrazilPhoneCanonical(item.phone) || itemKey };
     }
   }
 

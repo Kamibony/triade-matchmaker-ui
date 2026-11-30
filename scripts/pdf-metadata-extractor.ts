@@ -4,6 +4,12 @@ import path from 'node:path';
 import { google } from 'googleapis';
 import { Readable } from 'node:stream';
 import pdfParse from 'pdf-parse/lib/pdf-parse.js';
+import {
+    getBrasiliaIsoDate,
+    extractHeaderInfoFromFullText,
+    resolveEditalDeadlineIso,
+    isEditalSuitableForNgos
+} from '../src/lib/edital-filters';
 
 const apiKey = process.env.GEMINI_API_KEY || '';
 if (!apiKey) {
@@ -17,32 +23,7 @@ export function extractProsasHeaderInfo(fullText: string | undefined): {
     data_fim?: string;
     valor_total?: number;
 } {
-    if (!fullText) return {};
-    const info: { data_inicio?: string; data_fim?: string; valor_total?: number } = {};
-
-    // Pattern 1: produtos.prosas.com.br ("21/09/26 até 29/10/26")
-    const match2Digit = fullText.match(/(\d{2})\/(\d{2})\/(\d{2})\s+at[ée]\s+(\d{2})\/(\d{2})\/(\d{2})/i);
-    if (match2Digit) {
-        info.data_inicio = `20${match2Digit[3]}-${match2Digit[2]}-${match2Digit[1]}`;
-        info.data_fim = `20${match2Digit[6]}-${match2Digit[5]}-${match2Digit[4]}`;
-    } else {
-        // Pattern 2: prosas.com.br ("Inscrições a partir de: 23/02/2026 12:00 01/12/2026 22:00")
-        const match4Digit = fullText.match(/Inscri[çc][õo]es a partir de:\s*(\d{2})\/(\d{2})\/(\d{4})(?:\s+\d{2}:\d{2})?\s+(\d{2})\/(\d{2})\/(\d{4})/i);
-        if (match4Digit) {
-            info.data_inicio = `${match4Digit[3]}-${match4Digit[2]}-${match4Digit[1]}`;
-            info.data_fim = `${match4Digit[6]}-${match4Digit[5]}-${match4Digit[4]}`;
-        }
-    }
-
-    const valMatch = fullText.match(/Total Dispon[íi]vel\s+R\$\s*([\d\.]+,\d{2})/i);
-    if (valMatch) {
-        const parsedVal = parseFloat(valMatch[1].replace(/\./g, '').replace(',', '.'));
-        if (!isNaN(parsedVal) && parsedVal > 0) {
-            info.valor_total = parsedVal;
-        }
-    }
-
-    return info;
+    return extractHeaderInfoFromFullText(fullText);
 }
 
 export async function downloadPdf(url: string): Promise<{ success: boolean, data?: ArrayBuffer, error?: string, skip?: boolean, notPdf?: boolean, expiredPresigned?: boolean, fallbackToText?: boolean }> {
@@ -109,6 +90,46 @@ const sharedGenerationConfig = {
         type: "object" as const,
         properties: {
             edital_id: { type: "string" as const },
+            tipo_oportunidade: {
+                type: "string" as const,
+                enum: [
+                    "fomento_osc",
+                    "premio",
+                    "chamamento_mrosc",
+                    "bolsa_academica",
+                    "subvencao_empresarial",
+                    "licitacao_compra",
+                    "credenciamento_servico",
+                    "noticia_resultado",
+                    "outro"
+                ],
+                description: "Classificação exata do documento. Use 'fomento_osc', 'chamamento_mrosc' ou 'premio' apenas para chamadas reais de apoio a projetos."
+            },
+            aceita_osc_sem_fins_lucrativos: {
+                type: "boolean" as const,
+                description: "true se Associações Privadas / Fundações Privadas / OSCs sem fins lucrativos do Brasil podem se inscrever como proponentes."
+            },
+            exige_sem_fins_lucrativos: {
+                type: "boolean" as const,
+                description: "true se exige obrigatoriamente que o proponente seja entidade sem fins lucrativos."
+            },
+            naturezas_aceitas: {
+                type: "array" as const,
+                items: { type: "string" as const },
+                description: "Lista de naturezas jurídicas explicitamente aceitas (ex: 'OSC', 'Associação Privada', 'Fundação Privada', 'Cooperativa', 'MEI', 'Pessoa Física', 'Empresa')."
+            },
+            elegivel_brasil: {
+                type: "boolean" as const,
+                description: "true se organizações sediadas no Brasil podem concorrer; false se restrito a outros países (ex: EUA/Europa sem elegibilidade no Brasil)."
+            },
+            possui_repasse_financeiro: {
+                type: "boolean" as const,
+                description: "true se há repasse de recursos financeiros, prêmio em dinheiro ou patrocínio; false se é apenas cadastro, mapeamento, curso, consultoria sem recurso ou prestação de contas."
+            },
+            e_fluxo_continuo: {
+                type: "boolean" as const,
+                description: "true APENAS se o edital declarar explicitamente fluxo contínuo / inscrições permanentes sem data de encerramento."
+            },
             resumo_objetivo: { type: "string" as const, description: "1-2 sentences in pt-BR summarizing the grant's core goal" },
             temas_principais: { type: "array" as const, items: { type: "string" as const }, description: "array of strings in pt-BR (e.g., 'mulheres', 'agricultura familiar', 'cultura', 'saúde')" },
             prazo_de_inscricao: { type: "string" as const, nullable: true, description: "Strictly in YYYY-MM-DD format, or null if not found. Busque atentamente a data final de encerramento das inscrições/envio de propostas." },
@@ -126,7 +147,8 @@ const sharedGenerationConfig = {
             financeiro: {
                 type: "object" as const,
                 properties: {
-                    valor_maximo_ou_global_reais: { type: "number" as const, nullable: true, description: "Valor máximo por projeto. Se não houver, extraia o valor global/total do edital." },
+                    valor_maximo_ou_global_reais: { type: "number" as const, nullable: true, description: "Valor máximo por projeto em Reais (BRL). Se não houver, extraia o valor global/total do edital." },
+                    moeda: { type: "string" as const, nullable: true, description: "Código da moeda original do edital (ex: 'BRL', 'USD', 'EUR')." },
                     exige_contrapartida: { type: "boolean" as const }
                 },
                 required: ["valor_maximo_ou_global_reais", "exige_contrapartida"]
@@ -142,7 +164,21 @@ const sharedGenerationConfig = {
                 required: ["exige_cnd", "exige_balanco_patrimonial", "exige_cebas", "exigencias_especificas_adicionais"]
             }
         },
-        required: ["edital_id", "resumo_objetivo", "temas_principais", "prazo_de_inscricao", "criterios_eliminatorios", "financeiro", "burocracia_e_documentos"]
+        required: [
+            "edital_id",
+            "tipo_oportunidade",
+            "aceita_osc_sem_fins_lucrativos",
+            "exige_sem_fins_lucrativos",
+            "elegivel_brasil",
+            "possui_repasse_financeiro",
+            "e_fluxo_continuo",
+            "resumo_objetivo",
+            "temas_principais",
+            "prazo_de_inscricao",
+            "criterios_eliminatorios",
+            "financeiro",
+            "burocracia_e_documentos"
+        ]
     }
 };
 
@@ -413,14 +449,18 @@ async function extractMetadataFromText(textContent: string, apiContext?: string)
 function applyAuthoritativeProsasMetadata(edital: any, metadata: any): boolean {
     let changed = false;
     const headerInfo = extractProsasHeaderInfo(edital.full_text);
+    const metaPrazoInitial = normalizeIsoDate(metadata.prazo_de_inscricao);
     if (headerInfo.data_fim) {
-        if (metadata.prazo_de_inscricao !== headerInfo.data_fim) {
-            metadata.prazo_de_inscricao = headerInfo.data_fim;
-            changed = true;
+        // Never overwrite a LATER PDF retificacao/prorrogacao date with an older Prosas header date
+        if (!metaPrazoInitial || headerInfo.data_fim > metaPrazoInitial) {
+            if (metadata.prazo_de_inscricao !== headerInfo.data_fim) {
+                metadata.prazo_de_inscricao = headerInfo.data_fim;
+                changed = true;
+            }
         }
         edital.attributes = edital.attributes || {};
         if (edital.attributes.data_inicio !== headerInfo.data_inicio || edital.attributes.data_fim !== headerInfo.data_fim) {
-            edital.attributes.data_inicio = headerInfo.data_inicio;
+            edital.attributes.data_inicio = headerInfo.data_inicio || edital.attributes.data_inicio;
             edital.attributes.data_fim = headerInfo.data_fim;
             changed = true;
         }
@@ -652,25 +692,25 @@ export async function processEditais() {
         }
     }
 
-    // Archive expired editais into editais_historico.json instead of deleting them
-    const todayIso = new Date().toISOString().split('T')[0];
+    // Archive expired and non-NGO hard-noise editais into editais_historico.json (using BRT date)
+    const todayIso = getBrasiliaIsoDate(0);
     const activeEditais: any[] = [];
-    const newlyExpired: any[] = [];
+    const newlyArchived: Array<{ item: any; reason: string }> = [];
 
     for (const e of editais) {
-        let prazo = String(e.deep_metadata?.prazo_de_inscricao || e.attributes?.data_fim || '').trim();
-        const brMatch = prazo.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-        if (brMatch) {
-            prazo = `${brMatch[3]}-${brMatch[2]}-${brMatch[1]}`;
+        const prazo = resolveEditalDeadlineIso(e);
+        if (prazo && prazo < todayIso) {
+            newlyArchived.push({ item: e, reason: 'EXPIRED' });
+            continue;
         }
-        if (/^\d{4}-\d{2}-\d{2}$/.test(prazo) && prazo < todayIso) {
-            newlyExpired.push(e);
-        } else {
-            activeEditais.push(e);
+        if (e.pipeline_status === 'COMPLETED' && !isEditalSuitableForNgos(e)) {
+            newlyArchived.push({ item: e, reason: 'HARD_NOISE' });
+            continue;
         }
+        activeEditais.push(e);
     }
 
-    if (newlyExpired.length > 0) {
+    if (newlyArchived.length > 0) {
         let historico: any[] = [];
         try {
             const rawHist = await fs.readFile(ARCHIVE_FILE, 'utf-8');
@@ -684,18 +724,19 @@ export async function processEditais() {
             if (h && h.id) histMap.set(String(h.id), h);
         }
 
-        for (const exp of newlyExpired) {
+        for (const { item: exp, reason } of newlyArchived) {
             const slimmed = {
                 ...exp,
                 full_text: exp.full_text ? exp.full_text.substring(0, 600) : undefined,
-                archived_at: todayIso
+                archived_at: todayIso,
+                archived_reason: reason
             };
             histMap.set(String(exp.id), slimmed);
         }
 
         const updatedHistorico = Array.from(histMap.values());
         await fs.writeFile(ARCHIVE_FILE, JSON.stringify(updatedHistorico, null, 2), 'utf-8');
-        console.log(`[Archive] Moved ${newlyExpired.length} expired editais to editais_historico.json (Total archived intelligence: ${updatedHistorico.length}).`);
+        console.log(`[Archive] Moved ${newlyArchived.length} expired/hard-noise editais to editais_historico.json (Total archived intelligence: ${updatedHistorico.length}).`);
         editais = activeEditais;
         modified = true;
     }
@@ -769,5 +810,8 @@ export async function processEditais() {
 }
 
 if (import.meta.url.startsWith('file:') && import.meta.url === `file://${process.argv[1]}`) {
-    processEditais().catch(console.error);
+    processEditais().catch((err) => {
+        console.error('[pdf-metadata-extractor] Fatal error:', err);
+        process.exit(1);
+    });
 }

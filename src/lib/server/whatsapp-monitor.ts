@@ -1,5 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { google } from 'googleapis';
+import { canonicalBrazilPhoneKey, maskPhoneForLogs } from '$lib/phone-utils';
 
 const DEFAULT_MONITOR_SHEET_ID = '1okK96biPmEpSwxFYFakvjfdfaFJ6tM5DKE9A_64DMAU';
 
@@ -57,20 +58,20 @@ export async function logWhatsAppWebhookEvent(event: WhatsAppMonitorEvent): Prom
 }> {
   const timestampBrt = formatBrasiliaTimestamp();
 
-  // 1. Always emit structured JSON log for Vercel Runtime Logs
+  // 1. Structured JSON log for Vercel Runtime Logs (PII-masked per LGPD)
   console.log(
     JSON.stringify({
       source: 'whatsapp-webhook',
       timestampBrt,
       eventType: event.eventType,
       isSimulator: !!event.isSimulator,
-      phone: event.phone || null,
+      phoneMasked: event.phone ? maskPhoneForLogs(event.phone) : null,
       orgNome: event.orgNome || null,
       editalId: event.editalId ?? null,
       intent: event.intent || null,
       crmStatus: event.crmStatus || null,
-      incomingPreview: event.incomingText ? event.incomingText.slice(0, 120) : null,
-      replyPreview: event.replyMessage ? event.replyMessage.slice(0, 120) : null,
+      incomingLen: event.incomingText ? event.incomingText.length : 0,
+      replyLen: event.replyMessage ? event.replyMessage.length : 0,
       detail: event.detail || null
     })
   );
@@ -80,7 +81,7 @@ export async function logWhatsAppWebhookEvent(event: WhatsAppMonitorEvent): Prom
     return { loggedToVercel: true, loggedToSheets: false };
   }
 
-  // 2. Append row to Google Sheets (non-blocking / fault-tolerant)
+  // 2. Append row to Google Sheets using RAW (prevents spreadsheet formula injection)
   try {
     const auth = getGoogleAuth();
     if (!auth) {
@@ -99,7 +100,7 @@ export async function logWhatsAppWebhookEvent(event: WhatsAppMonitorEvent): Prom
     await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: 'WhatsApp_Log!A:J',
-      valueInputOption: 'USER_ENTERED',
+      valueInputOption: 'RAW',
       requestBody: {
         values: [
           [
@@ -140,8 +141,7 @@ export interface FavorableContactInput {
 }
 
 function normalizePhoneTail(raw: string): string {
-  const digits = String(raw || '').replace(/\D/g, '');
-  return digits.slice(-8);
+  return canonicalBrazilPhoneKey(raw) || String(raw || '').replace(/\D/g, '').slice(-10);
 }
 
 function formatPhoneDisplay(raw: string): string {

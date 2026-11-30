@@ -1,13 +1,7 @@
 name: Autodiagnóstico OSC — Disparo Piloto (SIM/NÃO)
 
 on:
-  # Schedule temporariamente pausado enquanto o canal Whapi (+55 83 9112-1544) está em status ERROR/banned.
-  # Reativar ou disparar manualmente via workflow_dispatch assim que o número/API oficial estiver ativo.
-  # schedule:
-  #   - cron: '10 12 25,26 11 *'
-  #   - cron: '10 14 25,26 11 *'
-  #   - cron: '40 16 25,26 11 *'
-  #   - cron: '10 19 25,26 11 *'
+  # Disparo controlado sob demanda via API Oficial Meta WhatsApp Cloud (+55 83 8734-5900)
   workflow_dispatch:
     inputs:
       max_messages:
@@ -21,7 +15,7 @@ on:
         default: '25'
         type: string
       target_lote:
-        description: 'Filtrar lote específico (2, 3 ou vazio para próximos pendentes)'
+        description: 'Filtrar lote específico (ex: 5, 6 ou vazio para próximos pendentes)'
         required: false
         default: ''
         type: string
@@ -63,6 +57,7 @@ jobs:
 
       - name: Run Diagnostico Pilot Wave
         env:
+          INTERNAL_API_SECRET: ${{ secrets.INTERNAL_API_SECRET }}
           MAX_MESSAGES: ${{ inputs.max_messages || '7' }}
           MAX_DAILY: ${{ inputs.max_daily || '25' }}
           TARGET_LOTE: ${{ inputs.target_lote || '' }}

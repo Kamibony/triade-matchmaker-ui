@@ -1,6 +1,8 @@
+import crypto from 'node:crypto';
 import { json } from '@sveltejs/kit';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { env } from '$env/dynamic/private';
+import { canonicalBrazilPhoneKey } from '$lib/phone-utils';
 import { normalizeBrazilPhone, resolveGatewayConfig, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
 import { logWhatsAppWebhookEvent, upsertFavorableContactToSheet } from '$lib/server/whatsapp-monitor';
 import { detectOptOutCommand, isPhoneOptedOut, recordOptOutPhone } from '$lib/server/whatsapp-optout';
@@ -152,14 +154,45 @@ const REPLY_COOLDOWN_MS = 60_000;
 const MAX_REPLIES_WINDOW_MS = 30 * 60_000;
 const MAX_REPLIES_PER_WINDOW = 3;
 const recentRepliesByPhone = new Map<string, number[]>();
+const seenWebhookMessageIds = new Map<string, number>();
+const SEEN_MSG_TTL_MS = 30 * 60_000;
+
+function isDuplicateWebhookMessage(messageId: string | undefined | null): boolean {
+  if (!messageId) return false;
+  const now = Date.now();
+  const prev = seenWebhookMessageIds.get(messageId);
+  if (prev && now - prev < SEEN_MSG_TTL_MS) return true;
+  seenWebhookMessageIds.set(messageId, now);
+  if (seenWebhookMessageIds.size > 1000) {
+    for (const [id, ts] of seenWebhookMessageIds.entries()) {
+      if (now - ts >= SEEN_MSG_TTL_MS) seenWebhookMessageIds.delete(id);
+    }
+  }
+  return false;
+}
+
+function verifyMetaWebhookSignature(rawBody: string, signatureHeader: string | null): { valid: boolean; enforced: boolean } {
+  const appSecret = (env.META_APP_SECRET || process.env.META_APP_SECRET || '').trim();
+  if (!appSecret) return { valid: true, enforced: false };
+  if (!signatureHeader || !signatureHeader.startsWith('sha256=')) {
+    return { valid: false, enforced: true };
+  }
+  const provided = signatureHeader.slice(7).trim();
+  const expected = crypto.createHmac('sha256', appSecret).update(rawBody, 'utf8').digest('hex');
+  const bufA = Buffer.from(provided, 'utf8');
+  const bufB = Buffer.from(expected, 'utf8');
+  if (bufA.length !== bufB.length) return { valid: false, enforced: true };
+  return { valid: crypto.timingSafeEqual(bufA, bufB), enforced: true };
+}
 
 function isRateLimitedOrLooped(normalizedPhone: string | null): { blocked: boolean; reason?: string } {
-  if (!normalizedPhone) return { blocked: true, reason: 'Telefone inválido.' };
+  const key = canonicalBrazilPhoneKey(normalizedPhone) || normalizedPhone;
+  if (!key) return { blocked: true, reason: 'Telefone inválido.' };
   const now = Date.now();
-  const timestamps = (recentRepliesByPhone.get(normalizedPhone) || []).filter(
+  const timestamps = (recentRepliesByPhone.get(key) || []).filter(
     (ts) => now - ts < MAX_REPLIES_WINDOW_MS
   );
-  recentRepliesByPhone.set(normalizedPhone, timestamps);
+  recentRepliesByPhone.set(key, timestamps);
 
   const lastReply = timestamps[timestamps.length - 1];
   if (lastReply && now - lastReply < REPLY_COOLDOWN_MS) {
@@ -172,13 +205,14 @@ function isRateLimitedOrLooped(normalizedPhone: string | null): { blocked: boole
 }
 
 function recordAutoReply(normalizedPhone: string | null) {
-  if (!normalizedPhone) return;
+  const key = canonicalBrazilPhoneKey(normalizedPhone) || normalizedPhone;
+  if (!key) return;
   const now = Date.now();
-  const timestamps = (recentRepliesByPhone.get(normalizedPhone) || []).filter(
+  const timestamps = (recentRepliesByPhone.get(key) || []).filter(
     (ts) => now - ts < MAX_REPLIES_WINDOW_MS
   );
   timestamps.push(now);
-  recentRepliesByPhone.set(normalizedPhone, timestamps);
+  recentRepliesByPhone.set(key, timestamps);
 }
 
 interface SharedContactInfo {
@@ -231,6 +265,7 @@ function extractIncomingPayload(body: any): {
   sharedContacts?: SharedContactInfo[];
   metaMediaId?: string;
   metaMimeType?: string;
+  messageId?: string;
 } {
   // 1. Direct / UI Simulator payload (only when explicit incomingText is provided)
   if (body?.incomingText) {
@@ -429,6 +464,7 @@ function extractIncomingPayload(body: any): {
       msg.interactive?.button_reply?.id ||
       msg.interactive?.list_reply?.title ||
       msg.image?.caption ||
+      msg.video?.caption ||
       msg.document?.caption ||
       null;
     let mediaType: ExtractedMediaType = text ? 'text' : null;
@@ -442,6 +478,12 @@ function extractIncomingPayload(body: any): {
       mediaType = 'audio';
       metaMediaId = msg.audio?.id ? String(msg.audio.id) : undefined;
       metaMimeType = msg.audio?.mime_type ? String(msg.audio.mime_type) : 'audio/ogg';
+    } else if (!text && msg.type === 'reaction' && msg.reaction?.emoji) {
+      text = `[Reação recebida: ${msg.reaction.emoji}]`;
+      mediaType = 'text';
+    } else if (!text && ['image', 'video', 'document', 'sticker'].includes(String(msg.type || ''))) {
+      text = `[Mídia recebida: ${msg.type}${msg.document?.filename ? ` (${msg.document.filename})` : ''}]`;
+      mediaType = msg.type as ExtractedMediaType;
     }
     return {
       senderPhone: msg.from,
@@ -452,7 +494,8 @@ function extractIncomingPayload(body: any): {
       mediaType,
       sharedContacts: sharedContacts.length ? sharedContacts : undefined,
       metaMediaId,
-      metaMimeType
+      metaMimeType,
+      messageId: msg.id ? String(msg.id) : undefined
     };
   }
 
@@ -460,15 +503,13 @@ function extractIncomingPayload(body: any): {
 }
 
 function findMatchingMondayContact(rawPhone: string | null) {
-  if (!rawPhone) return null;
-  const normalizedTarget = normalizeBrazilPhone(rawPhone);
-  if (!normalizedTarget) return null;
-  const last8 = normalizedTarget.slice(-8);
+  const targetKey = canonicalBrazilPhoneKey(rawPhone);
+  if (!targetKey) return null;
 
   const queueArray = Array.isArray(mondayQueueData) ? mondayQueueData : [];
   for (const item of queueArray) {
-    const normCandidate = normalizeBrazilPhone((item as any).phone);
-    if (normCandidate && normCandidate.slice(-8) === last8) {
+    const candidateKey = canonicalBrazilPhoneKey((item as any).phone);
+    if (candidateKey && candidateKey === targetKey) {
       return item as { order: number; org: string; phone: string; message: string };
     }
   }
@@ -477,10 +518,8 @@ function findMatchingMondayContact(rawPhone: string | null) {
 
 function findMatchingLeadByPhone(rawPhone: string | null, explicitLead?: any) {
   if (explicitLead) return explicitLead;
-  if (!rawPhone) return null;
-  const normalizedTarget = normalizeBrazilPhone(rawPhone);
-  if (!normalizedTarget) return null;
-  const last8 = normalizedTarget.slice(-8);
+  const targetKey = canonicalBrazilPhoneKey(rawPhone);
+  if (!targetKey) return null;
 
   const leadsArray = Array.isArray(dailyLeadsData) ? dailyLeadsData : [];
   for (const lead of leadsArray) {
@@ -488,8 +527,8 @@ function findMatchingLeadByPhone(rawPhone: string | null, explicitLead?: any) {
       (lead as any).contatos_encontrados?.whatsapp ||
       (lead as any).osc?.official_contacts?.ddd_telefone_1 ||
       (lead as any).osc?.official_contacts?.ddd_telefone_2;
-    const normCandidate = normalizeBrazilPhone(candidateRaw);
-    if (normCandidate && normCandidate.slice(-8) === last8) {
+    const candidateKey = canonicalBrazilPhoneKey(candidateRaw);
+    if (candidateKey && candidateKey === targetKey) {
       return lead;
     }
   }
@@ -502,9 +541,12 @@ export async function GET({ url }) {
   const challenge = url.searchParams.get('hub.challenge');
 
   if (mode === 'subscribe' && challenge) {
-    const expectedToken = env.WHATSAPP_WEBHOOK_VERIFY_TOKEN || 'triade_verify_token';
+    const expectedToken = (env.WHATSAPP_WEBHOOK_VERIFY_TOKEN || 'triade_verify_token').trim();
     if (token === expectedToken) {
-      return new Response(challenge, { status: 200 });
+      return new Response(challenge, {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
     }
     return new Response('Forbidden', { status: 403 });
   }
@@ -512,7 +554,7 @@ export async function GET({ url }) {
   return json({
     status: 'active',
     webhook: '/api/whatsapp/webhook',
-    supportedProviders: ['whapi', 'zapi', 'evolution', 'greenapi', 'meta', 'simulator']
+    supportedProviders: ['meta', 'whapi', 'simulator']
   });
 }
 
@@ -592,11 +634,12 @@ async function transcribeMetaWhatsAppAudio(mediaId: string, fallbackMimeType = '
   }
 }
 
-export async function POST({ request }) {
+export async function POST({ request, locals }) {
   let parsedBody: any = null;
   let senderPhone: string | null = null;
   let rawChatId: string | null | undefined = null;
   let incomingText: string | null = null;
+  let classificationText: string | null = null;
   let fromMe = false;
   let senderName: string | undefined;
   let isSimulator = false;
@@ -610,16 +653,78 @@ export async function POST({ request }) {
   const isAutoReplyActive = false;
 
   try {
-    parsedBody = await request.json();
+    const rawBody = await request.text();
+    try {
+      parsedBody = JSON.parse(rawBody);
+    } catch {
+      return json({ ok: false, error: 'Payload JSON inválido.' }, { status: 400 });
+    }
+
+    const isInternalAuth = Boolean(locals?.authenticated);
+
+    // Strip untrusted overrideConfig unconditionally (prevents SSRF via webhook)
+    if (parsedBody && typeof parsedBody === 'object') {
+      delete parsedBody.overrideConfig;
+    }
+
+    // Block forged simulator / manual injection payloads from unauthenticated callers
+    if (
+      !isInternalAuth &&
+      (parsedBody?.simulator || parsedBody?.incomingText || parsedBody?.diagnosticoLead || parsedBody?.lead)
+    ) {
+      return json({ ok: false, error: 'Modo simulador ou override requer autenticação da equipe.' }, { status: 401 });
+    }
+
+    // Verify Meta X-Hub-Signature-256 HMAC signature when META_APP_SECRET is configured
+    if (!isInternalAuth && parsedBody?.object === 'whatsapp_business_account') {
+      const sigCheck = verifyMetaWebhookSignature(rawBody, request.headers.get('x-hub-signature-256'));
+      if (sigCheck.enforced && !sigCheck.valid) {
+        console.warn('[whatsapp-webhook] Rejeitado: assinatura X-Hub-Signature-256 inválida.');
+        return json({ ok: false, error: 'Assinatura do webhook inválida.' }, { status: 401 });
+      }
+    }
+
+    // Handle Meta Cloud API delivery status callbacks (captures async #131047/#131026/#131049 failures!)
+    const metaValue = parsedBody?.entry?.[0]?.changes?.[0]?.value;
+    if (Array.isArray(metaValue?.statuses) && metaValue.statuses.length > 0 && !metaValue?.messages?.length) {
+      let failedLogged = 0;
+      for (const st of metaValue.statuses) {
+        if (String(st?.status || '').toLowerCase() === 'failed') {
+          const errObj = Array.isArray(st.errors) ? st.errors[0] : null;
+          const errCode = errObj?.code ? `#${errObj.code}` : 'failed';
+          const errTitle = errObj?.title || errObj?.message || 'Falha assíncrona na entrega Meta';
+          await logWhatsAppWebhookEvent({
+            eventType: 'error',
+            isSimulator: false,
+            phone: normalizeBrazilPhone(st.recipient_id) || st.recipient_id,
+            orgNome: 'Meta Delivery Status',
+            editalId: 'META_STATUS',
+            intent: `delivery_${errCode}`,
+            crmStatus: 'error',
+            incomingText: '',
+            replyMessage: '',
+            detail: `Falha assíncrona Meta (${errCode}): ${errTitle} (wamid: ${st.id || 'n/a'})`
+          });
+          failedLogged++;
+        }
+      }
+      return json({ ok: true, statusCallback: true, failedLogged });
+    }
+
     const extracted = extractIncomingPayload(parsedBody);
     senderPhone = extracted.senderPhone;
     rawChatId = extracted.rawChatId;
     incomingText = extracted.incomingText;
+    classificationText = extracted.incomingText;
     fromMe = extracted.fromMe;
     senderName = extracted.senderName;
 
     if (fromMe) {
       return json({ ok: true, ignored: true, reason: 'Mensagem enviada pelo próprio número (fromMe).' });
+    }
+
+    if (extracted.messageId && isDuplicateWebhookMessage(extracted.messageId)) {
+      return json({ ok: true, ignored: true, duplicate: true, reason: 'Evento duplicado (wamid já processado).' });
     }
 
     if (
@@ -633,11 +738,14 @@ export async function POST({ request }) {
     }
 
     // Transcrição automática de áudios recebidos via Meta Cloud API
+    // Mantém o texto limpo em classificationText para que regex de PARAR/NÃO/SIM funcione corretamente!
     if (extracted.mediaType === 'audio' && extracted.metaMediaId) {
       const transcript = await transcribeMetaWhatsAppAudio(extracted.metaMediaId, extracted.metaMimeType);
       if (transcript) {
+        classificationText = transcript;
         incomingText = `[Áudio transcrito] "${transcript}"`;
       } else {
+        classificationText = '';
         incomingText = `[Áudio recebido — não foi possível transcrever automaticamente (media_id: ${extracted.metaMediaId})]`;
       }
     }
@@ -646,9 +754,9 @@ export async function POST({ request }) {
       return json({ ok: true, ignored: true, reason: 'Nenhum texto de mensagem identificado no evento.' });
     }
 
-    isSimulator = !!parsedBody.simulator;
-    matchedLead = findMatchingLeadByPhone(senderPhone, parsedBody.lead);
-    mondayMatch = !parsedBody.lead ? findMatchingMondayContact(senderPhone) : null;
+    isSimulator = isInternalAuth && !!parsedBody.simulator;
+    matchedLead = findMatchingLeadByPhone(senderPhone, isInternalAuth ? parsedBody.lead : undefined);
+    mondayMatch = !(isInternalAuth && parsedBody.lead) ? findMatchingMondayContact(senderPhone) : null;
     const mondayOverride = mondayMatch ? MONDAY_APPROVED_EDITAL_OVERRIDES[mondayMatch.order] : null;
     effectiveEditalId = mondayOverride
       ? mondayOverride.editalId
@@ -684,7 +792,7 @@ export async function POST({ request }) {
     const diagnosticoLead = findDiagnosticoCampaignLead(
       senderPhone,
       (Array.isArray(diagnosticoCampaignLeadsData) ? diagnosticoCampaignLeadsData : []) as DiagnosticoCampaignLead[],
-      parsedBody.mode === 'diagnostico' ? parsedBody.diagnosticoLead : null
+      isInternalAuth && parsedBody.mode === 'diagnostico' ? parsedBody.diagnosticoLead : null
     );
 
     if (diagnosticoLead) {
@@ -693,7 +801,7 @@ export async function POST({ request }) {
         'false';
       const canSendNow =
         !isSimulator && isDiagnosticoAutoReplyEnabled && parsedBody.autoSendReply !== false && Boolean(senderPhone);
-      const classification = classifyDiagnosticoReply(incomingText);
+      const classification = classifyDiagnosticoReply(classificationText || incomingText);
       const diagOrgNome = diagnosticoLead.nome || earlyOrgNome;
       const diagPhoneKey = normalizedSender || senderPhone || diagnosticoLead.phone;
 
@@ -876,7 +984,7 @@ export async function POST({ request }) {
     }
 
     // Tratamento determinístico de PARAR (Opt-Out permanente)
-    if (detectOptOutCommand(incomingText)) {
+    if (detectOptOutCommand(classificationText || incomingText)) {
       const optOutRecord = !isSimulator
         ? await recordOptOutPhone({
             phone: normalizedSender || senderPhone,

@@ -1,5 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { isPhoneOptedOut } from '$lib/server/whatsapp-optout';
+import { classifyBrazilPhone, normalizeBrazilPhoneCanonical } from '$lib/phone-utils';
 
 export type WhatsAppProvider = 'whapi' | 'zapi' | 'evolution' | 'greenapi' | 'meta' | 'simulation';
 
@@ -148,24 +149,11 @@ export async function checkWhapiNumbers(
 }
 
 export function normalizeBrazilPhone(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  const digits = raw.toString().replace(/\D/g, '');
-  if (digits.length < 10) return null;
-  if (digits.startsWith('55') && digits.length >= 12) {
-    return digits;
-  }
-  return `55${digits}`;
+  return normalizeBrazilPhoneCanonical(raw);
 }
 
 export function classifyBrazilPhoneType(raw: string | null | undefined): 'mobile' | 'landline' | 'unknown' {
-  const norm = normalizeBrazilPhone(raw);
-  if (!norm || norm.length < 12) return 'unknown';
-  const localNumber = norm.slice(4); // after 55 + 2-digit DDD
-  if (localNumber.length === 9 && localNumber.startsWith('9')) return 'mobile';
-  if (localNumber.length === 8 && (localNumber.startsWith('8') || localNumber.startsWith('9') || localNumber.startsWith('7'))) {
-    return 'mobile';
-  }
-  return 'landline';
+  return classifyBrazilPhone(raw);
 }
 
 export function getBrasiliaTimeInfo(now = new Date()) {
