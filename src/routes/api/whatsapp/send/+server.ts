@@ -9,7 +9,9 @@ import {
 } from '$lib/server/whatsapp-gateway';
 import {
   registerRuntimeDiagnosticoLead,
-  buildDiagnosticoMetaTemplateParams
+  buildDiagnosticoMetaTemplateParams,
+  buildOportunidadeEditalOpenerMessage,
+  buildOportunidadeEditalTemplateParams
 } from '$lib/server/diagnostico-whatsapp';
 
 export async function GET() {
@@ -60,15 +62,24 @@ export async function POST({ request }) {
       lead?.osc?.official_contacts?.ddd_telefone_2;
 
     const isDiagnosticoMode = mode === 'diagnostico';
+    const isOportunidadeTemplate =
+      isDiagnosticoMode &&
+      (diagnosticoLead?.template_name === 'oportunidade_edital_v1' || Boolean(diagnosticoLead?.edital_teaser));
+
+    const leadProfileForTemplate = {
+      nome: diagnosticoLead?.nome || lead?.osc?.nome || 'sua organização',
+      tema: diagnosticoLead?.tema,
+      municipio: diagnosticoLead?.municipio || lead?.osc?.municipio,
+      uf: diagnosticoLead?.uf || lead?.osc?.uf,
+      variant: diagnosticoLead?.variant,
+      edital_teaser: diagnosticoLead?.edital_teaser
+    };
+
     const finalMessage = isDiagnosticoMode
       ? message ||
-        buildDiagnosticoOpenerMessage({
-          nome: diagnosticoLead?.nome || lead?.osc?.nome || 'sua organização',
-          tema: diagnosticoLead?.tema,
-          municipio: diagnosticoLead?.municipio || lead?.osc?.municipio,
-          uf: diagnosticoLead?.uf || lead?.osc?.uf,
-          variant: diagnosticoLead?.variant
-        })
+        (isOportunidadeTemplate
+          ? buildOportunidadeEditalOpenerMessage(leadProfileForTemplate)
+          : buildDiagnosticoOpenerMessage(leadProfileForTemplate))
       : useTwoStepOpener && lead
         ? buildTwoStepOpenerMessage(lead)
         : message || lead?.whatsapp_message;
@@ -81,16 +92,17 @@ export async function POST({ request }) {
     const resolvedMetaTemplate =
       metaTemplate ||
       (isDiagnosticoMode && activeProvider === 'meta' && !message
-        ? {
-            name: (env.WHATSAPP_DIAGNOSTICO_TEMPLATE_NAME || 'diagnostico_edital_v1').trim(),
-            languageCode: (env.WHATSAPP_DIAGNOSTICO_TEMPLATE_LANG || 'pt_BR').trim(),
-            bodyParameters: buildDiagnosticoMetaTemplateParams({
-              nome: diagnosticoLead?.nome || lead?.osc?.nome || 'sua organização',
-              tema: diagnosticoLead?.tema,
-              municipio: diagnosticoLead?.municipio || lead?.osc?.municipio,
-              uf: diagnosticoLead?.uf || lead?.osc?.uf
-            })
-          }
+        ? isOportunidadeTemplate
+          ? {
+              name: (diagnosticoLead?.template_name || 'oportunidade_edital_v1').trim(),
+              languageCode: (env.WHATSAPP_DIAGNOSTICO_TEMPLATE_LANG || 'pt_BR').trim(),
+              bodyParameters: buildOportunidadeEditalTemplateParams(leadProfileForTemplate)
+            }
+          : {
+              name: (env.WHATSAPP_DIAGNOSTICO_TEMPLATE_NAME || 'diagnostico_edital_v1').trim(),
+              languageCode: (env.WHATSAPP_DIAGNOSTICO_TEMPLATE_LANG || 'pt_BR').trim(),
+              bodyParameters: buildDiagnosticoMetaTemplateParams(leadProfileForTemplate)
+            }
         : undefined);
 
     const result = await sendWhatsAppText(rawPhone, finalMessage, {
@@ -110,7 +122,10 @@ export async function POST({ request }) {
         ref: diagnosticoLead?.ref,
         campanha_tag: diagnosticoLead?.campanha_tag,
         origem: diagnosticoLead?.origem || 'Lista',
-        variant: diagnosticoLead?.variant
+        variant: diagnosticoLead?.variant,
+        template_name: diagnosticoLead?.template_name,
+        edital_id: diagnosticoLead?.edital_id,
+        edital_teaser: diagnosticoLead?.edital_teaser
       });
     }
 

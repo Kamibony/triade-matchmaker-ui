@@ -29,6 +29,10 @@ import {
   type ExperienciaStatus,
   type PorteOrcamento
 } from '../../../lib/diagnostico-scoring';
+import {
+  evaluateCampaignProfileChecks,
+  resolveCampaignProfile
+} from '../../../lib/diagnostico-campaign-profiles';
 
 const DEFAULT_OSC_DIAGNOSTICO_SHEET_ID = '1pmzsT6MIkiLfoHCRyosWNs6PH5dKEV3ibMgJMod7ZOg';
 
@@ -382,13 +386,21 @@ export const POST: RequestHandler = async ({ request }) => {
     }
 
     const contaPjAtiva = Boolean(body.conta_pj_ativa);
-    const areas: string[] = Array.isArray(body.areas_atuacao) ? body.areas_atuacao.map(String).slice(0, 15) : [];
+    const rawAreas = Array.isArray(body.areas_atuacao)
+      ? body.areas_atuacao
+      : Array.isArray(body.areas)
+        ? body.areas
+        : [];
+    const areas: string[] = rawAreas.map(String).slice(0, 15);
     const selos: string[] = Array.isArray(body.selos) ? body.selos.map(String).slice(0, 10) : [];
     const necessidadePrincipal = String(body.necessidade_principal || '').trim().slice(0, 500);
 
     const origemRaw = String(body.origem_contato || 'Organico').trim();
     const origemValid = ['Lista', 'Indicacao', 'Organico'].includes(origemRaw) ? origemRaw : 'Organico';
     const campanhaTag = String(body.campanha_tag || '').trim().slice(0, 80);
+
+    const campaignProfile = resolveCampaignProfile(campanhaTag);
+    const campaignEval = evaluateCampaignProfileChecks(campaignProfile, body.campaign_checks);
 
     const evaluation = evaluateDiagnostico({
       idade_cnpj_anos: idadeAnos,
@@ -437,8 +449,9 @@ export const POST: RequestHandler = async ({ request }) => {
       evaluation.travasPendentes.length > 0
         ? `Travas: ${evaluation.travasPendentes.join('; ')}`
         : 'Sem travas documentais pendentes',
+      campaignEval ? campaignEval.sheetSummary : null,
       rfAuditNote
-    ];
+    ].filter(Boolean);
 
     const conflictTag = partnerConflict.blocked ? partnerConflict.parceiro || 'Conflito detectado' : '';
 
@@ -585,6 +598,7 @@ export const POST: RequestHandler = async ({ request }) => {
           '',
           `*OSC:* ${razaoSocial} (${municipio ? `${municipio}/` : ''}${uf})`,
           `*Prontidão Documental:* ${evaluation.score}/100 (${evaluation.tier}) • ${oppText}`,
+          campaignEval ? `*Filtro Campanha:* ${campaignEval.alertBadge}` : null,
           `*Contato:* ${contatoNome}${contatoEmail ? ` (${contatoEmail})` : ''}`,
           conflictTag ? `⚠️ *ATENÇÃO — Conflito de carteira:* ${conflictTag}` : null,
           necessidadePrincipal ? `*Necessidade:* ${necessidadePrincipal}` : null,
@@ -602,6 +616,12 @@ export const POST: RequestHandler = async ({ request }) => {
           ''
         ).trim();
 
+        const param4Parts = [
+          conflictTag ? `CONFLITO: ${conflictTag}` : null,
+          campaignEval ? campaignEval.alertBadge : null,
+          'Planilha OSCs_Qualificadas (pergunte ao Claude)'
+        ].filter(Boolean);
+
         // CRITICAL FIX: On Meta Cloud API, free-form text returns synchronous 200 OK even outside 24h window
         // and silently fails asynchronously (#131047). Therefore try the UTILITY template FIRST!
         // If the template is still pending approval (#132001), Meta fails synchronously -> fall back to free-form text.
@@ -617,12 +637,7 @@ export const POST: RequestHandler = async ({ request }) => {
                 sanitizeMetaTemplateParam(`${razaoSocial} (${municipio ? `${municipio}/` : ''}${uf})`, 120),
                 sanitizeMetaTemplateParam(`${evaluation.score}/100 (${evaluation.tier}) — ${oppText}`, 120),
                 sanitizeMetaTemplateParam(`${contatoNome} (${waLink})`, 140),
-                sanitizeMetaTemplateParam(
-                  conflictTag
-                    ? `CONFLITO: ${conflictTag} | Planilha OSCs_Qualificadas (pergunte ao Claude)`
-                    : 'Planilha OSCs_Qualificadas no Google Drive (pergunte ao Claude)',
-                  140
-                )
+                sanitizeMetaTemplateParam(param4Parts.join(' | '), 160)
               ]
             }
           });

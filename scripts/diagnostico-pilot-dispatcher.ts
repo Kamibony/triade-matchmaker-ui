@@ -26,6 +26,9 @@ interface CampaignLead {
   campanha_tag?: string;
   origem?: 'Lista' | 'Indicacao' | 'Organico';
   variant?: 'A' | 'B';
+  template_name?: string;
+  edital_id?: string;
+  edital_teaser?: string;
 }
 
 interface SentLogEntry {

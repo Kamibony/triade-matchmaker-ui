@@ -16,6 +16,7 @@
     type ExperienciaStatus,
     type PorteOrcamento
   } from '../../lib/diagnostico-scoring';
+  import { resolveCampaignProfile } from '../../lib/diagnostico-campaign-profiles';
 
   // Organization & URL query state
   let cnpjInput = $state('');
@@ -55,6 +56,7 @@
   let contaPjAtiva = $state<boolean | null>(null);
   let selectedSelos = $state<string[]>([]);
   let necessidadePrincipal = $state('');
+  let campaignChecks = $state<Record<string, string>>({});
 
   // LGPD
   let optInLgpd = $state(false);
@@ -77,9 +79,15 @@
     'Voluntário(a) / Conselheiro(a)'
   ];
 
+  const activeCampaignProfile = $derived(resolveCampaignProfile(campanhaTag));
+  const campaignChecksComplete = $derived(
+    !activeCampaignProfile ||
+      activeCampaignProfile.questions.every((q) => Boolean(campaignChecks[q.id]))
+  );
+
   const hideCnpjBlock = $derived(preIdentifiedFromLink && !editingCnpj);
   const stepOffset = $derived(hideCnpjBlock ? 0 : 1);
-  const totalBlocks = $derived(hideCnpjBlock ? 6 : 7);
+  const totalBlocks = $derived((hideCnpjBlock ? 6 : 7) + (activeCampaignProfile ? 1 : 0));
 
   const completedBlocks = $derived(
     (hideCnpjBlock
@@ -92,6 +100,7 @@
       (estatuto && ata ? 1 : 0) +
       (cnd && caucCepim ? 1 : 0) +
       (balanco && porteOrcamento && contaPjAtiva !== null ? 1 : 0) +
+      (activeCampaignProfile && campaignChecksComplete ? 1 : 0) +
       (experiencia && optInLgpd ? 1 : 0)
   );
 
@@ -256,6 +265,10 @@
       submitError = 'Responda todas as perguntas documentais e de gestão para calcularmos seu índice com precisão.';
       return;
     }
+    if (!campaignChecksComplete) {
+      submitError = 'Responda às 2 perguntas rápidas da verificação adicional antes de continuar.';
+      return;
+    }
     if (!optInLgpd) {
       submitError = 'Marque a caixa de consentimento LGPD para visualizar seu diagnóstico.';
       return;
@@ -279,6 +292,7 @@
           contato_whatsapp: contatoWhatsapp,
           contato_email: contatoEmail,
           areas: selectedAreas,
+          areas_atuacao: selectedAreas,
           estatuto,
           ata,
           cnd,
@@ -289,6 +303,7 @@
           conta_pj_ativa: contaPjAtiva,
           selos: selectedSelos,
           necessidade_principal: necessidadePrincipal,
+          campaign_checks: activeCampaignProfile ? campaignChecks : undefined,
           opt_in_lgpd: optInLgpd,
           origem_contato: origemContato,
           campanha_tag: campanhaTag
@@ -990,10 +1005,46 @@
           </div>
         </section>
 
+        {#if activeCampaignProfile}
+          <!-- BLOCO MODULAR DE CAMPANHA (exibido apenas para campanhas Sniper configuradas) -->
+          <section class="bg-teal-50/40 rounded-2xl border-2 border-teal-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">{6 + stepOffset}</span>
+                <h2 class="text-base font-bold text-slate-900">{activeCampaignProfile.title}</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-semibold">
+                {activeCampaignProfile.badge}
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">{activeCampaignProfile.subtitle}</p>
+
+            {#each activeCampaignProfile.questions as q}
+              <div>
+                <p class="text-xs font-semibold text-slate-800 mb-2">{q.label}</p>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  {#each q.options as opt}
+                    {@const selected = campaignChecks[q.id] === opt.value}
+                    <button
+                      type="button"
+                      onclick={() => (campaignChecks = { ...campaignChecks, [q.id]: opt.value })}
+                      class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all {selected
+                        ? 'bg-teal-50 border-teal-600 text-teal-950 ring-1 ring-teal-600'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-teal-300'}"
+                    >
+                      {opt.label}
+                    </button>
+                  {/each}
+                </div>
+              </div>
+            {/each}
+          </section>
+        {/if}
+
         <!-- BLOCO 7: EXPERIÊNCIA, SELOS, NECESSIDADE & LGPD -->
         <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">{6 + stepOffset}</span>
+            <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">{(activeCampaignProfile ? 7 : 6) + stepOffset}</span>
             <h2 class="text-base font-bold text-slate-900">Experiência, Selos e Prioridade *</h2>
           </div>
 

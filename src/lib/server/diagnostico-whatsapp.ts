@@ -16,6 +16,9 @@ export interface DiagnosticoCampaignLead {
   campanha_tag?: string;
   origem?: 'Lista' | 'Indicacao' | 'Organico';
   variant?: DiagnosticoOpenerVariant;
+  template_name?: string;
+  edital_id?: string;
+  edital_teaser?: string;
 }
 
 export type DiagnosticoReplyIntent = 'yes' | 'no' | 'wrong_number' | 'bot_or_ura' | 'other';
@@ -143,13 +146,67 @@ const PT_ACCENT_MAP: Record<string, string> = {
   celia: 'Célia',
   tomas: 'Tomás',
   vitorias: 'Vitórias',
-  familias: 'Famílias'
+  familias: 'Famílias',
+  agroecologica: 'Agroecológica',
+  agroecologico: 'Agroecológico',
+  ecologica: 'Ecológica',
+  ecologico: 'Ecológico',
+  organica: 'Orgânica',
+  organico: 'Orgânico',
+  gaucho: 'Gaúcho',
+  gaucha: 'Gaúcha',
+  parana: 'Paraná',
+  iguacu: 'Iguaçu',
+  chapeco: 'Chapecó',
+  candelaria: 'Candelária',
+  concordia: 'Concórdia',
+  veranopolis: 'Veranópolis',
+  florianopolis: 'Florianópolis',
+  criciuma: 'Criciúma',
+  paranagua: 'Paranaguá',
+  camboriu: 'Camboriú',
+  bage: 'Bagé',
+  cooperacao: 'Cooperação',
+  gestao: 'Gestão',
+  conservacao: 'Conservação',
+  avaliacao: 'Avaliação',
+  producao: 'Produção',
+  comercializacao: 'Comercialização',
+  habitacao: 'Habitação',
+  tecnica: 'Técnica',
+  guardioes: 'Guardiões',
+  caicara: 'Caiçara',
+  leao: 'Leão',
+  socioecologica: 'Socioecológica',
+  pro: 'Pró'
 };
 
 const KNOWN_ACRONYMS = new Set([
   'ONG',
   'OSC',
   'AM',
+  'RS',
+  'SC',
+  'PR',
+  'OPAC',
+  'APROPAMPA',
+  'ICAF-SC',
+  'ICAF',
+  'ATSUL',
+  'IPPAMPA',
+  'ECOPEF',
+  'AALPCAAM',
+  'ASCI',
+  'AGRIFAR',
+  'ACFAB',
+  'AR-AMA',
+  'APPAECSC',
+  'AMMA',
+  'APAPESC',
+  'AECOSUL',
+  'ACAPRAM',
+  'INDESSC',
+  'ADA',
   'UBM',
   'OIKAM',
   'APROAM',
@@ -425,6 +482,71 @@ export function buildDiagnosticoMetaTemplateParams(
   const localMunicipio = municipio ? `em ${municipio}` : regiao;
 
   return [sanitize(`${orgArt} ${orgName}`), sanitize(localMunicipio), sanitize(temaLabel)];
+}
+
+/**
+ * Gera os 4 parâmetros sanitizados para o Template universal Blind Sniper (oportunidade_edital_v1):
+ * Corpo Meta:
+ * "Identificamos uma oportunidade de captação aberta compatível com o trabalho {{1}} em {{2}}, com foco em {{3}} ({{4}})."
+ *
+ * {{1}} = "do/da <OrgName>" (ex.: "da Associação de Agroecologia Ecovida")
+ * {{2}} = "<Município>/<UF>" (ex.: "Chapecó/SC", sem prefixo "em ")
+ * {{3}} = "<tema>" (ex.: "agroecologia e conservação ambiental")
+ * {{4}} = "<edital_teaser>" (ex.: "chamada internacional de R$ 370 mil a R$ 1,2 milhão, 1ª etapa até janeiro")
+ */
+export function buildOportunidadeEditalTemplateParams(
+  lead: Pick<DiagnosticoCampaignLead, 'nome' | 'tema' | 'municipio' | 'uf' | 'edital_teaser'>
+): [string, string, string, string] {
+  const sanitize = (v: string, maxLen = 140) =>
+    v
+      .replace(/[\r\n\t]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+
+  const orgName = humanizeOrgName(lead?.nome);
+  const orgArt = getOrgArticle(orgName);
+
+  // Format city cleanly with Portuguese accents (reusing humanizeOrgName word rules without cutting org suffixes)
+  const rawMun = (lead?.municipio || '').trim();
+  const uf = (lead?.uf || '').trim().toUpperCase();
+  const formattedMun = rawMun
+    ? rawMun
+        .toLowerCase()
+        .split(/\s+/)
+        .map((w, i) => {
+          const clean = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (i > 0 && PT_LOWERCASE_WORDS.has(clean)) return clean;
+          if (PT_ACCENT_MAP[clean]) return PT_ACCENT_MAP[clean];
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        })
+        .join(' ')
+    : '';
+  const localCidadeUf = formattedMun && uf ? `${formattedMun}/${uf}` : formattedMun || uf || 'Brasil';
+
+  const temaClean = String(lead?.tema || 'projetos sociais e ambientais')
+    .trim()
+    .toLowerCase();
+  const teaser =
+    String(lead?.edital_teaser || 'inscrições abertas para organizações da sociedade civil').trim();
+
+  return [
+    sanitize(`${orgArt} ${orgName}`, 120),
+    sanitize(localCidadeUf, 60),
+    sanitize(temaClean, 90),
+    sanitize(teaser, 140)
+  ];
+}
+
+export function buildOportunidadeEditalOpenerMessage(
+  lead: Pick<DiagnosticoCampaignLead, 'nome' | 'tema' | 'municipio' | 'uf' | 'edital_teaser'>
+): string {
+  const [p1, p2, p3, p4] = buildOportunidadeEditalTemplateParams(lead);
+  return (
+    `Olá! Sou a Maria Angela, da Tríade Captação de Recursos (@triade_acr).\n\n` +
+    `Identificamos uma oportunidade de captação aberta compatível com o trabalho ${p1} em ${p2}, com foco em ${p3} (${p4}).\n\n` +
+    `Posso enviar o diagnóstico gratuito de 3 minutos para verificar se a organização já cumpre os requisitos para concorrer?`
+  );
 }
 
 export function buildDiagnosticoLinkReplyMessage(
