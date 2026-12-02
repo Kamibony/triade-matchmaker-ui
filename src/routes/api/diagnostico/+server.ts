@@ -395,6 +395,14 @@ export const POST: RequestHandler = async ({ request }) => {
     const selos: string[] = Array.isArray(body.selos) ? body.selos.map(String).slice(0, 10) : [];
     const necessidadePrincipal = String(body.necessidade_principal || '').trim().slice(0, 500);
 
+    const rawInstagram = String(body.contato_instagram || '').trim().slice(0, 120);
+    const contatoInstagram = rawInstagram
+      ? rawInstagram.startsWith('http') || rawInstagram.startsWith('@')
+        ? rawInstagram
+        : `@${rawInstagram.replace(/^@+/, '')}`
+      : '';
+    const contatoSite = String(body.contato_site || '').trim().slice(0, 200);
+
     const origemRaw = String(body.origem_contato || 'Organico').trim();
     const origemValid = ['Lista', 'Indicacao', 'Organico'].includes(origemRaw) ? origemRaw : 'Organico';
     const campanhaTag = String(body.campanha_tag || '').trim().slice(0, 80);
@@ -446,6 +454,8 @@ export const POST: RequestHandler = async ({ request }) => {
       : 'RF: não verificado automaticamente (conferir cartão CNPJ)';
 
     const notasEquipeParts = [
+      contatoInstagram ? `Instagram: ${contatoInstagram}` : null,
+      contatoSite ? `Site: ${contatoSite}` : null,
       evaluation.travasPendentes.length > 0
         ? `Travas: ${evaluation.travasPendentes.join('; ')}`
         : 'Sem travas documentais pendentes',
@@ -600,6 +610,8 @@ export const POST: RequestHandler = async ({ request }) => {
           `*Prontidão Documental:* ${evaluation.score}/100 (${evaluation.tier}) • ${oppText}`,
           campaignEval ? `*Filtro Campanha:* ${campaignEval.alertBadge}` : null,
           `*Contato:* ${contatoNome}${contatoEmail ? ` (${contatoEmail})` : ''}`,
+          contatoInstagram ? `*Instagram:* ${contatoInstagram}` : null,
+          contatoSite ? `*Site:* ${contatoSite}` : null,
           conflictTag ? `⚠️ *ATENÇÃO — Conflito de carteira:* ${conflictTag}` : null,
           necessidadePrincipal ? `*Necessidade:* ${necessidadePrincipal}` : null,
           '',
@@ -618,6 +630,8 @@ export const POST: RequestHandler = async ({ request }) => {
 
         const param4Parts = [
           conflictTag ? `CONFLITO: ${conflictTag}` : null,
+          contatoInstagram ? `IG: ${contatoInstagram}` : null,
+          contatoSite ? `Site: ${contatoSite}` : null,
           campaignEval ? campaignEval.alertBadge : null,
           'Planilha OSCs_Qualificadas (pergunte ao Claude)'
         ].filter(Boolean);
@@ -669,6 +683,8 @@ export const POST: RequestHandler = async ({ request }) => {
       razaoSocial,
       uf,
       municipio,
+      instagram: contatoInstagram || undefined,
+      site: contatoSite || undefined,
       evaluation,
       opportunitiesSummary: {
         count: topEditais.length,
