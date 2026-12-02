@@ -5349,7 +5349,7 @@
       "nome": "PERNAMBUCO - FOMENTO - PESQUISAS EM PLANEJAMENTO - 2026",
       "e_central?": true,
       "data_inicio": "2026-10-15",
-      "data_fim": "2026-11-09",
+      "data_fim": "2026-11-30",
       "valor_total": 3120000
     },
     "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19548",
@@ -5357,15 +5357,15 @@
     "full_text": "Ajuda PERNAMBUCO - FOMENTO - PESQUISAS EM PLANEJAMENTO - 2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Políticas de P",
     "deep_metadata": {
       "edital_id": "19548",
-      "resumo_objetivo": "Fomentar projetos de pesquisa voltados ao desenvolvimento de soluções tecnológicas e metodológicas inovadoras que aprimorem o planejamento, o orçamento e a tomada de decisão baseada em evidências em Pernambuco.",
+      "resumo_objetivo": "Fomentar projetos de pesquisa voltados ao desenvolvimento de soluções tecnológicas e metodológicas inovadoras que aprimorem o planejamento, o orçamento e a tomada de decisão baseada em evidências na gestão pública de Pernambuco. A iniciativa promove a cooperação entre o setor público e pesquisadores vinculados a Instituições de Ciência, Tecnologia e Inovação do estado.",
       "temas_principais": [
-        "planejamento",
-        "orçamento",
-        "políticas públicas",
-        "ciência, tecnologia e inovação",
+        "pesquisa e desenvolvimento",
+        "gestão pública",
+        "planejamento e orçamento",
+        "ciência e tecnologia",
         "inovação"
       ],
-      "prazo_de_inscricao": "2026-11-09",
+      "prazo_de_inscricao": "2026-11-30",
       "criterios_eliminatorios": {
         "idade_minima_cnpj_anos": null,
         "abrangencia_nacional": false,
@@ -5374,11 +5374,11 @@
         ],
         "municipios_permitidos": [],
         "natureza_juridica_excluida": [
-          "fins lucrativos"
+          "com fins lucrativos"
         ]
       },
       "financeiro": {
-        "valor_maximo_ou_global_reais": 3120000,
+        "valor_maximo_ou_global_reais": 624000,
         "exige_contrapartida": true,
         "valor_total_edital": 3120000
       },
@@ -5387,17 +5387,19 @@
         "exige_balanco_patrimonial": false,
         "exige_cebas": false,
         "exigencias_especificas_adicionais": [
-          "Instituição Executora com sede em Pernambuco e integrante da REPE",
-          "Coordenador com título de doutorado e vínculo empregatício/funcional efetivo ou aposentado vinculado à Instituição Executora",
-          "Apresentação de Carta de Anuência da Instituição Executora",
-          "Envio de link permanente para vídeo de até 3 minutos"
+          "A Instituição Executora deve ter sede no Estado de Pernambuco (ICT-PE) e integrar a Rede de Ecossistemas de Pernambuco (REPE)",
+          "Coordenador Geral deve possuir vínculo empregatício/funcional efetivo ou ser aposentado vinculado à Instituição Executora, com título de doutorado",
+          "Apresentação de proposta em formato PDF com limite de 20 páginas e até 5 MB",
+          "Envio de Carta de Anuência da Instituição Executora",
+          "Envio de link permanente para vídeo de apresentação de até 3 minutos"
         ]
       },
       "fonte_dados": "pdf",
       "drive_pdf_link": "https://drive.google.com/file/d/1uiK4b6c1C5_KT-NsLx2G156kQt0UN_La/view?usp=drivesdk"
     },
     "pipeline_status": "COMPLETED",
-    "archived_at": "2026-11-12"
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
   },
   {
     "id": "19491",
@@ -9207,22 +9209,22 @@
       "nome": "PERNAMBUCO - FOMENTO - PESQUISAS EM PLANEJAMENTO E GESTÃO PÚBLICA - 2026",
       "e_central?": true,
       "data_inicio": "2026-10-15",
-      "data_fim": "2026-11-09"
+      "data_fim": "2026-11-30"
     },
     "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19601",
     "pdf_link": "https://www2.facepe.br/wp-content/uploads/2026/10/2026.10.15-POM-SEPLAG-3.pdf",
     "full_text": "Ajuda PERNAMBUCO - FOMENTO - PESQUISAS EM PLANEJAMENTO E GESTÃO PÚBLICA - 2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso",
     "deep_metadata": {
       "edital_id": "19601",
-      "resumo_objetivo": "O edital fomenta projetos de pesquisa para o desenvolvimento de soluções tecnológicas e metodológicas inovadoras que aprimorem o planejamento, o orçamento e a tomada de decisão baseada em evidências no Estado de Pernambuco.",
+      "resumo_objetivo": "Fomentar projetos de pesquisa aplicada orientados a desafios de planejamento, orçamento e gestão do Estado de Pernambuco, promovendo a cooperação entre o setor público e pesquisadores vinculados a ICTs estaduais.",
       "temas_principais": [
+        "pesquisa aplicada",
+        "gestão pública",
         "planejamento",
-        "orçamento",
-        "políticas públicas",
-        "inovação",
-        "ciência e tecnologia"
+        "inovação tecnológica",
+        "ciência, tecnologia e inovação"
       ],
-      "prazo_de_inscricao": "2026-11-09",
+      "prazo_de_inscricao": "2026-11-30",
       "criterios_eliminatorios": {
         "idade_minima_cnpj_anos": null,
         "abrangencia_nacional": false,
@@ -9231,28 +9233,33 @@
         ],
         "municipios_permitidos": [],
         "natureza_juridica_excluida": [
-          "fins lucrativos"
+          "com fins lucrativos",
+          "igreja",
+          "sindicato"
         ]
       },
       "financeiro": {
-        "valor_maximo_ou_global_reais": 3120000,
-        "exige_contrapartida": true
+        "valor_maximo_ou_global_reais": 624000,
+        "exige_contrapartida": true,
+        "valor_total_edital": 3120000
       },
       "burocracia_e_documentos": {
-        "exige_cnd": false,
+        "exige_cnd": true,
         "exige_balanco_patrimonial": false,
         "exige_cebas": false,
         "exigencias_especificas_adicionais": [
-          "Instituição Executora com sede em Pernambuco e integrante da Rede de Ecossistemas de Pernambuco (REPE)",
-          "Coordenador com título de doutorado e vínculo efetivo ou aposentado com a Instituição Executora",
-          "Apresentação de Carta de Anuência da Instituição Executora",
-          "Envio de proposta em PDF de até 20 páginas e link para vídeo de apresentação de até 3 minutos"
+          "Instituição Executora com sede em Pernambuco e integrante da REPE",
+          "Coordenador com título de doutor e vínculo efetivo ou aposentado vinculado à ICT-PE",
+          "Apresentação de proposta em PDF de até 20 páginas e vídeo de apresentação de até 3 minutos",
+          "Envio de Carta de Anuência da Instituição Executora"
         ]
       },
-      "fonte_dados": "pdf"
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1MtXuz119Dfd8du1N600fpQZ4I3wuhGGI/view?usp=drivesdk"
     },
     "pipeline_status": "COMPLETED",
-    "archived_at": "2026-11-12"
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
   },
   {
     "id": "19629",
@@ -33101,6 +33108,2152 @@
       "drive_pdf_link": "https://drive.google.com/file/d/17JMIMsQkhYVWeKztItNCz7kAXRRcvNd6/view?usp=drivesdk"
     },
     "archived_at": "2026-11-30",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "mapas_ce_8578",
+    "source_portal": "Mapas Culturais CE",
+    "attributes": {
+      "nome": "SELEÇÃO DA CORTE MOMINA PARA O CICLO CARNAVALESCO DE FORTALEZA 2027",
+      "data_inicio": "2026-12-01",
+      "data_fim": "2026-12-10",
+      "patrocinador": "Mapa Cultural CE",
+      "locais": [
+        {
+          "uf": "CE"
+        }
+      ],
+      "areas_interesse": [
+        "Cultura",
+        "Edital"
+      ]
+    },
+    "public_url": "https://mapacultural.secult.ce.gov.br/oportunidade/8578/",
+    "full_text": "FONTE: Mapa Cultural CE\nTítulo: SELEÇÃO DA CORTE MOMINA PARA O CICLO CARNAVALESCO DE FORTALEZA 2027\nEstado (UF): CE\nTipo: Edital\nInício das inscrições: 2026-12-01\nEncerramento das inscrições: 2026-12-10\nDescrição:\nA Prefeitura de Fortaleza, através da Secretaria Municipal da Cultura de Fortaleza - SECULTFOR, estabelece o seguinte regulamento para seleção da Corte Momina para o Ciclo Carnavalesco 2027. A seleção destina-se para a escolha da Corte Momina do Ciclo Carnavalesco de Fortaleza 2027, conforme as categorias abaixo: I - Rei Momo; II - Rainha do Carnaval; III - Princesa do Carnaval Poder",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "mapas_ce_8578",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de pessoas físicas para composição da Corte Momina do Ciclo Carnavalesco de Fortaleza 2027, incluindo Rei Momo, Rainha do Carnaval e Princesa do Carnaval.",
+      "temas_principais": [
+        "cultura",
+        "carnaval",
+        "arte e cultura"
+      ],
+      "prazo_de_inscricao": "2026-12-10",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Fortaleza - CE"
+        ],
+        "natureza_juridica_excluida": [
+          "Pessoa Jurídica",
+          "OSC",
+          "Empresa"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para pessoas físicas"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "mapas_ce_8569",
+    "source_portal": "Mapas Culturais CE",
+    "attributes": {
+      "nome": "EDITAL DE CHAMAMENTO PÚBLICO Nº 004/2026 - SELEÇÃO DE PROJETOS PARA FIRMAR TERMO DE EXECUÇÃO CULTURAL COM RECURSOS DA POLÍTICA NACIONAL ALDIR BLANC DE FOMENTO À CULTURA – PNAB (LEI Nº 14.399/2022 – Ciclo 2)",
+      "data_inicio": "2026-11-24",
+      "data_fim": "2026-11-30",
+      "patrocinador": "Mapa Cultural CE",
+      "locais": [
+        {
+          "uf": "CE"
+        }
+      ],
+      "areas_interesse": [
+        "Cultura",
+        "Edital"
+      ]
+    },
+    "public_url": "https://mapacultural.secult.ce.gov.br/oportunidade/8569/",
+    "full_text": "FONTE: Mapa Cultural CE\nTítulo: EDITAL DE CHAMAMENTO PÚBLICO Nº 004/2026 - SELEÇÃO DE PROJETOS PARA FIRMAR TERMO DE EXECUÇÃO CULTURAL COM RECURSOS DA POLÍTICA NACIONAL ALDIR BLANC DE FOMENTO À CULTURA – PNAB (LEI Nº 14.399/2022 – Ciclo 2)\nEstado (UF): CE\nTipo: Edital\nInício das inscrições: 2026-11-24\nEncerramento das inscrições: 2026-11-30\nDescrição:\nO Município de Quixeré/CE, inscrito no CNPJ sob o nº 07.807.191/0001-47 , por meio da Secretaria de Esporte, Cultura, torna a público o presente edital n° 004/2026 de seleção de projetos para firmar termo de execução cultural na categoria de ciclo",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "mapas_ce_8569",
+      "resumo_objetivo": "Seleção de projetos para firmar termo de execução cultural na categoria de ciclo carnavalesco e fomento ao lançamento de livros de autores quixereenses com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB).",
+      "temas_principais": [
+        "cultura",
+        "ciclo carnavalesco",
+        "literatura",
+        "livros"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Quixeré - CE"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para autores quixereenses no caso de fomento ao lançamento de livros"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "mapas_ce_8254",
+    "source_portal": "Mapas Culturais CE",
+    "attributes": {
+      "nome": "EDITAL DE CHAMAMENTO PÚBLICO Nº 001/2026-PNAB CATUNDA - EDITAL DE FOMENTO CULTURAL DE CATUNDA/CE",
+      "data_inicio": "2026-08-25",
+      "data_fim": "2026-11-30",
+      "patrocinador": "Mapa Cultural CE",
+      "locais": [
+        {
+          "uf": "CE"
+        }
+      ],
+      "areas_interesse": [
+        "Cultura",
+        "Edital"
+      ]
+    },
+    "public_url": "https://mapacultural.secult.ce.gov.br/oportunidade/8254/",
+    "full_text": "FONTE: Mapa Cultural CE\nTítulo: EDITAL DE CHAMAMENTO PÚBLICO Nº 001/2026-PNAB CATUNDA - EDITAL DE FOMENTO CULTURAL DE CATUNDA/CE\nEstado (UF): CE\nTipo: Edital\nInício das inscrições: 2026-08-25\nEncerramento das inscrições: 2026-11-30\nDescrição:\nOlá, agentes culturais do Município de Catunda/CE! Estamos muito felizes com o seu interesse em participar deste chamamento público. Este Edital é realizado com recursos do Governo Federal repassados pelo Ministério da Cultura, por meio da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB). Aqui você vai encontrar as regras do edital e como fazer p",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "mapas_ce_8254",
+      "resumo_objetivo": "Fomento cultural no município de Catunda/CE com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB).",
+      "temas_principais": [
+        "cultura",
+        "fomento cultural"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Catunda - CE"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Benefício exclusivo para agentes culturais do Município de Catunda/CE"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "mapas_pa_2515",
+    "source_portal": "Mapas Culturais PA",
+    "attributes": {
+      "nome": "EDITAL Nº 003/2026 ALMEIRIM - MULTILINGUAGENS",
+      "data_inicio": "2026-11-19",
+      "data_fim": "2026-11-30",
+      "patrocinador": "Mapa Cultural PA",
+      "locais": [
+        {
+          "uf": "PA"
+        }
+      ],
+      "areas_interesse": [
+        "Cultura",
+        "Edital"
+      ]
+    },
+    "public_url": "https://mapacultural.pa.gov.br/oportunidade/2515/",
+    "pdf_link": "https://mapacultural.pa.gov.br/files/opportunity/2515/edital-003-2026-pma-pnab-2.pdf",
+    "full_text": "FONTE: Mapa Cultural PA\nTítulo: EDITAL Nº 003/2026 ALMEIRIM - MULTILINGUAGENS\nEstado (UF): PA\nTipo: Edital\nInício das inscrições: 2026-11-19\nEncerramento das inscrições: 2026-11-30\nDescrição:\nEdital de Fomento Cultural – Multilinguagens da Prefeitura de Almeirim-PA, destinado à seleção de projetos culturais em diferentes áreas artísticas e culturais, com recursos da Política Nacional Aldir Blanc (PNAB), para valorização da cultura local, incentivo à produção artística e ampliação do acesso da população às atividades culturais. A Prefeitura Municipal de Almeirim, por meio do Departamento de Cul",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "mapas_pa_2515",
+      "resumo_objetivo": "Seleção de projetos culturais em diversas linguagens artísticas com recursos da Política Nacional Aldir Blanc (PNAB) para fomento da cultura local no município de Almeirim-PA.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "multilinguagens",
+        "patrimônio"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PA"
+        ],
+        "municipios_permitidos": [
+          "Almeirim - PA"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 173500,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "O agente cultural deve atuar ou residir no município de Almeirim há pelo menos 2 anos.",
+          "Proponentes inadimplentes com prestação de contas de editais anteriores do DECULT de Almeirim estão vedados."
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1bIvLnjxKrKD_ox2h_vglWI-PPWJHG2he/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "15182",
+    "attributes": {
+      "nome": "Edital 004/2024 Cadastro de Projetos do PRONON e PRONAS/PcD",
+      "e_central?": false
+    },
+    "public_url": "https://prosas.com.br/editais/15182",
+    "full_text": "Ajuda Menu storage PT EN ES Editais Editais Privacidade Funcionalidades Blog Contato Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Termos de Uso Fale com o DPO Para Administradores de editais Para Organizações Públicas Para Proponentes de projetos menu_open Arquivos Complementares Mídia Compartilhe esta página Nós usamos cookies e outras tecnologias semelhantes para melhorar a sua experiência em nossos serviços, personalizar publicidade e recomendar conteúdo de seu interesse. Ao utilizar noss",
+    "deep_metadata": {
+      "edital_id": "15182",
+      "resumo_objetivo": "Cadastro de projetos de saúde aprovados pelo PRONON e PRONAS/PcD para destinação de incentivos fiscais (IRPJ via doação) pela Celesc.",
+      "temas_principais": [
+        "saúde",
+        "oncologia",
+        "pessoa com deficiência"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "órgãos ou entidades governamentais",
+          "organizações com diretoria vinculada a cargos eletivos",
+          "organização de caráter sindical",
+          "associação classista",
+          "fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Somente projetos com aprovação publicada no Diário Oficial da União – DOU com o respectivo registro (PRONON ou PRONAS/PCD)",
+          "Projetos que garantam 100% de aproveitamento fiscal",
+          "Questionário de Análise de Integridade preenchido e assinado"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1xTyg4lPqAbB5ImOK0zlWbf3hPbJXEMUd/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "retry_count": 1,
+    "pdf_link": "https://prosas-prod-files.s3.sa-east-1.amazonaws.com/arquivos/arquivos/003/826/015/original/Edital_004-2024_PRONON_e_PRONAS.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAUS3M5UKOOGXP27N7%2F20261104%2Fsa-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T085602Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=6e3644ac659104bda95a73bfe6aaf9b9207c11fde4eacb7415bee01119eea548",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "17327",
+    "attributes": {
+      "nome": "  Projetos de Responsabilidade Social Corporativa CBMM - 2026 ",
+      "data_fim": "2026-11-30",
+      "data_inicio": "2026-01-15",
+      "e_central?": false
+    },
+    "public_url": "https://prosas.com.br/editais/17327",
+    "full_text": "Ajuda Menu storage PT EN ES Editais Editais Privacidade Funcionalidades Blog Contato Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Termos de Uso Fale com o DPO Para Administradores de editais Para Organizações Públicas Para Proponentes de projetos menu_open Compartilhe esta página Nós usamos cookies e outras tecnologias semelhantes para melhorar a sua experiência em nossos serviços, personalizar publicidade e recomendar conteúdo de seu interesse. Ao utilizar nossos serviços, você concorda com",
+    "deep_metadata": {
+      "edital_id": "17327",
+      "resumo_objetivo": "O edital apoia projetos de responsabilidade social corporativa voltados para educação, saúde, cultura, esporte e empreendedorismo local.",
+      "temas_principais": [
+        "educação",
+        "saúde",
+        "cultura",
+        "esporte",
+        "empreendedorismo local"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [
+          "Araxá - MG"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "As propostas precisam ser enviadas com no mínimo 60 dias de antecedência"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "17765",
+    "attributes": {
+      "nome": "Edital nº 2/2026 – Cadastramento de Entidades e Seleção de Projetos para Recursos de Prestações Pecuniárias",
+      "e_central?": true,
+      "data_inicio": "2026-03-30",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=17765",
+    "pdf_link": "https://prosas-prod-files.s3.sa-east-1.amazonaws.com/arquivos/arquivos/004/735/433/original/edt_vnsh_22026_comarca_de_santa_helena_30_03_2026_13_04_48.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAUS3M5UKOOGXP27N7%2F20261104%2Fsa-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261104T085708Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=6dc4cd726e83b58d751b35239729ca90452f1d6dc2fc9e53b308550f5278d47b",
+    "full_text": "Ajuda Edital nº 2/2026 – Cadastramento de Entidades e Seleção de Projetos para Recursos de Prestações Pecuniárias © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Tra",
+    "deep_metadata": {
+      "edital_id": "17765",
+      "resumo_objetivo": "Cadastramento de entidades e seleção de projetos para destinação de recursos de prestações pecuniárias, visando financiar iniciativas com finalidade social, segurança pública, educação e saúde.",
+      "temas_principais": [
+        "segurança pública",
+        "educação",
+        "saúde",
+        "assistência social",
+        "direitos humanos"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MA"
+        ],
+        "municipios_permitidos": [
+          "Santa Helena - MA"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "fins político-partidários"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Apresentação de no mínimo 03 orçamentos prévios de fornecedores distintos para os bens, materiais ou serviços a serem adquiridos"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1Sf5UIXCaIJq_vk4raSdWLpCTNKOA5QPm/view?usp=drivesdk"
+    },
+    "retry_count": 1,
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19405",
+    "attributes": {
+      "nome": "PARÁ / BRASIL - CHAMAMENTO PÚBLICO - DESENVOLVIMENTO REGIONAL SUSTENTÁVEL - 2026",
+      "e_central?": true,
+      "data_inicio": "2026-10-14",
+      "data_fim": "2026-11-30",
+      "valor_total": 40000000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19405",
+    "pdf_link": "https://www.pdrsxingu.org.br/wp-content/uploads/2026/10/Edital-PDRSX-01_2026-Publ-14_10_26-0-compact.pdf",
+    "full_text": "Ajuda PARÁ / BRASIL - CHAMAMENTO PÚBLICO - DESENVOLVIMENTO REGIONAL SUSTENTÁVEL - 2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termo",
+    "deep_metadata": {
+      "edital_id": "19405",
+      "resumo_objetivo": "O edital tem por objeto selecionar projetos para apoiar o desenvolvimento sustentável da região do Xingu com recursos não reembolsáveis, com foco na redução das desigualdades regionais e melhoria da qualidade de vida da população.",
+      "temas_principais": [
+        "ordenamento territorial",
+        "regularização fundiária",
+        "gestão ambiental",
+        "infraestrutura",
+        "atividades produtivas sustentáveis",
+        "inclusão social",
+        "saúde",
+        "educação",
+        "povos indígenas",
+        "comunidades tradicionais"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 2,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PA"
+        ],
+        "municipios_permitidos": [
+          "Anapu - PA",
+          "Altamira - PA",
+          "Brasil Novo - PA",
+          "Medicilândia - PA",
+          "Pacajá - PA",
+          "Placas - PA",
+          "Porto de Moz - PA",
+          "Senador José Porfírio - PA",
+          "Uruará - PA",
+          "Vitória do Xingu - PA"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 40000000,
+        "exige_contrapartida": true,
+        "valor_total_edital": 40000000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovar atuação mínima de 2 anos na área de abrangência",
+          "Apresentação de Plano de Trabalho e Cronograma Físico-Financeiro na inscrição"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1D-k3uhdielUXcqXaxZ1BFAmS9fFYDY0E/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19375",
+    "attributes": {
+      "nome": "BRASIL - SUBVENÇÃO - FINEP MAIS INOVAÇÃO TRANSFORMAÇÃO MINERAL - 2026",
+      "e_central?": true,
+      "data_inicio": "2023-07-06",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19375",
+    "full_text": "Ajuda BRASIL - SUBVENÇÃO - FINEP MAIS INOVAÇÃO TRANSFORMAÇÃO MINERAL - 2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e ",
+    "deep_metadata": {
+      "edital_id": "19375",
+      "resumo_objetivo": "Concessão de subvenção econômica pela Finep para projetos de PD&I com risco tecnológico executados por empresas em parceria com ICTs, focando no adensamento das cadeias de transformação mineral, minerais críticos e estratégicos, descarbonização e transição energética.",
+      "temas_principais": [
+        "inovação",
+        "tecnologia",
+        "mineração",
+        "transformação mineral",
+        "sustentabilidade",
+        "transição energética"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 215200000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Parceria obrigatória com Instituições Científicas, Tecnológicas e de Inovação (ICTs)"
+        ]
+      },
+      "fonte_dados": "texto_pagina",
+      "drive_pdf_link": "https://drive.google.com/file/d/1WAC2rKA_QNAwxODw_UgqatDJBv28kTPI/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "15828",
+    "attributes": {
+      "nome": "AlimentaLAB - Laboratório de Inovação em Políticas Públicas para Sistemas Alimentares Saudáveis e Sustentáveis ",
+      "e_central?": false
+    },
+    "public_url": "https://prosas.com.br/editais/15828",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/eXaVQ1dnrKt5GhkpfLrMfbErbfwD6yhR_pi9b4pocaFqfeYrvByrhUgvDQWLFoQf/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/004/891/205/original/Chamada_AlimentaLAB_2026_-_PT.pdf",
+    "full_text": "[\"Não foi possível iniciar sua inscrição - Este edital está aberto apenas para os seguintes perfis de empreendedor: Pessoa jurídica com fins lucrativos, Pessoa jurídica sem fins lucrativos\"] Ajuda Menu storage PT EN ES Editais Editais Privacidade Funcionalidades Blog Contato Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Termos de Uso Fale com o DPO Para Administradores de editais Para Organizações Públicas Para Proponentes de projetos menu_open Arquivos Complementares Compartilhe esta página ",
+    "deep_metadata": {
+      "edital_id": "15828",
+      "resumo_objetivo": "O edital visa identificar, selecionar e divulgar experiências inovadoras de países do Sul Global em políticas públicas que promovam sistemas alimentares saudáveis, sustentáveis e resilientes frente às mudanças climáticas.",
+      "temas_principais": [
+        "sistemas alimentares",
+        "mudança do clima",
+        "segurança alimentar e nutricional",
+        "políticas públicas",
+        "sustentabilidade"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "organizações da sociedade civil sem vínculo institucional com governos",
+          "propostas individuais",
+          "exclusivamente acadêmicas"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Obrigatoriedade de vínculo institucional com instituições governamentais na formulação ou implementação da experiência",
+          "Inclusão obrigatória da Declaração de Cessão de Direitos e de Conflitos de Interesses"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1EwCqZbaTQwss-7qO0KKPJeqxZwmRzVda/view?usp=drivesdk"
+    },
+    "retry_count": 1,
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19598",
+    "attributes": {
+      "nome": "MINAS GERAIS - CHAMAMENTO PÚBLICO - CARNAVAL DA LIBERDADE - 2027",
+      "e_central?": true,
+      "data_inicio": "2026-10-27",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19598",
+    "pdf_link": "https://www.cemig.com.br/wp-content/uploads/2026/10/CHAMAMENTO-CARNAVAL-DA-LIBERDADE-CEMIG-2027.pdf",
+    "full_text": "Ajuda MINAS GERAIS - CHAMAMENTO PÚBLICO - CARNAVAL DA LIBERDADE - 2027 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Polít",
+    "deep_metadata": {
+      "edital_id": "19598",
+      "resumo_objetivo": "Seleção de projetos culturais com temática de Carnaval aprovados na Lei Estadual de Incentivo à Cultura de Minas Gerais para recebimento de patrocínio da Cemig.",
+      "temas_principais": [
+        "cultura",
+        "carnaval",
+        "turismo"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige aprovação prévia na Lei Estadual de Incentivo à Cultura de Minas Gerais (Lei 24.462/2023) com aptidão para captação em 2027",
+          "Execução obrigatória em municípios da área de concessão da Cemig em Minas Gerais"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1fRNHAENYUgABkGX-H-QL2sA6f8E95vnf/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19603",
+    "attributes": {
+      "nome": "PERNAMBUCO - FOMENTO - DESAFIOS GOVTECH - 2026",
+      "e_central?": true,
+      "data_inicio": "2026-10-05",
+      "data_fim": "2026-11-30",
+      "valor_total": 3000000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19603",
+    "pdf_link": "https://www2.facepe.br/wp-content/uploads/2026/10/2026.10.22-DesafiosGov-Atualizado.pdf",
+    "full_text": "Ajuda PERNAMBUCO - FOMENTO - DESAFIOS GOVTECH - 2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Políticas de Privacidad",
+    "deep_metadata": {
+      "edital_id": "19603",
+      "resumo_objetivo": "Fomentar micro e pequenas empresas pernambucanas em projetos de desenvolvimento e implantação de produtos, serviços e/ou processos inovadores que contemplem desafios de órgãos públicos do Estado de Pernambuco.",
+      "temas_principais": [
+        "inovação",
+        "govtech",
+        "setor público",
+        "ciência e tecnologia",
+        "desenvolvimento econômico"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PE"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos diferentes de micro ou pequena empresa",
+          "entidades sem enquadramento no código 2"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 300000,
+        "exige_contrapartida": true,
+        "valor_total_edital": 3000000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige que a Instituição Executora seja micro ou pequena empresa sediada ou com filial no Estado de Pernambuco",
+          "Exige Carta de Anuência da Instituição Parceira (órgão público demandante)",
+          "Exige abertura de duas contas bancárias específicas de titularidade da Instituição Executora"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1DaU8tM4hFIazDvw0L9V78Nxk9jwFjqQF/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19643",
+    "attributes": {
+      "nome": "EDITAL 01/2026 - CEDCA (Edital de Chamamento Público nº 01/2026 - Concessão de Apoio às OSCs)",
+      "e_central?": true,
+      "data_inicio": "2026-11-03",
+      "data_fim": "2026-11-30",
+      "valor_total": 1000000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19643",
+    "full_text": "Ajuda EDITAL 01/2026 - CEDCA (Edital de Chamamento Público nº 01/2026 - Concessão de Apoio às OSCs) © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco ",
+    "deep_metadata": {
+      "edital_id": "19643",
+      "resumo_objetivo": "Concessão de apoio financeiro a Organizações da Sociedade Civil (OSCs) para a execução de projetos voltados à Promoção, Proteção e Defesa dos Direitos das Crianças e dos Adolescentes no Estado de Sergipe.",
+      "temas_principais": [
+        "crianças e adolescentes",
+        "direitos humanos",
+        "assistência social",
+        "educação"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SE"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "com fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1000000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 1000000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para Organizações da Sociedade Civil (OSCs) atuantes no Estado de Sergipe"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19658",
+    "attributes": {
+      "nome": "EDITAL 01/2026 - TJMG 1ª/PCS - COMARCA/PCS - 1ª V.CrExecCr - SEC",
+      "e_central?": true,
+      "data_inicio": "2026-11-01",
+      "data_fim": "2026-11-30",
+      "valor_total": 504620.88
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19658",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/cLu54bHwGpy29gtbjnhIrBfXoAwZ2LOeasanqxDPurpdtz7AElH7iRJE1HXVqR8e/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/124/250/original/acesse_o_edital_-_POCOS_DE_CALDAS.pdf",
+    "full_text": "Ajuda EDITAL 01/2026 - TJMG 1ª/PCS - COMARCA/PCS - 1ª V.CrExecCr - SEC © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Polít",
+    "deep_metadata": {
+      "edital_id": "19658",
+      "resumo_objetivo": "Cadastramento e seleção pública de entidades públicas ou privadas sem fins lucrativos para financiamento de projetos sociais com recursos provenientes de prestações pecuniárias na comarca de Poços de Caldas.",
+      "temas_principais": [
+        "segurança pública",
+        "sistema prisional",
+        "sistema socioeducativo",
+        "educação",
+        "saúde",
+        "ressocialização",
+        "direitos humanos"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [
+          "Poços de Caldas - MG"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoas naturais",
+          "instituições do Sistema de Justiça",
+          "órgãos político-partidários"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 504620.88,
+        "exige_contrapartida": true,
+        "valor_total_edital": 504620.88
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovação de regularidade no CNPJ",
+          "Certidão de Débitos relativos a Créditos Tributários Federais e à Dívida Ativa da União",
+          "Certidão Negativa de Débitos Trabalhistas",
+          "Certidões de regularidade com FGTS e tributos estaduais e municipais",
+          "Cotações obtidas com ao menos 3 fornecedores",
+          "Abertura de conta bancária exclusiva para o projeto"
+        ]
+      },
+      "fonte_dados": "pdf"
+    },
+    "pipeline_status": "COMPLETED",
+    "drive_backfill_attempted": true,
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19659",
+    "attributes": {
+      "nome": "EDITAL Nº 01/2026 - TJMG - VARA CRIMINAL - COMARCA DE JOÃO MONLEVADE",
+      "e_central?": true,
+      "data_inicio": "2026-11-10",
+      "data_fim": "2026-11-30",
+      "valor_total": 172456.66
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19659",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/mmStD8e9Nk057wJcdbSpSWqbyIe-7PUlYWj00QfF2zzCEX7FyqWNq2yhp9EDhY2E/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/124/235/original/ACESSE_O_EDITAL_-_Joao_Monlevade.pdf",
+    "full_text": "Ajuda EDITAL Nº 01/2026 - TJMG - VARA CRIMINAL - COMARCA DE JOÃO MONLEVADE © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e P",
+    "deep_metadata": {
+      "edital_id": "19659",
+      "resumo_objetivo": "Cadastramento de entidades públicas ou privadas com finalidade social para recebimento de valores arrecadados com prestação pecuniária, visando o financiamento de projetos em áreas como segurança pública, educação, saúde e execução penal na Comarca de João Monlevade-MG.",
+      "temas_principais": [
+        "segurança pública",
+        "educação",
+        "saúde",
+        "execução penal",
+        "assistência social"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [
+          "João Monlevade - MG"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoas naturais",
+          "instituições do Sistema de Justiça"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 172456.66,
+        "exige_contrapartida": false,
+        "valor_total_edital": 172456.66
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Apresentação de plano de projeto com cotações de ao menos 3 fornecedores",
+          "Comprovação de conta bancária exclusiva de titularidade da entidade",
+          "Apresentação de certidões de regularidade fiscal federal, estadual, municipal, trabalhista e FGTS"
+        ]
+      },
+      "fonte_dados": "pdf"
+    },
+    "pipeline_status": "COMPLETED",
+    "drive_backfill_attempted": true,
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19686",
+    "attributes": {
+      "nome": "EDITAL DE CHAMAMENTO PÚBLICO Nº 01/2026 - CEDIPI",
+      "e_central?": true,
+      "data_inicio": "2026-11-06",
+      "data_fim": "2026-11-30",
+      "valor_total": 1000000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19686",
+    "full_text": "Ajuda EDITAL DE CHAMAMENTO PÚBLICO Nº 01/2026 - CEDIPI © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Políticas de Privacid",
+    "deep_metadata": {
+      "edital_id": "19686",
+      "resumo_objetivo": "Seleção de propostas de Organizações da Sociedade Civil sem fins lucrativos para celebração de Termo de Fomento voltado ao desenvolvimento de serviços e projetos de promoção, proteção e defesa dos direitos da pessoa idosa no Estado de Sergipe.",
+      "temas_principais": [
+        "pessoa idosa",
+        "direitos humanos",
+        "assistência social"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SE"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "com fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1000000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 1000000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para Organizações da Sociedade Civil (OSC) sem fins lucrativos",
+          "Projetos voltados para o Estado de Sergipe"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19688",
+    "attributes": {
+      "nome": "Edital de Seleção de Projetos Nº 01/2026",
+      "e_central?": true,
+      "data_inicio": "2026-11-04",
+      "data_fim": "2026-11-30",
+      "valor_total": 9533476.2
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19688",
+    "full_text": "Ajuda Edital de Seleção de Projetos Nº 01/2026 © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos de Uso e Políticas de Privacidade Fale",
+    "deep_metadata": {
+      "edital_id": "19688",
+      "resumo_objetivo": "Seleção de projetos de entidades públicas e privadas com finalidade social, custeados com recursos de prestações pecuniárias, focados no sistema prisional, reintegração social ou áreas de relevante impacto social.",
+      "temas_principais": [
+        "sistema prisional",
+        "reintegração social",
+        "segurança pública",
+        "educação",
+        "saúde",
+        "assistência às vítimas"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PE"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 9533476.2,
+        "exige_contrapartida": false,
+        "valor_total_edital": 9533476.2
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": []
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19781",
+    "attributes": {
+      "nome": "Edital Sesc Música Nº 12/26 – Seleção de Propostas de Apresentação e Ação Formativa na Área de Música para compor a programação das Unidades de Serviços do Sesc Paraná.",
+      "e_central?": true,
+      "data_inicio": "2026-10-19",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19781",
+    "pdf_link": "https://www.sescpr.com.br/wp-content/uploads/2026/10/Edital-Selecao-Sesc-MUSICA-2027.pdf",
+    "full_text": "Ajuda Edital Sesc Música Nº 12/26 – Seleção de Propostas de Apresentação e Ação Formativa na Área de Música para compor a programação das Unidades de Serviços do Sesc Paraná. © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editai",
+    "deep_metadata": {
+      "edital_id": "19781",
+      "resumo_objetivo": "Seleção de propostas de apresentações e ações formativas na área de música para compor a programação das Unidades de Serviços do Sesc Paraná a partir de março de 2027.",
+      "temas_principais": [
+        "cultura",
+        "música",
+        "apresentações artísticas",
+        "ações formativas"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 18000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Apresentação de ato constitutivo, contrato social ou CCMEI",
+          "Certidões Negativas de Débitos Federais, Estaduais, Municipais, Trabalhistas e FGTS",
+          "Envio de link único com documentação e vídeos da proposta em formato PDF"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1-TihfFuAqiLeM4VPDfL9qKlTZB0rkdb6/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19876",
+    "attributes": {
+      "nome": "Edital Nº 001/2026 – Seleção de Projetos Culturais com Recursos da Política Nacional Aldir Blanc de Fomento à Cultura",
+      "e_central?": true,
+      "data_inicio": "2026-11-09",
+      "data_fim": "2026-11-30",
+      "valor_total": 74500.17
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19876",
+    "pdf_link": "https://api-site.apiaca.es.gov.br/arquivos/editor/164205202611096af2220d75496.pdf",
+    "full_text": "Ajuda Edital Nº 001/2026 – Seleção de Projetos Culturais com Recursos da Política Nacional Aldir Blanc de Fomento à Cultura © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blo",
+    "deep_metadata": {
+      "edital_id": "19876",
+      "resumo_objetivo": "Seleção de 30 projetos culturais distribuídos em 10 categorias com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB) no município de Apiacá.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "fomento cultural",
+        "política nacional aldir blanc"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "ES"
+        ],
+        "municipios_permitidos": [
+          "Apiacá - ES"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 74500.17,
+        "exige_contrapartida": false,
+        "valor_total_edital": 74500.17
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Agente cultural com sede ou atuação cultural comprovada em Apiacá",
+          "Indicação de conta bancária exclusiva para a gestão do recurso do edital"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1zcApp_6TL7XHwIhdZfsndFXESP6W6kbI/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19867",
+    "attributes": {
+      "nome": "Chamamento Público nº 07/2026 – Projetos de OSCs financiados pelo Fundo Municipal para a Infância e Adolescência (FIA) de Sarandi/PR",
+      "e_central?": true,
+      "data_inicio": "2026-10-05",
+      "data_fim": "2026-11-30",
+      "valor_total": 148000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19867",
+    "full_text": "Ajuda Chamamento Público nº 07/2026 – Projetos de OSCs financiados pelo Fundo Municipal para a Infância e Adolescência (FIA) de Sarandi/PR © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « vo",
+    "deep_metadata": {
+      "edital_id": "19867",
+      "resumo_objetivo": "Financiamento de projetos de Organizações da Sociedade Civil (OSCs) voltados para a infância e adolescência por meio do Fundo Municipal para a Infância e Adolescência (FIA) de Sarandi/PR.",
+      "temas_principais": [
+        "infância e adolescência",
+        "assistência social",
+        "direitos humanos"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PR"
+        ],
+        "municipios_permitidos": [
+          "Sarandi - PR"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 148000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 148000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "OSC inscrita no CMDCA de Sarandi",
+          "Experiência prévia com crianças e adolescentes"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19875",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 091/2026 – Seleção de Projetos para Firmar Termo de Execução Cultural com Recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB",
+      "e_central?": true,
+      "data_inicio": "2026-11-09",
+      "data_fim": "2026-11-30",
+      "valor_total": 50415.7
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19875",
+    "pdf_link": "https://cdn-gw.webdehost.com.br/7/DocumentAssets/863473/images/original/Edital%20de%20Chamamento%20P%C3%BAblico%20-%20PNAB%20(1)%20(3).pdf",
+    "full_text": "Ajuda Edital de Chamamento Público nº 091/2026 – Seleção de Projetos para Firmar Termo de Execução Cultural com Recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de",
+    "deep_metadata": {
+      "edital_id": "19875",
+      "resumo_objetivo": "Seleção de projetos culturais para firmar Termo de Execução Cultural com recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB no Município de Cristal/RS.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "patrimônio cultural",
+        "música",
+        "teatro"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "RS"
+        ],
+        "municipios_permitidos": [
+          "Cristal - RS"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 50415.7,
+        "exige_contrapartida": true,
+        "valor_total_edital": 50415.7
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovar atuação ou residência no Município de Cristal há pelo menos 2 anos",
+          "Abertura de conta bancária específica para movimentação dos recursos"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1UxRdSn5GCA9uysmX6F2FAD0GbtdqpRVB/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19933",
+    "attributes": {
+      "nome": "Edital de Chamamento Público SECULT nº 001/2026 – Programa de Estímulo à Cultura (PEC) 2026 – Ilhabela/SP",
+      "e_central?": true,
+      "data_inicio": "2026-11-18",
+      "data_fim": "2026-11-30",
+      "valor_total": 841000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19933",
+    "pdf_link": "https://qmzetxzhbydntchwzlms.supabase.co/storage/v1/object/public/make-e215bdce-documentos/edital-documentos/1795039949482-33eb5ca3.pdf",
+    "full_text": "Ajuda Edital de Chamamento Público SECULT nº 001/2026 – Programa de Estímulo à Cultura (PEC) 2026 – Ilhabela/SP © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Traba",
+    "deep_metadata": {
+      "edital_id": "19933",
+      "resumo_objetivo": "O edital tem como objetivo a seleção de projetos artísticos e culturais para receberem apoio financeiro no âmbito do Programa de Estímulo à Cultura (PEC) 2026, visando apoiar a criação, produção, valorização e difusão das manifestações culturais no município de Ilhabela.",
+      "temas_principais": [
+        "cultura",
+        "audiovisual",
+        "artes visuais",
+        "literatura",
+        "teatro",
+        "dança",
+        "música",
+        "circo",
+        "culturas populares e tradicionais"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Ilhabela - SP"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 841000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 841000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Residência ou sede em Ilhabela há no mínimo 2 anos",
+          "Exige comprovação de conta bancária corrente específica para o projeto"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/11dbRhccPUO4XE2puuvQ1JPgu85Dn43qw/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19978",
+    "attributes": {
+      "nome": "Aceleração Corporativa - tecnoPARQ",
+      "e_central?": true,
+      "data_inicio": "2026-10-26",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19978",
+    "pdf_link": "https://centev.ufv.br/wp-content/uploads/2026/11/REGULAMENTO-aceleracao-corporativa_tecnoPARQ-2026-1.pdf",
+    "full_text": "Aceleração Corporativa - tecnoPARQ © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Termos de Uso e Políticas de Privacidade F",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "19978",
+      "resumo_objetivo": "Programa de inovação aberta do tecnoPARQ para conectar pesquisadores, grupos de pesquisa e startups a desafios reais de uma empresa nacional do setor de sucos e bebidas.",
+      "temas_principais": [
+        "inovação aberta",
+        "indústria de alimentos e bebidas",
+        "gestão digital",
+        "inteligência artificial",
+        "automação industrial"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser pesquisador vinculado a universidade/ICT, grupo de pesquisa ou startup em qualquer estágio",
+          "Indicar um responsável pela proposta e apresentar solução ligada a um dos desafios do edital"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1srCwzwzZZX0-Os7MKnnJIQpSuxG1xwR_/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19979",
+    "attributes": {
+      "nome": "BNDES Garagem – Ciclo 03",
+      "e_central?": true,
+      "data_inicio": "2026-10-28",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19979",
+    "pdf_link": "https://garagem.bndes.gov.br/wp-content/uploads/2026/10/Edital-BNDES-Garagem-%E2%80%93-Negocios-de-Impacto-2026.pdf",
+    "full_text": "BNDES Garagem – Ciclo 03 © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Termos de Uso e Políticas de Privacidade Fale com o ",
+    "deep_metadata": {
+      "edital_id": "19979",
+      "resumo_objetivo": "O programa BNDES Garagem – Ciclo 03 apoia a criação e a aceleração de negócios nascentes de pessoas empreendedoras e startups de impacto socioambiental, oferecendo capacitação, mentoria e premiações em dinheiro.",
+      "temas_principais": [
+        "transição energética e descarbonização",
+        "bioeconomia",
+        "agricultura sustentável",
+        "economia azul e recursos hídricos",
+        "saúde"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 10,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1000000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 1000000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovar cadastro no Cadastro Nacional de Empreendimentos de Impacto (CADIMPACTO)",
+          "Apresentar declaração de faturamento e declaração unificada de diligência",
+          "Dedicação de pelo menos um representante titular nas atividades presenciais no Rio de Janeiro"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1HOgO6quY6KWpCBHG-gAYIUol7S5hQKDK/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19980",
+    "attributes": {
+      "nome": "Seleção BRDE/Sesi Descarbonização da indústria paranaense",
+      "e_central?": true,
+      "data_inicio": "2026-10-29",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19980",
+    "pdf_link": "https://www.brde.com.br/wp-content/uploads/2019/09/codigo_conduta.pdf",
+    "full_text": "Seleção BRDE/Sesi Descarbonização da indústria paranaense © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Termos de Uso e Pol",
+    "deep_metadata": {
+      "edital_id": "19980",
+      "resumo_objetivo": "Apoiar projetos de redução das emissões de gases de efeito estufa na indústria paranaense, selecionando micro, pequenas e médias empresas.",
+      "temas_principais": [
+        "descarbonização",
+        "indústria",
+        "sustentabilidade",
+        "meio ambiente"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PR"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 600000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 600000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para micro, pequenas e médias empresas do estado do Paraná"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1wzKlRP8a-OKgYIscGdgMwqiioC2PvN6e/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19981",
+    "attributes": {
+      "nome": "EDITAL Nº14/2026/GAB-PCS/PCS-DG/PCS/IFSULDEMINAS – Programa de Pré-Incubação e Incubação (INCETEC – Núcleo Incubador Poços de Caldas)",
+      "e_central?": true,
+      "data_inicio": "2026-11-22",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19981",
+    "pdf_link": "https://portal.pcs.ifsuldeminas.edu.br/images/campus_pocos_caldas/noticias/2026/02-fevereiro/24/incetec-edital/edital14-2026-incetec-pcs.pdf",
+    "full_text": "EDITAL Nº14/2026/GAB-PCS/PCS-DG/PCS/IFSULDEMINAS – Programa de Pré-Incubação e Incubação (INCETEC – Núcleo Incubador Poços de Caldas) © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil P",
+    "deep_metadata": {
+      "edital_id": "19981",
+      "resumo_objetivo": "Seleção de propostas de negócios para pré-incubação e incubação no Núcleo Incubador Poços de Caldas (INCETEC), visando o desenvolvimento de produtos e serviços de base tecnológica e/ou de impacto socioambiental.",
+      "temas_principais": [
+        "incubadora",
+        "tecnologia",
+        "inovação",
+        "empreendedorismo",
+        "impacto socioambiental"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Para discentes de cursos técnicos, a idade mínima exigida é de 16 anos no ato da inscrição",
+          "Equipe composta por no mínimo 1 e no máximo 6 integrantes",
+          "Pontuação igual ou superior a 60% nas fases de seleção"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1JmlZFDgXR0nxoNDldwEKcVu4Xf1Appiy/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20016",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 04/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos da PNAB (Junqueiro/AL)",
+      "e_central?": true,
+      "data_inicio": "2026-11-23",
+      "data_fim": "2026-11-30",
+      "valor_total": 40000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20016",
+    "full_text": "Edital de Chamamento Público nº 04/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos da PNAB (Junqueiro/AL) © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfi",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20016",
+      "resumo_objetivo": "Seleção de projetos de oficinas de formação artística e cultural em Junqueiro/AL com recursos da PNAB.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "educação"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "AL"
+        ],
+        "municipios_permitidos": [
+          "Junqueiro - AL"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 5000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 40000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Agentes culturais que atuam e residem em Junqueiro/AL há pelo menos 2 anos"
+        ]
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20065",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 004/2026 – Seleção de projetos para firmar Termo de Execução Cultural na categoria de ciclo carnavalesco e fomento ao lançamento de livros de autores quixereenses – PNAB (Lei nº 14.399/2022 – Ciclo 2) – Quixeré/CE",
+      "e_central?": true,
+      "data_inicio": "2026-11-24",
+      "data_fim": "2026-11-30",
+      "valor_total": 24383.45
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20065",
+    "pdf_link": "https://mapacultural.secult.ce.gov.br/files/opportunity/8569/edital-de-chamamento-publico-n-004-2026.pdf",
+    "full_text": "Edital de Chamamento Público nº 004/2026 – Seleção de projetos para firmar Termo de Execução Cultural na categoria de ciclo carnavalesco e fomento ao lançamento de livros de autores quixereenses – PNAB (Lei nº 14.399/2022 – Ciclo 2) – Quixeré/CE © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalec",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20065",
+      "resumo_objetivo": "Este edital seleciona projetos culturais nas categorias de ciclo carnavalesco e fomento ao lançamento de livros de autores quixereenses, utilizando recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB). O objetivo é incentivar as manifestações culturais locais e fortalecer o setor cultural do Município de Quixeré/CE.",
+      "temas_principais": [
+        "cultura",
+        "ciclo carnavalesco",
+        "lançamento de livros",
+        "literatura"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Quixeré - CE"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 24383.45,
+        "exige_contrapartida": true,
+        "valor_total_edital": 24383.45
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Agente cultural residente ou sediado no Município de Quixeré - CE há pelo menos 02 (dois) anos",
+          "Idade mínima de 18 anos para pessoa física, MEI ou representante de coletivo",
+          "Exige comprovação de residência emitida até 03 meses ou declaração de residência",
+          "Apresentação de currículo cultural dos últimos 02 anos"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1yhNbKGidytVIBRogM01YZGcVOJ4ZKvVk/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20071",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 003/2026-PMA – Seleção de projetos para firmar Termo de Execução Cultural (multilinguagens) – PNAB – Almeirim/PA",
+      "e_central?": true,
+      "data_inicio": "2026-11-19",
+      "data_fim": "2026-11-30",
+      "valor_total": 173500
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20071",
+    "pdf_link": "https://mapacultural.pa.gov.br/files/opportunity/2515/edital-003-2026-pma-pnab-2.pdf",
+    "full_text": "Edital de Chamamento Público nº 003/2026-PMA – Seleção de projetos para firmar Termo de Execução Cultural (multilinguagens) – PNAB – Almeirim/PA © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acess",
+    "deep_metadata": {
+      "edital_id": "20071",
+      "resumo_objetivo": "Seleção de projetos culturais para firmar Termo de Execução Cultural com recursos da Política Nacional Aldir Blanc (PNAB) no município de Almeirim/PA.",
+      "temas_principais": [
+        "cultura",
+        "multilinguagens",
+        "arte",
+        "patrimônio"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PA"
+        ],
+        "municipios_permitidos": [
+          "Almeirim - PA"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 173500,
+        "exige_contrapartida": false,
+        "valor_total_edital": 173500
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Atuar ou residir no município de Almeirim há pelo menos 2 anos",
+          "Proponente inadimplente com prestação de contas anterior do DECULT não pode participar"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1Uc3GnLxCshI6zvZ8J-rKGx-g1v4iYuqV/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20082",
+    "attributes": {
+      "nome": "Edital SG/MPF nº 54, de 3 de setembro de 2026 – Seleção de propostas para composição da programação cultural do Memorial do Ministério Público Federal (exposições temporárias e lançamentos de livros em 2027)",
+      "e_central?": true,
+      "data_inicio": "2026-10-05",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20082",
+    "pdf_link": "https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2026/dou3_2026_09_15.pdf",
+    "full_text": "Edital SG/MPF nº 54, de 3 de setembro de 2026 – Seleção de propostas para composição da programação cultural do Memorial do Ministério Público Federal (exposições temporárias e lançamentos de livros em 2027) © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa",
+    "deep_metadata": {
+      "edital_id": "20082",
+      "resumo_objetivo": "Seleção de propostas de exposições temporárias e lançamentos de livros para compor a programação cultural do Memorial do Ministério Público Federal e da Biblioteca da PGR no exercício de 2027.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "direitos sociais",
+        "função institucional do MPF",
+        "cidadania"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige conta nível prata ou ouro no gov.br para peticionamento eletrônico",
+          "O artista/escritor selecionado deve arcar com todas as despesas decorrentes da exposição ou do lançamento"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1fhRvO4cl3finh_Q9xmr-vqzQ3w2Q0EmS/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20083",
+    "attributes": {
+      "nome": "Resolução CMDCA Sorocaba nº 03/2026 – Banco de Projetos FUNCAD (Certificado de Autorização para Captação)",
+      "e_central?": true,
+      "data_inicio": "2026-11-30",
+      "data_fim": "2026-11-30"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20083",
+    "pdf_link": "https://conselhos.sorocaba.sp.gov.br/wp-content/uploads/2026/09/conselhos.sorocaba.sp.gov.br-resolucao-cmdca-022026-edital-banco-de-projetos-resolucao-03-2026-banco-de-projetos-assinado.pdf",
+    "full_text": "Resolução CMDCA Sorocaba nº 03/2026 – Banco de Projetos FUNCAD (Certificado de Autorização para Captação) © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Iníci",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20083",
+      "resumo_objetivo": "Instituir o Banco de Projetos do FUNCAD e selecionar propostas de OSCs para emissão de Certificado de Autorização para Captação (CAC) de recursos do Imposto de Renda.",
+      "temas_principais": [
+        "criança",
+        "adolescente",
+        "direitos humanos",
+        "assistência social"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Sorocaba - SP"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 60000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": true,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Possuir registro ativo e regular no CMDCA de Sorocaba",
+          "Executar ações em consonância com o art. 90 do ECA"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1l2AWV6U7jKR2gZ5a8PO2wagwBDKtVLIz/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20103",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 022/2026 – Prêmio Trajetória Cultural (Senhor do Bonfim/BA, PNAB Ciclo 2)",
+      "e_central?": true,
+      "data_inicio": "2026-11-24",
+      "data_fim": "2026-11-30",
+      "valor_total": 75000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20103",
+    "pdf_link": "https://senhordobonfim.ba.gov.br/wp-content/uploads/2026/11/EDITAL-022-PNAB.pdf",
+    "full_text": "Edital de Chamamento Público nº 022/2026 – Prêmio Trajetória Cultural (Senhor do Bonfim/BA, PNAB Ciclo 2) © 2026 | PROSAS TECNOLOGIA SOCIAL LTDA Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Iníci",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20103",
+      "resumo_objetivo": "Premiação de 20 mestres, mestras e agentes culturais de Senhor do Bonfim/BA pela relevante contribuição à cultura do município ao longo de sua trajetória, utilizando recursos da PNAB.",
+      "temas_principais": [
+        "cultura",
+        "patrimônio cultural",
+        "mestres da cultura"
+      ],
+      "prazo_de_inscricao": "2026-11-30",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "BA"
+        ],
+        "municipios_permitidos": [
+          "Senhor do Bonfim - BA"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 75000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 75000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Benefício exclusivo para agentes culturais com atuação em Senhor do Bonfim/BA",
+          "Idade mínima de 18 anos para pessoas físicas"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1YzLxjXbjJT_yRhG6JzLn0sW2NlsiIksr/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20161",
+    "attributes": {
+      "nome": "Edital nº 016/2026 – Concurso de Presépios 2026 (Corumbá/MS)",
+      "e_central?": true,
+      "data_inicio": "2026-11-26",
+      "data_fim": "2026-12-03",
+      "valor_total": 10200
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20161",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/yJFZmAH_1uz5j5gkf4Fa5jMzbv_Se2AQMwY-Rbx_SNv0Wb_GphTBlJgS9L8AfH9C/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/169/231/original/pdf-08-corumba-edital-016-2026-diocorumba-3500.pdf",
+    "full_text": "Edital nº 016/2026 – Concurso de Presépios 2026 (Corumbá/MS) « voltar Desenvolvido por Edital nº 016/2026 – Concurso de Presépios 2026 (Corumbá/MS) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Complementares 26/11/26 até 03/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: cultura.corumba@gmail.com (67) 9933-68351 Objetivo: fomentar os setores criativos e estimular as vivências dos festejos natalinos em Corumbá/MS, por meio do Concurso de",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20161",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Concurso de presépios artesanais para fomentar os setores criativos e estimular vivências dos festejos natalinos em Corumbá/MS, com premiação dos mais votados pela população.",
+      "temas_principais": [
+        "cultura",
+        "artesanato",
+        "festejos natalinos"
+      ],
+      "prazo_de_inscricao": "2026-12-03",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MS"
+        ],
+        "municipios_permitidos": [
+          "Corumbá - MS"
+        ],
+        "natureza_juridica_excluida": [
+          "Pessoa jurídica",
+          "Empresa",
+          "Fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 10200,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 10200
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige idade superior a 18 anos",
+          "Residência obrigatória em Corumbá",
+          "Proibido para servidores da Fundação da Cultura de Corumbá e parentes até segundo grau"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1vSBAavraOuSer2zHcMaxIWgCZK4eenf2/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20141",
+    "attributes": {
+      "nome": "55º Edital Fundo Ecos (Edital 9º/2026) – Restrito para as Terras Indígenas Xerente e Funil (TO) – Chamada para microprojetos – Projeto Guardiões das Florestas",
+      "e_central?": true,
+      "data_inicio": "2026-11-26",
+      "data_fim": "2026-12-09",
+      "valor_total": 24000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20141",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/extZYzWjePCZdvcV3ivtLaRazwqqIEjSw1kfT8LWEmStM5jOnJW-l9EVbhuc0eHK/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/168/837/original/pdf-15-fundo-ecos-55-edital-9-2026.pdf",
+    "full_text": "55º Edital Fundo Ecos (Edital 9º/2026) – Restrito para as Terras Indígenas Xerente e Funil (TO) – Chamada para microprojetos – Projeto Guardiões das Florestas « voltar Desenvolvido por 55º Edital Fundo Ecos (Edital 9º/2026) – Restrito para as Terras Indígenas Xerente e Funil (TO) – Chamada para microprojetos – Projeto Guardiões das Florestas Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Complementares 26/11/26 até 09/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dú",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20141",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Apoiar iniciativas individuais e/ou familiares (microprojetos) que favoreçam práticas sociobioeconômicas sustentáveis utilizando recursos naturais para segurança alimentar e/ou geração de renda nas Terras Indígenas Xerente e Funil (TO).",
+      "temas_principais": [
+        "povos indígenas",
+        "segurança alimentar",
+        "geração de renda",
+        "agricultura tradicional",
+        "meio ambiente"
+      ],
+      "prazo_de_inscricao": "2026-12-09",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "TO"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "Pessoa jurídica",
+          "Empresa",
+          "Associação"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 4000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 24000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser residente das Terras Indígenas Xerente e Funil",
+          "Ser maior de 18 anos",
+          "Possuir conta bancária",
+          "Possuir anuência da comunidade para apresentação do projeto"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1ZQiV9HY6rRXOxKE6btIJowZeMwxqQN0U/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20175",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 07/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos do Fundo Municipal de Cultura do Município de São Roque/SP",
+      "e_central?": true,
+      "data_inicio": "2026-11-30",
+      "data_fim": "2027-01-13",
+      "valor_total": 370000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20175",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/WuRzK-al90jah9D4QcIFTnY-W66sPglILvGHp7Yagnx1-jPAar3iLqRrs0Fquz3d/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/169/906/original/pdf-26-sao-roque-edital-07-2026-fundo-municipal-cultura.pdf",
+    "full_text": "Edital de Chamamento Público nº 07/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos do Fundo Municipal de Cultura do Município de São Roque/SP « voltar Desenvolvido por Edital de Chamamento Público nº 07/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos do Fundo Municipal de Cultura do Município de São Roque/SP Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 30/11/26 até 13/01/27 Acessar Edital registrado pela Cen",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20175",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Selecionar 21 projetos culturais de agentes de São Roque para receber apoio financeiro do Fundo Municipal de Cultura por meio de Termo de Execução Cultural.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "produção cultural"
+      ],
+      "prazo_de_inscricao": "2027-01-13",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "São Roque - SP"
+        ],
+        "natureza_juridica_excluida": [
+          "PJ com CNPJ",
+          "Empresa",
+          "OSC"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 370000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 370000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para pessoas físicas residentes em São Roque há pelo menos 2 anos",
+          "Máximo de 2 projetos inscritos e 1 contemplado por pessoa"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/117rK7_A23dN09NIEzn8BmHulw21MwzEu/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20191",
+    "attributes": {
+      "nome": "CHAMADA PÚBLICA MCTI/CNPq CISB SAAB AB nº 37/2026 (SEI 01300.010847/2025-47 / Chamada Pública 2829991)",
+      "e_central?": true,
+      "data_inicio": "2026-11-11",
+      "data_fim": "2027-03-12",
+      "valor_total": 1500000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20191",
+    "pdf_link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-37-2026/chamadapublica372026_2829991.pdf",
+    "full_text": "CHAMADA PÚBLICA MCTI/CNPq CISB SAAB AB nº 37/2026 (SEI 01300.010847/2025-47 / Chamada Pública 2829991) « voltar Desenvolvido por CHAMADA PÚBLICA MCTI/CNPq CISB SAAB AB nº 37/2026 (SEI 01300.010847/2025-47 / Chamada Pública 2829991) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias 11/11/26 até 12/03/27 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: atendimento@cnpq.br Selecionar candidatos (até 10 bolsistas: até 7 de Pós-doutorado no exter",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20191",
+      "tipo_oportunidade": "bolsa_academica",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Selecionar candidatos para desenvolver parte de pesquisas doutorais ou projetos de pós-doutorado em instituições na Suécia, ampliando a colaboração científica e tecnológica entre grupos de pesquisa do Brasil e da Suécia.",
+      "temas_principais": [
+        "redes de comunicação",
+        "sistemas autônomos",
+        "engenharia aeronáutica",
+        "propulsão",
+        "materiais",
+        "desempenho humano",
+        "ciência e tecnologia"
+      ],
+      "prazo_de_inscricao": "2027-03-12",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoas juridicas"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1500000,
+        "exige_contrapartida": true,
+        "moeda": "BRL",
+        "valor_total_edital": 1500000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser brasileiro ou estrangeiro com visto permanente no Brasil",
+          "Currículo cadastrado e atualizado na Plataforma Lattes",
+          "Estar cursando Doutorado no Brasil para doutorado-sanduíche ou ser detentor de título de Doutor para pós-doutorado",
+          "Arquivo anexo integralmente em língua inglesa contendo a proposta e documentos específicos"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1pI6mPI7yzUSBe_O1hEb1rU8-J2WV5fFS/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20170",
+    "attributes": {
+      "nome": "Banrisul Cultural – Mobilidade e Conexões (edital de fluxo contínuo 2026)",
+      "e_central?": true,
+      "data_fim": "2026-07-14",
+      "valor_total": 1500000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20170",
+    "pdf_link": "https://banrisulcultural.com.br/wp-content/uploads/2026/04/Edital-Banrisul-Cultural-Mobilidade-e-Conexoes.pdf",
+    "full_text": "Banrisul Cultural – Mobilidade e Conexões (edital de fluxo contínuo 2026) « voltar Desenvolvido por Banrisul Cultural – Mobilidade e Conexões (edital de fluxo contínuo 2026) Compartilhar edital Informações Inscrições contínuas Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Subáreas Mídias Complementares Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: cultural@banrisulcultural.com.br Objetivo: ampliar o acesso de estudantes, artistas e profissionais da cultura do Rio Grande do Sul a oportunidades de formação, intercâmbio e difusã",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20170",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": true,
+      "resumo_objetivo": "O programa Banrisul Cultural – Mobilidade e Conexões oferece bolsas de incentivo para custear despesas de deslocamento, hospedagem e alimentação de estudantes, artistas e profissionais da cultura do Rio Grande do Sul em atividades educacionais e culturais no estado, no Brasil ou no exterior.",
+      "temas_principais": [
+        "cultura",
+        "educação",
+        "arte",
+        "intercâmbio cultural",
+        "mobilidade"
+      ],
+      "prazo_de_inscricao": "2026-07-14",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "RS"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "Pessoa Jurídica"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 20000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 1500000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exclusivo para pessoas físicas residentes no Rio Grande do Sul",
+          "A data do evento ou atividade prevista não pode ocorrer em menos de 60 dias corridos da data de inscrição",
+          "Estudantes devem estar matriculados no ensino fundamental ou médio em escola pública ou com bolsa integral"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1b5XP3UQmmDMYUt0O6WLhfn9nt_EQEhGj/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20165",
+    "attributes": {
+      "nome": "Edital nº 02/2026 – Chamamento Público de Ocupação Cultural do Espaço Mário Gusmão – Fundação Cultural Palmares",
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20165",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/T3BFAhLx6YnkyZccIRvPoO9_bHC8JZwMj-Yj3UkUP8F-P2wmmqaspWMiDO6rT_4Y/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/169/595/original/pdf-11-palmares-edital-02-2026-ocupacao-espaco-mario-gusmao.pdf",
+    "full_text": "Edital nº 02/2026 – Chamamento Público de Ocupação Cultural do Espaço Mário Gusmão – Fundação Cultural Palmares « voltar Desenvolvido por Edital nº 02/2026 – Chamamento Público de Ocupação Cultural do Espaço Mário Gusmão – Fundação Cultural Palmares Compartilhar edital Informações Inscrições contínuas Sobre Locais de Atuação Áreas de Atuação Subáreas Mídias Complementares Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: programacaoculturalciam@palmares.gov.br (61) 9822-00089 Objetivo: selecionar artistas, coletivos, produtores culturais, educador",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20165",
+      "tipo_oportunidade": "credenciamento_servico",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": false,
+      "e_fluxo_continuo": true,
+      "resumo_objetivo": "Seleção de artistas, coletivos, produtores culturais, educadores e integrantes da comunidade para ocupar gratuitamente o Espaço Mário Gusmão da Fundação Cultural Palmares, em Brasília, com projetos de difusão da cultura afro-brasileira.",
+      "temas_principais": [
+        "cultura afro-brasileira",
+        "arte",
+        "cultura",
+        "educação",
+        "inclusão"
+      ],
+      "prazo_de_inscricao": null,
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "As ações culturais devem ser gratuitas para o público"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "OSC",
+        "Coletivo",
+        "Produtor Cultural",
+        "Artista",
+        "Educador"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1-_kU8K6vGmhqAXDNUIJiOru0mA6U7sfF/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-01",
     "archived_reason": "HARD_NOISE"
   }
 ]
