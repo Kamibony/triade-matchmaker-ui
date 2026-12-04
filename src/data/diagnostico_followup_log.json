@@ -163,5 +163,71 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU5MjkxMTM3NjQ0FQIAERgSQzlDMEZBQjdFMjVFNzJGNEM0AA==",
     "sentAt": "2026-11-30T18:12:58.857Z"
+  },
+  {
+    "ref": "SUL-10",
+    "cnpj": "06278488000108",
+    "nome": "ASSOCIACAO SOLIDARIA DA AGRICULTURA ECOLOGICA DE PONTA GROSSA E REGIAO",
+    "phone": "5542999690022",
+    "simAtBrt": "03/12/2026, 10:28:28",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU0Mjk5NjkwMDIyFQIAERgSMzBCQ0YwM0I4M0VGODBDRjYzAA==",
+    "sentAt": "2026-12-04T11:30:12.536Z"
+  },
+  {
+    "ref": "SUL-12",
+    "cnpj": "08722809000139",
+    "nome": "ECOPEF - GESTAO E CONSERVACAO AMBIENTAL",
+    "phone": "5549988188593",
+    "simAtBrt": "03/12/2026, 10:33:11",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU0OTg4MTg4NTkzFQIAERgSQjlBODk4Q0NENTZBNkM1MjBDAA==",
+    "sentAt": "2026-12-04T11:30:25.559Z"
+  },
+  {
+    "ref": "SUL-07",
+    "cnpj": "93296317000106",
+    "nome": "ASSOCIACAO CANDELARIENSE DE JUVENTUDE RURAL",
+    "phone": "5551981549530",
+    "simAtBrt": "03/12/2026, 10:37:04",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU1MTgxNTQ5NTMwFQIAERgSMUQyMjYzQjFENzkwM0FGOEU1AA==",
+    "sentAt": "2026-12-04T11:30:38.084Z"
+  },
+  {
+    "ref": "SUL-16",
+    "cnpj": "14566480000167",
+    "nome": "INSTITUTO PAMPEANOS DE PRESERVACAO AMBIENTAL",
+    "phone": "5554991681200",
+    "simAtBrt": "03/12/2026, 11:24:26",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU1NDkxNjgxMjAwFQIAERgSRENCM0E0ODBFQUI5QUZEMTZEAA==",
+    "sentAt": "2026-12-04T11:30:47.593Z"
+  },
+  {
+    "ref": "SUL-11",
+    "cnpj": "08013800000159",
+    "nome": "INSTITUTO PRO-PAMPA (IPPAMPA)",
+    "phone": "5553991018585",
+    "simAtBrt": "03/12/2026, 12:05:47",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU1MzkxMDE4NTg1FQIAERgSRDMzQjEwRDY4OTc0QjJBODBDAA==",
+    "sentAt": "2026-12-04T11:31:00.854Z"
+  },
+  {
+    "ref": "SUL-34",
+    "cnpj": "53405807000170",
+    "nome": "ASSOCIACAO BRIGADA AMBIENTAL DE SANTA CATARINA",
+    "phone": "5547996149507",
+    "simAtBrt": "03/12/2026, 15:38:39",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU0Nzk2MTQ5NTA3FQIAERgSRDJFRDYwODgxMzQwOUMxMDk3AA==",
+    "sentAt": "2026-12-04T11:31:12.942Z"
   }
 ]
