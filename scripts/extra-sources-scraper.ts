@@ -13,10 +13,13 @@ const FORCE_FOUNDATIONS_SEARCH = process.env.FORCE_FOUNDATIONS_SEARCH === 'true'
 const MAX_PNCP_NEW = parseInt(process.env.MAX_PNCP_NEW || '20', 10);
 const MAX_MAPAS_NEW = parseInt(process.env.MAX_MAPAS_NEW || '15', 10);
 const MAX_FOUNDATIONS_NEW = parseInt(process.env.MAX_FOUNDATIONS_NEW || '10', 10);
+const MAX_OBSERVATORIO_NEW = parseInt(process.env.MAX_OBSERVATORIO_NEW || '15', 10);
+const OBSERVATORIO_MAX_AGE_DAYS = parseInt(process.env.OBSERVATORIO_MAX_AGE_DAYS || '60', 10);
 
 interface ExtraSourcesState {
   last_foundations_run_at?: string;
   seen_foundation_urls: string[];
+  seen_observatorio_urls?: string[];
 }
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -95,7 +98,10 @@ function extractPdfLinkFromHtml(html: string, baseUrl: string): string | null {
       lower.includes('selecionados') ||
       lower.includes('aprovados') ||
       lower.includes('prestacao-de-contas') ||
-      lower.includes('prestacao_de_contas')
+      lower.includes('prestacao_de_contas') ||
+      lower.includes('midia-kit') ||
+      lower.includes('midiakit') ||
+      lower.includes('media-kit')
     ) {
       score -= 250;
     }
@@ -703,6 +709,203 @@ async function collectFromFoundationsBrave(
   return { records, ranSearch: true };
 }
 
+function decodeXmlEntities(raw: string): string {
+  return (raw || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#8217;|&#x2019;|&rsquo;/g, "'")
+    .replace(/&#8216;|&#x2018;|&lsquo;/g, "'")
+    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"')
+    .replace(/&#8211;|&#8212;|&ndash;|&mdash;/g, '-')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+function extractXmlTag(block: string, tag: string): string {
+  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i');
+  const m = block.match(re);
+  return m ? decodeXmlEntities(m[1]) : '';
+}
+
+function buildFuzzyTokens(raw: string): Set<string> {
+  const stop = new Set([
+    'para', 'com', 'dos', 'das', 'que', 'por', 'uma', 'uns', 'umas', 'nos', 'nas', 'aos', 'pela', 'pelo',
+    'edital', 'editais', 'chamada', 'publica', 'selecao', 'projetos', 'projeto', 'inscricoes', 'abertas',
+    'abre', 'lanca', 'destina', 'oferece', 'apoio', 'apoiar', 'iniciativas', 'organizacoes', 'brasil',
+    'milhoes', 'milhao', 'reais', '2026', '2027', 'premio', 'premios', 'programa', 'fundo', 'internacional'
+  ]);
+  return new Set(
+    normalizeText(raw)
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !stop.has(w))
+  );
+}
+
+function isFuzzyDuplicateTitle(candidateTitle: string, existingTokenSets: Set<string>[]): boolean {
+  const candTokens = buildFuzzyTokens(candidateTitle);
+  if (candTokens.size < 3) return false;
+  for (const existing of existingTokenSets) {
+    if (existing.size < 3) continue;
+    let overlap = 0;
+    for (const t of candTokens) {
+      if (existing.has(t)) overlap++;
+    }
+    const minSize = Math.min(candTokens.size, existing.size);
+    if (overlap >= 4 || (overlap >= 3 && overlap / minSize >= 0.75)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function collectFromObservatorio3Setor(
+  seenIds: Set<string>,
+  seenUrls: Set<string>,
+  seenSignatures: Set<string>,
+  state: ExtraSourcesState,
+  existingTokenSets: Set<string>[]
+): Promise<{ records: any[]; stateChanged: boolean }> {
+  const records: any[] = [];
+  const stateSeenSet = new Set<string>(state.seen_observatorio_urls || []);
+  let stateChanged = false;
+
+  const cutoffMs = Date.now() - OBSERVATORIO_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+  const feedUrls = [
+    'https://observatorio3setor.org.br/secoes_tematicas/editais/feed/',
+    'https://observatorio3setor.org.br/secoes_tematicas/editais/feed/?paged=2'
+  ];
+
+  const rssItems: Array<{ title: string; link: string; pubDate: string; description: string; contentHtml: string }> = [];
+
+  for (const feedUrl of feedUrls) {
+    try {
+      const res = await fetch(feedUrl, {
+        headers: { 'User-Agent': 'TriadeMatchmaker/1.0', Accept: 'application/rss+xml, application/xml, text/xml' },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!res.ok) continue;
+      const xml = await res.text();
+      const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
+      for (const m of itemMatches) {
+        const block = m[1];
+        const title = extractXmlTag(block, 'title');
+        const link = extractXmlTag(block, 'link');
+        const pubDate = extractXmlTag(block, 'pubDate');
+        const description = extractXmlTag(block, 'description');
+        const contentHtml = extractXmlTag(block, 'content:encoded');
+        if (title && link) {
+          rssItems.push({ title, link, pubDate, description, contentHtml });
+        }
+      }
+      await sleep(300);
+    } catch (err: any) {
+      console.warn(`[ExtraSources][Observatório] Error fetching ${feedUrl}: ${err?.message || err}`);
+    }
+  }
+
+  for (const item of rssItems) {
+    if (records.length >= MAX_OBSERVATORIO_NEW) break;
+    if (seenUrls.has(item.link) || stateSeenSet.has(item.link)) continue;
+
+    // Skip old archive posts outside the active window
+    if (item.pubDate) {
+      const parsedMs = Date.parse(item.pubDate);
+      if (!Number.isNaN(parsedMs) && parsedMs < cutoffMs) {
+        continue;
+      }
+    }
+
+    const id = 'obs3_' + crypto.createHash('sha1').update(item.link).digest('hex').slice(0, 10);
+    const sig = buildDedupSignature(item.title, null);
+    if (seenIds.has(id) || seenSignatures.has(sig)) {
+      stateSeenSet.add(item.link);
+      stateChanged = true;
+      continue;
+    }
+
+    // Deduplicate against existing Prosas editais (e.g., L'Oréal, Ambev, Isabel Salgado, ArcelorMittal)
+    if (isFuzzyDuplicateTitle(item.title, existingTokenSets)) {
+      stateSeenSet.add(item.link);
+      stateChanged = true;
+      continue;
+    }
+
+    let htmlSource = item.contentHtml || '';
+    if (stripHtmlToText(htmlSource).length < 400) {
+      try {
+        const pageRes = await fetch(item.link, {
+          headers: { 'User-Agent': 'TriadeMatchmaker/1.0' },
+          signal: AbortSignal.timeout(9000)
+        });
+        if (pageRes.ok) {
+          htmlSource = await pageRes.text();
+        }
+      } catch {
+        // Fallback to RSS description
+      }
+      await sleep(250);
+    }
+
+    const plainBody = stripHtmlToText(htmlSource || item.description);
+    if (plainBody.length < 250) {
+      stateSeenSet.add(item.link);
+      stateChanged = true;
+      continue;
+    }
+
+    let pdfLink: string | undefined;
+    const candidatePdf = extractPdfLinkFromHtml(htmlSource, item.link);
+    if (
+      candidatePdf &&
+      !candidatePdf.toLowerCase().includes('observatorio3setor.org.br') &&
+      (await isReachablePdf(candidatePdf))
+    ) {
+      pdfLink = candidatePdf;
+    }
+
+    const fullText = `${item.title}\nPublicado em: ${item.pubDate}\nFonte: Observatório do 3º Setor (${item.link})\n\n${plainBody}`.slice(0, 14000);
+
+    const record = {
+      id,
+      source_portal: 'Observatório 3º Setor',
+      attributes: {
+        nome: item.title,
+        patrocinador: 'Observatório do 3º Setor (Curadoria)',
+        locais: [{ abrangencia: 'Nacional' }],
+        areas_interesse: ['Terceiro Setor / OSCs']
+      },
+      public_url: item.link,
+      pdf_link: pdfLink,
+      full_text: fullText,
+      pipeline_status: 'PENDING_EXTRACTION'
+    };
+
+    if (!isRawEditalTitleSuitableForNgos(record)) {
+      stateSeenSet.add(item.link);
+      stateChanged = true;
+      continue;
+    }
+
+    seenIds.add(id);
+    seenUrls.add(item.link);
+    seenSignatures.add(sig);
+    existingTokenSets.push(buildFuzzyTokens(item.title));
+    stateSeenSet.add(item.link);
+    stateChanged = true;
+    records.push(record);
+  }
+
+  if (stateChanged) {
+    state.seen_observatorio_urls = Array.from(stateSeenSet).slice(-1000);
+  }
+
+  return { records, stateChanged };
+}
+
 async function runExtraSourcesScraper() {
   const todayIso = getBrasiliaIsoDate(0);
 
@@ -722,17 +925,19 @@ async function runExtraSourcesScraper() {
     historico = [];
   }
 
-  let state: ExtraSourcesState = { seen_foundation_urls: [] };
+  let state: ExtraSourcesState = { seen_foundation_urls: [], seen_observatorio_urls: [] };
   try {
     state = JSON.parse(await fs.readFile(STATE_FILE, 'utf-8'));
     if (!Array.isArray(state.seen_foundation_urls)) state.seen_foundation_urls = [];
+    if (!Array.isArray(state.seen_observatorio_urls)) state.seen_observatorio_urls = [];
   } catch {
-    state = { seen_foundation_urls: [] };
+    state = { seen_foundation_urls: [], seen_observatorio_urls: [] };
   }
 
   const seenIds = new Set<string>();
   const seenUrls = new Set<string>();
   const seenSignatures = new Set<string>();
+  const existingTokenSets: Set<string>[] = [];
 
   for (const item of [...editais, ...historico]) {
     if (!item) continue;
@@ -741,7 +946,10 @@ async function runExtraSourcesScraper() {
     if (item.pdf_link) seenUrls.add(String(item.pdf_link));
     const nome = item.attributes?.nome;
     const dataFim = normalizeDateOnly(item.deep_metadata?.prazo_de_inscricao || item.attributes?.data_fim);
-    if (nome) seenSignatures.add(buildDedupSignature(nome, dataFim));
+    if (nome) {
+      seenSignatures.add(buildDedupSignature(nome, dataFim));
+      existingTokenSets.push(buildFuzzyTokens(nome));
+    }
   }
 
   console.log(`[ExtraSources] Starting scan (existing active: ${editais.length}, archived: ${historico.length})...`);
@@ -752,10 +960,19 @@ async function runExtraSourcesScraper() {
   const mapasRecords = await collectFromMapasCulturais(seenIds, seenUrls, seenSignatures, todayIso);
   console.log(`[ExtraSources][Mapas] Found ${mapasRecords.length} new Mapas Culturais editais.`);
 
+  const { records: obsRecords, stateChanged: obsStateChanged } = await collectFromObservatorio3Setor(
+    seenIds,
+    seenUrls,
+    seenSignatures,
+    state,
+    existingTokenSets
+  );
+  console.log(`[ExtraSources][Observatório 3º Setor] Found ${obsRecords.length} new editais.`);
+
   const { records: foundationRecords, ranSearch } = await collectFromFoundationsBrave(seenIds, seenUrls, seenSignatures, state);
   console.log(`[ExtraSources][Foundations] Found ${foundationRecords.length} new Foundation editais (Brave ran: ${ranSearch}).`);
 
-  const allNew = [...pncpRecords, ...mapasRecords, ...foundationRecords];
+  const allNew = [...pncpRecords, ...mapasRecords, ...obsRecords, ...foundationRecords];
   if (allNew.length > 0) {
     const updated = [...allNew, ...editais];
     await fs.writeFile(DATA_FILE, JSON.stringify(updated, null, 2), 'utf-8');
@@ -764,7 +981,7 @@ async function runExtraSourcesScraper() {
     console.log(`[ExtraSources] No new extra-source editais found this run.`);
   }
 
-  if (ranSearch) {
+  if (ranSearch || obsStateChanged) {
     await fs.writeFile(STATE_FILE, JSON.stringify(state, null, 2), 'utf-8');
   }
 }
