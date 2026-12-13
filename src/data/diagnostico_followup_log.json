@@ -229,5 +229,49 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU0Nzk2MTQ5NTA3FQIAERgSRDJFRDYwODgxMzQwOUMxMDk3AA==",
     "sentAt": "2026-12-04T11:31:12.942Z"
+  },
+  {
+    "ref": "ATER-SUL-10",
+    "cnpj": "34405168000107",
+    "nome": "STRIX ASSESSORIA E PLANEJAMENTO RURAL LTDA",
+    "phone": "5541988879355",
+    "simAtBrt": "12/12/2026, 13:24:17",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU0MTg4ODc5MzU1FQIAERgSRTQ1RkRERkY1OUNDQkE1NzUyAA==",
+    "sentAt": "2026-12-13T11:51:07.532Z"
+  },
+  {
+    "ref": "ATER-NE-15",
+    "cnpj": "00482618000135",
+    "nome": "FEDERACAO NACIONAL DA AGRICULTURA FAMILIAR FENAF",
+    "phone": "5582999084680",
+    "simAtBrt": "12/12/2026, 14:06:39",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4Mjk5MDg0NjgwFQIAERgSNEJGRjBEMUNFMTM3M0YwMkRDAA==",
+    "sentAt": "2026-12-13T11:51:22.548Z"
+  },
+  {
+    "ref": "ATER-NE-03",
+    "cnpj": "12231318000162",
+    "nome": "INSTITUTO DE ARTE, CULTURA, LAZER E EDUCACAO - IARTE",
+    "phone": "5588996826480",
+    "simAtBrt": "12/12/2026, 14:40:45",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4ODk2ODI2NDgwFQIAERgSNjI1RDFDMENFODkyNzk4OTg2AA==",
+    "sentAt": "2026-12-13T11:51:39.969Z"
+  },
+  {
+    "ref": "ATER-NE-07",
+    "cnpj": "08457864000149",
+    "nome": "CORDEIRO E CHAVES LTDA",
+    "phone": "5587991649409",
+    "simAtBrt": "12/12/2026, 17:22:53",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4NzkxNjQ5NDA5FQIAERgSQzgzRDgxMjkyM0ZEMUI2RDA1AA==",
+    "sentAt": "2026-12-13T11:51:49.158Z"
   }
 ]
