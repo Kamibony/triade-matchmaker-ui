@@ -1,5 +1,99 @@
 [
   {
+    "id": "jp_apc_kusanone_2026",
+    "source_portal": "Governo do Japão (APC / Kusanone)",
+    "attributes": {
+      "nome": "APC — Programa de Assistência para Projetos Comunitários e de Segurança Humana (Governo do Japão)",
+      "patrocinador": "Embaixada e Consulados Gerais do Japão no Brasil (APC / Kusanone)",
+      "nome_do_patrocinador": "Embaixada e Consulados Gerais do Japão no Brasil (APC / Kusanone)",
+      "descricao": "Cooperação financeira não reembolsável do Governo do Japão (teto de ¥10 milhões ≈ US$ 65 mil a US$ 90 mil / ~R$ 350 mil a R$ 500 mil por projeto) em fluxo contínuo o ano todo para ONGs, entidades de saúde, educação básica, idosos e governos locais. Financia exclusivamente bens permanentes, equipamentos e obras em imóvel próprio (concluíveis em até 1 ano). Não cobre salários, custeio nem informática.",
+      "valor_minimo": 100000,
+      "valor_maximo": 500000,
+      "data_de_inicio": "2026-01-01T00:00:00.000Z",
+      "data_de_encerramento": null,
+      "prazo": null,
+      "status": "Fluxo Contínuo",
+      "locais": [
+        "Nacional"
+      ],
+      "areas_interesse": [
+        "Saúde",
+        "Educação Básica",
+        "Idosos",
+        "Assistência Social",
+        "Meio Ambiente",
+        "Infraestrutura Comunitária"
+      ],
+      "areas_de_interesse": [
+        "Saúde",
+        "Educação Básica",
+        "Idosos",
+        "Assistência Social",
+        "Meio Ambiente",
+        "Infraestrutura Comunitária"
+      ],
+      "elegibilidade": "ONGs sem fins lucrativos, entidades de atendimento básico em saúde, educação ou assistência (ex.: centros de idosos, hospitais, escolas, APAEs) e governos locais. Encaminhamento ao Consulado do Japão com jurisdição no estado (SP/MT/MS/Triângulo Mineiro via SP; Nordeste via Recife; Sul via Curitiba/Porto Alegre)."
+    },
+    "public_url": "https://www.sp.br.emb-japan.go.jp/itpr_pt/apc.html",
+    "full_text": "APC — Programa de Assistência para Projetos Comunitários e de Segurança Humana (Governo do Japão / Kusanone)\nValor máximo: Teto de 10 milhões de ienes por projeto (aprox. US$ 65.000 a US$ 90.000 / R$ 350 mil a R$ 500 mil), não reembolsável.\nPrazo: Fluxo contínuo — projetos recebidos durante o ano todo (avaliação anual conforme ano fiscal japonês, abril a março).\nTerritório: Todo o Brasil (submissão junto à Embaixada ou Consulado Geral do Japão da jurisdição: SP atende SP, MT, MS e Triângulo Mineiro; Recife atende o Nordeste; Curitiba/Porto Alegre atendem o Sul).\nQuem pode participar: ONGs sem fins lucrativos que atuem localmente, entidades de educação básica e saúde, centros de idosos e governos locais. Pessoas físicas não são elegíveis.\nO que financia (Basic Human Needs): Construção ou reforma de imóvel próprio (concluível em até 1 ano), aquisição de equipamentos médico-hospitalares, carteiras/mobiliário escolar, veículos escolares/ambulâncias, escavação de poços e reservatórios de água, centros de convivência de idosos.\nO que NÃO financia: Salários, custos administrativos/operacionais, material de escritório, equipamentos de informática (computadores, impressoras) e obras que ultrapassem 1 ano.",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "jp_apc_kusanone_2026",
+      "tipo_oportunidade": "cooperacao_internacional",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": true,
+      "resumo_objetivo": "Programa APC (Kusanone) do Governo do Japão em fluxo contínuo (até ¥10 milhões ≈ R$ 350 mil–500 mil por projeto) para ONGs, entidades de saúde, educação básica, centros de idosos e meio ambiente. Financia exclusivamente bens permanentes, equipamentos e reformas/construções em imóvel próprio concluíveis em até 1 ano.",
+      "temas_principais": [
+        "saúde",
+        "educação básica",
+        "idosos",
+        "meio ambiente",
+        "água e saneamento",
+        "infraestrutura comunitária",
+        "assistência social"
+      ],
+      "prazo_de_inscricao": null,
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 2,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoa fisica"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 500000,
+        "exige_contrapartida": false,
+        "moeda": "JPY"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": true,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Somente bens permanentes, equipamentos ou obras em imóvel próprio (prazo máximo de obra: 1 ano)",
+          "Vedados salários, custeio administrativo e equipamentos de informática",
+          "Protocolo junto ao Consulado Geral do Japão da jurisdição do estado"
+        ]
+      },
+      "naturezas_aceitas": [
+        "OSC",
+        "Organização da Sociedade Civil",
+        "Associação Privada",
+        "Fundação Privada",
+        "Hospital Filantrópico",
+        "Entidade Educacional",
+        "Governo Local"
+      ],
+      "fonte_dados": "pagina_oficial_consulado_japao"
+    }
+  },
+  {
     "id": "bnb_fundeci_01_2026",
     "source_portal": "Banco do Nordeste (FUNDECI)",
     "attributes": {
