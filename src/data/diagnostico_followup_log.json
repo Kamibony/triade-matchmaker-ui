@@ -273,5 +273,49 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU4NzkxNjQ5NDA5FQIAERgSQzgzRDgxMjkyM0ZEMUI2RDA1AA==",
     "sentAt": "2026-12-13T11:51:49.158Z"
+  },
+  {
+    "ref": "ATER-SUL-18",
+    "cnpj": "01588279000139",
+    "nome": "COOPERATIVA DE TRABALHO NA PRESTACAO DE SERVICOS AGROPECUARIOS E AMBIENTAIS - UNITAGRI",
+    "phone": "5547988484913",
+    "simAtBrt": "14/12/2026, 13:33:09",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU0Nzg4NDg0OTEzFQIAERgSMzMwRkVFREY5NjNEQzkzNzRBAA==",
+    "sentAt": "2026-12-15T10:47:08.212Z"
+  },
+  {
+    "ref": "ATER-L10-04",
+    "cnpj": "01832903000100",
+    "nome": "INSTITUTO DE DESENVOLVIMENTO SOCIOAMBIENTAL - IDS",
+    "phone": "5521997570423",
+    "simAtBrt": "14/12/2026, 14:10:42",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUyMTk5NzU3MDQyMxUCABEYEkIxMDdBQzRDNjZCMERBMDFBNwA=",
+    "sentAt": "2026-12-15T10:47:22.534Z"
+  },
+  {
+    "ref": "ATER-L10-07",
+    "cnpj": "35500474000187",
+    "nome": "LOPES E SANTOS CONSULTORIA LTDA",
+    "phone": "5562986212814",
+    "simAtBrt": "14/12/2026, 14:15:29",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU2Mjg2MjEyODE0FQIAERgSOUYwN0U1ODdBQjc3RThGMEY0AA==",
+    "sentAt": "2026-12-15T10:47:34.069Z"
+  },
+  {
+    "ref": "ATER-L10-19",
+    "cnpj": "01037984000148",
+    "nome": "ASSOCIACAO BRASILEIRA DE COMBATE A POBREZA",
+    "phone": "5577991207958",
+    "simAtBrt": "14/12/2026, 15:20:30",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU3NzkxMjA3OTU4FQIAERgSQUI2MERCNzQ4NUQ5QzJBOEMzAA==",
+    "sentAt": "2026-12-15T10:47:46.521Z"
   }
 ]
