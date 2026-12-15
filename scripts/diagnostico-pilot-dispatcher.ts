@@ -120,6 +120,15 @@ async function run() {
     return;
   }
 
+const CONTADOR_BLOCKLIST_PATH = path.join(process.cwd(), 'src', 'data', 'contador_blocklist.json');
+
+  let contadorBlocklist: Array<{ phone: string }> = [];
+  try {
+    contadorBlocklist = JSON.parse(await fs.readFile(CONTADOR_BLOCKLIST_PATH, 'utf-8'));
+  } catch {
+    contadorBlocklist = [];
+  }
+
   const canonicalPhoneKey = (raw: string | undefined) => {
     const d = String(raw || '').replace(/\D/g, '');
     if (d.length < 10) return d;
@@ -127,22 +136,43 @@ async function run() {
     return `55${nat.slice(0, 2)}${nat.slice(-8)}`;
   };
 
+  const isDummyPhone = (raw: string | undefined) => {
+    const d = String(raw || '').replace(/\D/g, '');
+    const nat = d.startsWith('55') && d.length >= 12 ? d.slice(2) : d;
+    return nat.length < 10 || new Set(nat.slice(2).split('')).size <= 2;
+  };
+
+  const blockedContadorPhones = new Set(contadorBlocklist.map((b) => canonicalPhoneKey(b.phone)));
+  const phoneToCnpjs = new Map<string, Set<string>>();
+  for (const l of leads) {
+    const pk = canonicalPhoneKey(l.phone);
+    if (!pk || !l.cnpj) continue;
+    if (!phoneToCnpjs.has(pk)) phoneToCnpjs.set(pk, new Set());
+    phoneToCnpjs.get(pk)!.add(String(l.cnpj).replace(/\D/g, ''));
+  }
+
   const terminalStatuses = new Set(['sent', 'blocked_opt_out', 'not_on_whatsapp']);
   const alreadyDoneCnpjs = new Set(sentLog.filter((e) => terminalStatuses.has(e.status)).map((e) => e.cnpj));
   const alreadyDonePhones = new Set(
     sentLog.filter((e) => terminalStatuses.has(e.status)).map((e) => canonicalPhoneKey(e.phone))
   );
 
+  let preflightBlockedContador = 0;
   const pending = leads.filter((l) => {
-    if (alreadyDoneCnpjs.has(l.cnpj) || alreadyDonePhones.has(canonicalPhoneKey(l.phone))) return false;
+    const pk = canonicalPhoneKey(l.phone);
+    if (alreadyDoneCnpjs.has(l.cnpj) || alreadyDonePhones.has(pk)) return false;
     if (TARGET_LOTE && String(l.lote || '') !== TARGET_LOTE) return false;
+    if (isDummyPhone(l.phone) || blockedContadorPhones.has(pk) || (phoneToCnpjs.get(pk)?.size || 0) > 1) {
+      preflightBlockedContador++;
+      return false;
+    }
     return true;
   });
 
   const waveLimit = Math.min(MAX_MESSAGES, remainingToday);
   const batch = pending.slice(0, waveLimit);
   console.log(
-    `Total leads: ${leads.length} | Already done: ${alreadyDoneCnpjs.size} | Sent today: ${sentTodayCount}/${MAX_DAILY} | Pending: ${pending.length} | This wave: ${batch.length}`
+    `Total leads: ${leads.length} | Already done: ${alreadyDoneCnpjs.size} | Sent today: ${sentTodayCount}/${MAX_DAILY} | Pre-flight blocked (contador/dummy): ${preflightBlockedContador} | Pending: ${pending.length} | This wave: ${batch.length}`
   );
 
   if (batch.length === 0) {
