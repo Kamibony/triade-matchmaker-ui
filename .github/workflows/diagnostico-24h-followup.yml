@@ -1,6 +1,9 @@
 name: Autodiagnóstico OSC — Lembrete Gratuito (Janela 24h)
 
 on:
+  schedule:
+    # Seg–Sex às 07:10 BRT (10:10 UTC) — envia lembrete gratuito dentro da janela de 24h
+    - cron: '10 10 * * 1-5'
   workflow_dispatch:
     inputs:
       dry_run:
