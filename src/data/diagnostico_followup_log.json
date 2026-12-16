@@ -438,5 +438,38 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU4NTk3NjQ2MDIwFQIAERgSNTQzMjlBMjg1RjI0NThEQTQ2AA==",
     "sentAt": "2026-12-16T13:49:26.378Z"
+  },
+  {
+    "ref": "ATER-L14-15",
+    "cnpj": "13016535000100",
+    "nome": "PHOENIX CONSULTORIA ASSESSORIA E SERVICOS LTDA",
+    "phone": "5598991487062",
+    "simAtBrt": "16/12/2026, 11:13:03",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5ODkxNDg3MDYyFQIAERgSQjM2OEI0RTg3QzRFQzJEM0NGAA==",
+    "sentAt": "2026-12-16T19:53:48.097Z"
+  },
+  {
+    "ref": "ATER-L14-10",
+    "cnpj": "28967498000185",
+    "nome": "N P F CONSULTORIA RURAL LTDA",
+    "phone": "5563984707706",
+    "simAtBrt": "16/12/2026, 11:26:46",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU2Mzg0NzA3NzA2FQIAERgSM0VFMEQyOTUzNTY3MjQ4QkQ1AA==",
+    "sentAt": "2026-12-16T19:53:58.992Z"
+  },
+  {
+    "ref": "ATER-L14-13",
+    "cnpj": "41624768000113",
+    "nome": "PHOCUS CONSULTORIA LTDA",
+    "phone": "5598988060200",
+    "simAtBrt": "16/12/2026, 11:28:19",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5ODg4MDYwMjAwFQIAERgSMkI3MTdBQTA4NzY2NzFDRkYwAA==",
+    "sentAt": "2026-12-16T19:54:13.415Z"
   }
 ]
