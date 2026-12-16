@@ -317,5 +317,126 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU3NzkxMjA3OTU4FQIAERgSQUI2MERCNzQ4NUQ5QzJBOEMzAA==",
     "sentAt": "2026-12-15T10:47:46.521Z"
+  },
+  {
+    "ref": "ATER-L13-12",
+    "cnpj": "13445595000130",
+    "nome": "COOPERATIVA DE PRESTACAO DE SERVICOS DA REGIAO DE CARAJAS- COOPCAR",
+    "phone": "5594991218796",
+    "simAtBrt": "15/12/2026, 13:07:49",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5NDkxMjE4Nzk2FQIAERgSRDdGMkREQTA3QTQxN0Q1Rjc4AA==",
+    "sentAt": "2026-12-16T13:47:17.386Z"
+  },
+  {
+    "ref": "ATER-L13-20",
+    "cnpj": "01457245000105",
+    "nome": "COMPAT-COOPERATIVA MULTIPROFISSIONAL DE PLANEJAMENTO E ASSISTENCIA TECNICA LTDA",
+    "phone": "5583982028089",
+    "simAtBrt": "15/12/2026, 13:15:53",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4MzgyMDI4MDg5FQIAERgSMUVBN0EzQTNDNTFGRDA4M0FFAA==",
+    "sentAt": "2026-12-16T13:47:31.333Z"
+  },
+  {
+    "ref": "ATER-L13-27",
+    "cnpj": "19495655000106",
+    "nome": "INSTITUTO PARA O DESENVOLVIMENTO DO SUDOESTE PAULISTA",
+    "phone": "5515998249490",
+    "simAtBrt": "15/12/2026, 13:21:27",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxNTk5ODI0OTQ5MBUCABEYEjRENEY0N0NBMUE1OTEwRDlGRAA=",
+    "sentAt": "2026-12-16T13:47:45.759Z"
+  },
+  {
+    "ref": "ATER-L13-34",
+    "cnpj": "38335332000108",
+    "nome": "H DE M SOUSA COMERCIO LTDA",
+    "phone": "5598991226538",
+    "simAtBrt": "15/12/2026, 13:36:24",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5ODkxMjI2NTM4FQIAERgSMjRDRjg4QzBFRTUwMjE1NzA5AA==",
+    "sentAt": "2026-12-16T13:47:56.828Z"
+  },
+  {
+    "ref": "ATER-L13-23",
+    "cnpj": "04240901000101",
+    "nome": "ASSOCIACAO SOLIDARIA ECONOMICA E ECOLOGICA DE FRUTAS DA AMAZONIA - ASSEEFA",
+    "phone": "5591991620098",
+    "simAtBrt": "15/12/2026, 13:39:10",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU5MTkxNjIwMDk4FQIAERgSRTEwNjgxRjNBNUQ0RUI4OEIzAA==",
+    "sentAt": "2026-12-16T13:48:08.816Z"
+  },
+  {
+    "ref": "ATER-L13-41",
+    "cnpj": "27401023000164",
+    "nome": "A R DE A COSTA LTDA",
+    "phone": "5586999032975",
+    "simAtBrt": "15/12/2026, 13:40:34",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4Njk5MDMyOTc1FQIAERgSRkIxMDg0RUVDMTAyODcxRkRCAA==",
+    "sentAt": "2026-12-16T13:48:24.070Z"
+  },
+  {
+    "ref": "ATER-L13-30",
+    "cnpj": "02477051000134",
+    "nome": "CRESCER ENGENHARIA E PROJETOS LTDA",
+    "phone": "5589999352210",
+    "simAtBrt": "15/12/2026, 13:47:34",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4OTk5MzUyMjEwFQIAERgSRTEwQUMyNEI2RDg0NEE0RjkwAA==",
+    "sentAt": "2026-12-16T13:48:35.136Z"
+  },
+  {
+    "ref": "ATER-L13-25",
+    "cnpj": "38441954000102",
+    "nome": "COOCIB - COOPERATIVA DE TRABALHO MULTIPROFISSIONAL DO BRASIL",
+    "phone": "5569981065716",
+    "simAtBrt": "15/12/2026, 14:06:22",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU2OTgxMDY1NzE2FQIAERgSQkI1M0RCRjk2M0Q4RUE2Q0I3AA==",
+    "sentAt": "2026-12-16T13:48:49.262Z"
+  },
+  {
+    "ref": "ATER-L13-06",
+    "cnpj": "11209372000149",
+    "nome": "ASSOCIACAO UNIAO DE JOVENS VICENTE PINZON",
+    "phone": "5585988393929",
+    "simAtBrt": "15/12/2026, 14:07:23",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4NTg4MzkzOTI5FQIAERgSQ0QxQzYxQTU1MEVGQTMxQUE2AA==",
+    "sentAt": "2026-12-16T13:49:00.079Z"
+  },
+  {
+    "ref": "ATER-L12-24",
+    "cnpj": "09218133000103",
+    "nome": "ASSOCIACAO DE GRUPO DE ECONOMIA SOLIDARIA E POPULAR",
+    "phone": "5577999767936",
+    "simAtBrt": "15/12/2026, 15:15:21",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU3Nzk5NzY3OTM2FQIAERgSNUYxRUQ0MTE5RUI3QTk2QUQ3AA==",
+    "sentAt": "2026-12-16T13:49:14.219Z"
+  },
+  {
+    "ref": "ATER-NE-23",
+    "cnpj": "06658690000157",
+    "nome": "INHAMUNS ASSESSORIA",
+    "phone": "5585997646020",
+    "simAtBrt": "15/12/2026, 17:39:49",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTU4NTk3NjQ2MDIwFQIAERgSNTQzMjlBMjg1RjI0NThEQTQ2AA==",
+    "sentAt": "2026-12-16T13:49:26.378Z"
   }
 ]
