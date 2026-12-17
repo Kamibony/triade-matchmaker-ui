@@ -4,5 +4,11 @@
     "reason": "Moura Contabilidade (capturado via webhook diagnostico_numero_nao_osc em 15/12/2026)",
     "cnpj_original": "18786112000185",
     "addedAt": "2026-12-15T17:42:00Z"
+  },
+  {
+    "phone": "5512988592688",
+    "reason": "Contabilidade Evolui (capturado via webhook Opt_Out em SJC-42 em 17/12/2026)",
+    "cnpj_original": "SJC-42",
+    "addedAt": "2026-12-17T18:25:00Z"
   }
 ]
