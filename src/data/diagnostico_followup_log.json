@@ -471,5 +471,71 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTU5ODg4MDYwMjAwFQIAERgSMkI3MTdBQTA4NzY2NzFDRkYwAA==",
     "sentAt": "2026-12-16T19:54:13.415Z"
+  },
+  {
+    "ref": "SJC-32",
+    "cnpj": "96485669000190",
+    "nome": "FOMENTO DA ASSISTENCIA SOCIAL E CULTURAL",
+    "phone": "5512997690170",
+    "simAtBrt": "17/12/2026, 13:29:30",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk5NzY5MDE3MBUCABEYEkRGNDQ3RTZGQUNDNEIwNzFGNQA=",
+    "sentAt": "2026-12-18T11:53:59.614Z"
+  },
+  {
+    "ref": "SJC-31",
+    "cnpj": "03918236000108",
+    "nome": "CASA DE REPOUSO E APOIO GERIATRICO VO LAURA",
+    "phone": "5512988038555",
+    "simAtBrt": "17/12/2026, 13:41:06",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk4ODAzODU1NRUCABEYEkQ3OEE3MjA0QTcwQTM3MTBFMwA=",
+    "sentAt": "2026-12-18T11:54:12.146Z"
+  },
+  {
+    "ref": "SJC-30",
+    "cnpj": "46644217000135",
+    "nome": "UNIDADE VICENTINA PROMOCIONAL",
+    "phone": "5512981650389",
+    "simAtBrt": "17/12/2026, 13:57:17",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk4MTY1MDM4ORUCABEYEkE0Mzg3RjJERjJBQzk0QUQzMQA=",
+    "sentAt": "2026-12-18T11:54:24.498Z"
+  },
+  {
+    "ref": "SJC-54",
+    "cnpj": "06894681000165",
+    "nome": "ASSOCIACAO AMIGOS DA BIBLIOTECA",
+    "phone": "5512996074449",
+    "simAtBrt": "17/12/2026, 15:33:24",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk5NjA3NDQ0ORUCABEYEjNDRUVBMjBFRDJDNkYyQkQ5RAA=",
+    "sentAt": "2026-12-18T11:54:34.636Z"
+  },
+  {
+    "ref": "SJC-45",
+    "cnpj": "37666093000106",
+    "nome": "REDE MULHERES ALEM DO TEMPO",
+    "phone": "5512997593751",
+    "simAtBrt": "17/12/2026, 15:37:42",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk5NzU5Mzc1MRUCABEYEjk3OTMyOEZEQUVDRjlCQ0Q1RQA=",
+    "sentAt": "2026-12-18T11:54:49.145Z"
+  },
+  {
+    "ref": "SJC-57",
+    "cnpj": "14081810000124",
+    "nome": "INSTITUTO ATHLON DE DESENVOLVIMENTO ESPORTIVO",
+    "phone": "551230283333",
+    "simAtBrt": "17/12/2026, 16:18:08",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgMNTUxMjMwMjgzMzMzFQIAERgSNUM4ODdENDQzNTA4MTZEQ0U1AA==",
+    "sentAt": "2026-12-18T11:54:58.697Z"
   }
 ]
