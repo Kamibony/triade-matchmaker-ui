@@ -51382,5 +51382,1847 @@
     },
     "archived_at": "2026-12-18",
     "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "fund_e6c89049f5",
+    "source_portal": "Fundações (Brave)",
+    "attributes": {
+      "nome": "EDITAL DE CHAMADA PÚBLICA FAPESC/SED N.º 054/2026",
+      "patrocinador": "fapesc.sc.gov.br",
+      "locais": [
+        {
+          "abrangencia": "Nacional"
+        }
+      ],
+      "areas_interesse": [
+        "Investimento Social Privado / Fundação"
+      ]
+    },
+    "public_url": "https://fapesc.sc.gov.br/wp-content/uploads/2026/09/Edital-54_2026_ASS_-FAPESC_2256_2026.pdf",
+    "pdf_link": "https://fapesc.sc.gov.br/wp-content/uploads/2026/09/Edital-54_2026_ASS_-FAPESC_2256_2026.pdf",
+    "full_text": "EDITAL DE CHAMADA PÚBLICA FAPESC/SED N.º 054/2026\n5.1. · O valor global da presente <strong>Chamada Pública</strong> é de até R$ 6.703.500,00 (seis milhões, · setecentos e três mil e quinhentos reais), oriundos do orçamento da SED.",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "fund_e6c89049f5",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Fomentar projetos de pesquisa na área da educação em Santa Catarina, por meio da concessão de bolsas de iniciação científica para o desenvolvimento de soluções educacionais inovadoras.",
+      "temas_principais": [
+        "educação",
+        "pesquisa e inovação",
+        "tecnologias aplicadas à educação",
+        "práticas educacionais",
+        "políticas públicas"
+      ],
+      "prazo_de_inscricao": "2026-10-20",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SC"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 6703500,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser IES pública ou privada sem fins lucrativos, sediada e inscrita no CNPJ em Santa Catarina",
+          "Proponente deve possuir diploma de mestrado ou doutorado",
+          "Proponente deve ter vínculo empregatício ou funcional com IES em Santa Catarina",
+          "Proponente deve residir no Estado de Santa Catarina"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Instituição de Ensino Superior Pública",
+        "Instituição de Ensino Superior Privada sem fins lucrativos"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/19i1n2GVG-Yudxk2ge0OgnOlyDOEBIbHT/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "fund_17c4f16202",
+    "source_portal": "Fundações (Brave)",
+    "attributes": {
+      "nome": "EDITAL DE CHAMAMENTO PÚBLICO Nº 01/2026 Ciclo 02",
+      "patrocinador": "noticias.sorocaba.sp.gov.br",
+      "locais": [
+        {
+          "abrangencia": "Nacional"
+        }
+      ],
+      "areas_interesse": [
+        "Investimento Social Privado / Fundação"
+      ]
+    },
+    "public_url": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/01/noticias.sorocaba.sp.gov.br-3870-09-de-janeiro-de-2026-edital-de-chamamento-publico-n.-01_2026.pdf",
+    "pdf_link": "https://noticias.sorocaba.sp.gov.br/wp-content/uploads/2026/01/noticias.sorocaba.sp.gov.br-3870-09-de-janeiro-de-2026-edital-de-chamamento-publico-n.-01_2026.pdf",
+    "full_text": "EDITAL DE CHAMAMENTO PÚBLICO Nº 01/2026 Ciclo 02\n8.3. Análise do mérito cultural · Os membros da comissão de <strong>seleção</strong> farão a análise de mérito cultural dos",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "fund_17c4f16202",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de projetos culturais para firmar termo de execução cultural com recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB no município de Sorocaba.",
+      "temas_principais": [
+        "cultura",
+        "letras",
+        "patrimônio histórico",
+        "artes cênicas",
+        "circo",
+        "música",
+        "artes visuais",
+        "audiovisual",
+        "hip hop"
+      ],
+      "prazo_de_inscricao": "2026-02-19",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Sorocaba - SP"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 2682920.98,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Residir no município de Sorocaba há pelo menos 2 anos",
+          "Assinatura eletrônica via GOV.BR em documentos exigidos"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Pessoa jurídica com fins lucrativos",
+        "Pessoa jurídica sem fins lucrativos",
+        "Coletivo/Grupo sem CNPJ",
+        "Coletivo/Grupo com CNPJ",
+        "MEI"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1a5d99ie33fZg3alS-yNc8MABOqpLNu9b/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "mapas_ce_8635",
+    "source_portal": "Mapas Culturais CE",
+    "attributes": {
+      "nome": "EDITAL DE FOMENTO À DEMAIS ÁREAS DA CULTURA NO MUNICÍPIO DE INDEPENDENCIA/CEARÁ (FESTIVAL MULTICULTURAL DE INDEPENDÊNCIA/CE)",
+      "data_inicio": "2026-12-14",
+      "data_fim": "2026-12-18",
+      "patrocinador": "Mapa Cultural CE",
+      "locais": [
+        {
+          "uf": "CE"
+        }
+      ],
+      "areas_interesse": [
+        "Cultura",
+        "Edital"
+      ]
+    },
+    "public_url": "https://mapacultural.secult.ce.gov.br/oportunidade/8635/",
+    "full_text": "FONTE: Mapa Cultural CE\nTítulo: EDITAL DE FOMENTO À DEMAIS ÁREAS DA CULTURA NO MUNICÍPIO DE INDEPENDENCIA/CEARÁ (FESTIVAL MULTICULTURAL DE INDEPENDÊNCIA/CE)\nEstado (UF): CE\nTipo: Edital\nInício das inscrições: 2026-12-14\nEncerramento das inscrições: 2026-12-18\nDescrição:\nO objeto deste edital é a seleção de um projeto cultural voltado para o apoio à realização do Festival Multicultural do Município de Independência/CE, devendo o proponente selecionado realizar o festival multicultural mediante a assinatura de Termo de Execução Cultural, com recursos da Lei nº 14.399/2022 (PNAB), da Lei nº 14.90",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "mapas_ce_8635",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de um projeto cultural para a realização do Festival Multicultural do Município de Independência/CE, promovendo a diversidade cultural e valorizando as linguagens artísticas locais com recursos da PNAB.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "diversidade cultural",
+        "festival"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Independência - CE"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Realização do Festival Multicultural no Município de Independência/CE",
+          "Assinatura de Termo de Execução Cultural"
+        ]
+      },
+      "naturezas_aceitas": [
+        "OSC",
+        "Associação Privada",
+        "Fundação Privada",
+        "Pessoa Física",
+        "Empresa"
+      ],
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "obs3_04ca9ec5b8",
+    "source_portal": "Observatório 3º Setor",
+    "attributes": {
+      "nome": "Banco da Amazônia destina R$ 7,5 milhões a projetos de bioeconomia na Amazônia Legal",
+      "patrocinador": "Observatório do 3º Setor (Curadoria)",
+      "locais": [
+        {
+          "abrangencia": "Nacional"
+        }
+      ],
+      "areas_interesse": [
+        "Terceiro Setor / OSCs"
+      ]
+    },
+    "public_url": "https://observatorio3setor.org.br/banco-da-amazonia-destina-r-75-milhoes-a-projetos-de-bioeconomia-na-amazonia-legal/",
+    "full_text": "Banco da Amazônia destina R$ 7,5 milhões a projetos de bioeconomia na Amazônia Legal\nPublicado em: Tue, 24 Nov 2026 19:03:20 +0000\nFonte: Observatório do 3º Setor (https://observatorio3setor.org.br/banco-da-amazonia-destina-r-75-milhoes-a-projetos-de-bioeconomia-na-amazonia-legal/)\n\nBanco da Amazônia destina R$ 7,5 milhões a projetos de bioeconomia na Amazônia Legal - Observatório do 3° Setor Skip to content Menu Pesquisar Notícias Direitos Humanos Educação e Cultura História Inspiração Mundo Política Sociedade Terceiro Setor Eventos Observadores Colunistas Artigos anteriores Podcasts Conexão ",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "obs3_04ca9ec5b8",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "O edital do Banco da Amazônia destina recursos não reembolsáveis para apoiar projetos de bioeconomia nos nove estados da Amazônia Legal, fortalecendo empreendimentos sustentáveis e cadeias produtivas da região.",
+      "temas_principais": [
+        "bioeconomia",
+        "meio ambiente",
+        "desenvolvimento sustentável",
+        "amazônia"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "AC",
+          "AP",
+          "AM",
+          "PA",
+          "RO",
+          "RR",
+          "TO",
+          "MT",
+          "MA"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 300000,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ter matriz sediada em um dos nove estados da Amazônia Legal",
+          "Ter receita bruta anual de até R$ 4,8 milhões em 2025"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Associação",
+        "Cooperativa",
+        "Microempresa",
+        "Empresa de Pequeno Porte",
+        "Startups"
+      ],
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "obs3_35da479efe",
+    "source_portal": "Observatório 3º Setor",
+    "attributes": {
+      "nome": "Funarte lança editais de R$ 1,4 milhão para fotografia e conservação de acervos",
+      "patrocinador": "Observatório do 3º Setor (Curadoria)",
+      "locais": [
+        {
+          "abrangencia": "Nacional"
+        }
+      ],
+      "areas_interesse": [
+        "Terceiro Setor / OSCs"
+      ]
+    },
+    "public_url": "https://observatorio3setor.org.br/funarte-lanca-editais-de-r-14-milhao-para-fotografia-e-conservacao-de-acervos/",
+    "full_text": "Funarte lança editais de R$ 1,4 milhão para fotografia e conservação de acervos\nPublicado em: Mon, 09 Nov 2026 13:08:22 +0000\nFonte: Observatório do 3º Setor (https://observatorio3setor.org.br/funarte-lanca-editais-de-r-14-milhao-para-fotografia-e-conservacao-de-acervos/)\n\nFunarte lança editais de R$ 1,4 milhão para fotografia e conservação de acervos - Observatório do 3° Setor Skip to content Menu Pesquisar Notícias Direitos Humanos Educação e Cultura História Inspiração Mundo Política Sociedade Terceiro Setor Eventos Observadores Colunistas Artigos anteriores Podcasts Conexão 3 Perspectiva O",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "obs3_35da479efe",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "A Funarte lançou chamadas públicas para selecionar propostas de criação artística, fotojornalismo, pesquisa, conservação e preservação fotográfica, totalizando R$ 1,464 milhão em recursos.",
+      "temas_principais": [
+        "cultura",
+        "fotografia",
+        "patrimônio"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1464000,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": []
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Pessoa Jurídica de direito privado de natureza cultural",
+        "Empresário Individual",
+        "Microempreendedor Individual"
+      ],
+      "fonte_dados": "texto_pagina"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19358",
+    "attributes": {
+      "nome": "XVIII SELEÇÃO FUNARTE MARC FERREZ DE FOTOGRAFIA",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-03",
+      "e_central?": false
+    },
+    "public_url": "https://prosas.com.br/editais/19358",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/v7SLJv0aEjhpGcv8xYpRCpwj2HcrelT2l-Q6F8kp6MEIKFJ2Z8Mx2iv8O2gjpKXH/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/115/731/original/Edital_Marc_Ferrez_final.pdf",
+    "full_text": "Ajuda Menu storage PT EN ES Editais Editais Privacidade Funcionalidades Blog Contato Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Termos de Uso Fale com o DPO Para Administradores de editais Para Organizações Públicas Para Proponentes de projetos menu_open Arquivos Complementares Compartilhe esta página Nós usamos cookies e outras tecnologias semelhantes para melhorar a sua experiência em nossos serviços, personalizar publicidade e recomendar conteúdo de seu interesse. Ao utilizar nossos ser",
+    "deep_metadata": {
+      "edital_id": "19358",
+      "resumo_objetivo": "A seleção apoia projetos de criação, difusão e pesquisa na área de fotografia brasileira, estimulando a experimentação artística, a diversidade de olhares, práticas e narrativas fotográficas em diferentes territórios do país.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "fotografia"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 900000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": []
+      },
+      "fonte_dados": "texto_pagina",
+      "drive_pdf_link": "https://drive.google.com/file/d/1GogPrkqaMEo2YvZagJExphK3qI0grYPN/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19697",
+    "attributes": {
+      "nome": "Edital Amabio 002/2026 – Seleção Pública de Projetos de Bioeconomia na Amazônia",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-10",
+      "valor_total": 7500000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19697",
+    "pdf_link": "https://cdn.bancoamazonia.com.br/bancoamazonia/Edital_Amabio_002_2026_VF_7efc56b22e.pdf",
+    "full_text": "Ajuda Edital Amabio 002/2026 – Seleção Pública de Projetos de Bioeconomia na Amazônia © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Termos",
+    "deep_metadata": {
+      "edital_id": "19697",
+      "resumo_objetivo": "O edital busca selecionar e apoiar financeiramente projetos de organizações da bioeconomia na Amazônia Legal voltados ao aprimoramento de produtos e serviços e ampliação do acesso a mercados.",
+      "temas_principais": [
+        "bioeconomia",
+        "meio ambiente",
+        "desenvolvimento comunitário",
+        "empreendedorismo",
+        "ciência e tecnologia"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "AC",
+          "AP",
+          "AM",
+          "MA",
+          "PA",
+          "RO",
+          "RR",
+          "MT",
+          "TO"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 7500000,
+        "exige_contrapartida": false,
+        "valor_total_edital": 7500000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": []
+      },
+      "fonte_dados": "texto_pagina"
+    },
+    "pipeline_status": "COMPLETED",
+    "drive_backfill_attempted": true,
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19850",
+    "attributes": {
+      "nome": "EDITAL DE CHAMAMENTO PÚBLICO DO PROGRAMA DE INCENTIVO À CULTURA - PIC nº 0162/2026  FUNDAÇÃO CATARINENSE DE CULTURA",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-18",
+      "e_central?": false
+    },
+    "public_url": "https://prosas.com.br/editais/19850",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/Av4NYV4YIMGpKKHWilAovOJbBdl7j_BrUA9131eJBnnxmZzVyZcBMAhngbGqed9a/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/146/431/original/EDITAL_PIC.docx.pdf",
+    "full_text": "Ajuda Menu storage PT EN ES Editais Editais Privacidade Funcionalidades Blog Contato Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Termos de Uso Fale com o DPO Para Administradores de editais Para Organizações Públicas Para Proponentes de projetos menu_open Arquivos Complementares Compartilhe esta página Nós usamos cookies e outras tecnologias semelhantes para melhorar a sua experiência em nossos serviços, personalizar publicidade e recomendar conteúdo de seu interesse. Ao utilizar nossos ser",
+    "deep_metadata": {
+      "edital_id": "19850",
+      "resumo_objetivo": "Seleção de projetos culturais para o Programa de Incentivo à Cultura (PIC) da Fundação Catarinense de Cultura, visando promover e estimular a regionalização da produção cultural e artística catarinense no ano de 2027.",
+      "temas_principais": [
+        "cultura",
+        "artes cênicas",
+        "audiovisual",
+        "artes visuais",
+        "música",
+        "literatura",
+        "patrimônio cultural"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 5,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SC"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "órgão ou entidade da administração pública",
+          "sistema s",
+          "câmaras de dirigentes lojistas"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 75000000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovante de residência de no mínimo 5 anos em Santa Catarina",
+          "Pessoa jurídica sediada em Santa Catarina há no mínimo 5 anos",
+          "Comprovação de atuação cultural nos últimos anos",
+          "Apresentação de certidões negativas federais, estaduais e municipais",
+          "Demonstrativo de Atendimento aos Requisitos para Transferências no Estado de Santa Catarina (DART-SC)"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1AceJd1BpWdPQ4Im4gI4XJsLAaZ0hXYFD/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "19901",
+    "attributes": {
+      "nome": "Segundo Edital de 2026 – Lei de Incentivo ao Desporto (LIDE) de Mogi das Cruzes/SP",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-18",
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=19901",
+    "pdf_link": "https://www.mogidascruzes.sp.gov.br/public/site/doc/202611171738146afcad26776c3.pdf",
+    "full_text": "Ajuda Segundo Edital de 2026 – Lei de Incentivo ao Desporto (LIDE) de Mogi das Cruzes/SP © 2026 | Prosas Início Início Plataforma Plataforma Para Empresas Para Organizações Públicas Dados Dados para impacto Central de Editais Banco de Incentivados da Prosas - BIP Portal da Transparência dos Conselhos Portal da Lei Rouanet Portal da Lei do Esporte Programa de Dados Formações Formações Fomento à Cultura (PNAB) Fortalecimento de Conselhos (infância e pessoa idosa) Captação de Recursos Blog Blog Central de Editais Acessar Perfil Prosas Suporte « voltar Início Blog Blog Trabalhe Conosco Contato Ter",
+    "deep_metadata": {
+      "edital_id": "19901",
+      "resumo_objetivo": "Seleção de projetos esportivos e paradesportivos a serem beneficiados com recursos oriundos da Lei de Incentivo ao Desporto – LIDE, mediante destinação ao Fundo Municipal do Esporte – FME por meio de renúncia fiscal (IPTU e ISSQN).",
+      "temas_principais": [
+        "esportes",
+        "paradesporto",
+        "desenvolvimento desportivo",
+        "rendimento",
+        "formação desportiva"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Mogi das Cruzes - SP"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 3000000,
+        "exige_contrapartida": false
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Certidão de Regularidade Municipal Imobiliária (Rol Nominal) da Prefeitura de Mogi das Cruzes",
+          "Certidão Negativa de Débitos do Cadastro de Contribuintes Mobiliários (CCM)",
+          "Indicação de Gestor Técnico com qualificação compatível e CREF quando exigido",
+          "Custos de produção limitados a 10% do valor total (máximo de R$ 30.000,00)"
+        ]
+      },
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1mUUTlh7AW9rhNCmDH5rSP5D9SAhTM7Wy/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20146",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 02/2026 (EDT-4VSI-22026) – 4ª Vara da Comarca de Santa Inês/MA – Seleção de projetos sociais com recursos de prestações pecuniárias, ANPP, transações penais e suspensão condicional do processo",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-23",
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20146",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/64qcuc6k3vb7UPZuTgzt8UUvARBgDx4I2phXpW78bO0RbxvtOPJTf633uzl3UjSq/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/168/866/original/pdf-11-tjma-4vara-santa-ines-edital-02-2026.pdf",
+    "full_text": "Edital de Chamamento Público nº 02/2026 (EDT-4VSI-22026) – 4ª Vara da Comarca de Santa Inês/MA – Seleção de projetos sociais com recursos de prestações pecuniárias, ANPP, transações penais e suspensão condicional do processo « voltar Desenvolvido por Edital de Chamamento Público nº 02/2026 (EDT-4VSI-22026) – 4ª Vara da Comarca de Santa Inês/MA – Seleção de projetos sociais com recursos de prestações pecuniárias, ANPP, transações penais e suspensão condicional do processo Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de",
+    "deep_metadata": {
+      "edital_id": "20146",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de projetos sociais apresentados por entidades públicas e privadas sem fins lucrativos para financiamento de ações de relevância social com recursos de prestações pecuniárias e acordos penais.",
+      "temas_principais": [
+        "cidadania",
+        "educação",
+        "saúde",
+        "assistência social",
+        "segurança pública",
+        "cultura",
+        "esporte",
+        "lazer",
+        "justiça restaurativa",
+        "direitos humanos"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MA"
+        ],
+        "municipios_permitidos": [
+          "Santa Inês - MA",
+          "Bela Vista do Maranhão - MA"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige credenciamento prévio perante a Unidade Gestora da 4ª Vara da Comarca de Santa Inês/MA"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Órgãos e entidades da Administração Pública",
+        "Organizações da Sociedade Civil",
+        "Fundações privadas",
+        "Instituições comunitárias, confessionais ou filantrópicas",
+        "Entidades privadas sem fins lucrativos"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1AlHJOQyvIK83o6N1QoOVWfZSWP7n8c9c/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20176",
+    "attributes": {
+      "nome": "CHAMAMENTO PÚBLICO Nº 01/2026 - Premiação de Carreiros e Artesanato",
+      "e_central?": false
+    },
+    "pipeline_status": "COMPLETED",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/qZ9rLHVNrCOmMeIdzz2YINCMtuhSxK5YK3i4G3L4n3eUNCMob1VMVFXZ2u5UoD0v/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/173/232/original/Edital_01.2026_-_Tapira_-_premiacao.pdf",
+    "full_text": "[\"Não foi possível iniciar sua inscrição - Este edital está aberto apenas para os seguintes perfis de empreendedor: Pessoa jurídica sem fins lucrativos, Grupo informal ou coletivo\"] Menu Editais Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Arquivos Complementares Compartilhe esta página Inscrições encerradas: a UTC Município de Tapira/MG CHAMAMENTO PÚBLICO Nº 01/2026 - Premiação de Carreiros e Artesanato 03/12/2026, 03:00 11/12/2026, 20:00 Edital de Chamamento Público nº 01/2026 INFORMAÇÕES ",
+    "public_url": "https://prosas.com.br/editais/20176",
+    "deep_metadata": {
+      "edital_id": "20176",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Premiação de agentes culturais cadastrados pelo Município de Tapira nos segmentos de carreiros ou artesanato, com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB).",
+      "temas_principais": [
+        "cultura",
+        "artesanato",
+        "patrimônio cultural"
+      ],
+      "prazo_de_inscricao": "2026-12-09",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [
+          "Tapira - MG"
+        ],
+        "natureza_juridica_excluida": [
+          "Pessoa jurídica",
+          "Empresa",
+          "OSC",
+          "Associação"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 800,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exigência de residência em Tapira há pelo menos um ano",
+          "Estar previamente cadastrado no cadastro municipal de carreiros ou de artesanato antes da abertura das inscrições"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1rsYPQzXJuqSXM25ARHrXUW1U1aLkGB4g/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20183",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 012/2026 – Edna Maria de Sousa Xavier Cerqueira (Abençoada) – Premiação de Pontos e Pontões de Cultura de Valença/BA – PNAB / Cultura Viva",
+      "e_central?": true,
+      "data_inicio": "2026-11-30",
+      "data_fim": "2026-12-08",
+      "valor_total": 159745.68
+    },
+    "pipeline_status": "COMPLETED",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/TXMCwalIOrV088wCT92BPS5q6VTb00TgH9Hiw4QG72DeAXYYIN9rrWpvilqQargK/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/170/619/original/pdf-07-valenca-cp-012-2026-pnab-pontos-e-pontoes-diario-oficial.pdf",
+    "full_text": "Edital de Chamamento Público nº 012/2026 – Edna Maria de Sousa Xavier Cerqueira (Abençoada) – Premiação de Pontos e Pontões de Cultura de Valença/BA – PNAB / Cultura Viva « voltar Desenvolvido por Edital de Chamamento Público nº 012/2026 – Edna Maria de Sousa Xavier Cerqueira (Abençoada) – Premiação de Pontos e Pontões de Cultura de Valença/BA – PNAB / Cultura Viva Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 30/11/26 até 08/12/26 Acessar Edital registrado pela Central",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20183",
+    "deep_metadata": {
+      "edital_id": "20183",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Reconhecer e premiar Pontos e Pontões de Cultura de Valença/BA, e entidades e coletivos com perfil de Ponto de Cultura, pela contribuição cultural já realizada na comunidade com recursos da PNAB.",
+      "temas_principais": [
+        "cultura",
+        "cultura viva",
+        "patrimônio cultural",
+        "culturas tradicionais"
+      ],
+      "prazo_de_inscricao": "2026-12-08",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "BA"
+        ],
+        "municipios_permitidos": [
+          "Valença - BA"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "instituições de ensino",
+          "sistema s",
+          "órgãos públicos",
+          "partidos políticos",
+          "MEI",
+          "pessoa física isolada sem coletivo"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 13312.14,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 159745.68
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovar no mínimo 2 anos de atividades culturais na comunidade local",
+          "Obter pontuação mínima de 50 pontos na Etapa de Seleção para pré-certificação"
+        ]
+      },
+      "naturezas_aceitas": [
+        "OSC",
+        "Associação Privada",
+        "Fundação Privada",
+        "Coletivo Cultural sem CNPJ"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1YW3Q3W0gU6aYO2690aTTdHwvjVYO7vBj/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20230",
+    "attributes": {
+      "nome": "Seleção da Corte Momina para o Ciclo Carnavalesco de Fortaleza 2027 (Portaria nº 101/2026 – Regulamento)",
+      "e_central?": true,
+      "data_inicio": "2026-12-01",
+      "data_fim": "2026-12-10",
+      "valor_total": 55000
+    },
+    "pipeline_status": "COMPLETED",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/iIazxENSmgKO2aclFepXiI2c7wVfaE2zCDGhfQl58MLqwytlWKkeTrngG8_BZp3n/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/176/329/original/pdf-02-fortaleza-corte-momina-2027.pdf",
+    "full_text": "Seleção da Corte Momina para o Ciclo Carnavalesco de Fortaleza 2027 (Portaria nº 101/2026 – Regulamento) « voltar Desenvolvido por Seleção da Corte Momina para o Ciclo Carnavalesco de Fortaleza 2027 (Portaria nº 101/2026 – Regulamento) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 01/12/26 até 10/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: editais.codac@secultfor.fortaleza.ce.gov.br Objetivo: Seleção e premiação",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20230",
+    "deep_metadata": {
+      "edital_id": "20230",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção e premiação da Corte Momina do Ciclo Carnavalesco de Fortaleza 2027 nas categorias Rei Momo, Rainha do Carnaval e Princesa do Carnaval.",
+      "temas_principais": [
+        "cultura",
+        "carnaval",
+        "arte"
+      ],
+      "prazo_de_inscricao": "2026-12-10",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Fortaleza - CE"
+        ],
+        "natureza_juridica_excluida": [
+          "Pessoa Jurídica",
+          "OSC",
+          "Empresa"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 55000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 55000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser pessoa física maior de 18 anos",
+          "Residir e domiciar em Fortaleza/CE",
+          "Estar cadastrado como agente individual no Mapa Cultural do Ceará",
+          "Apresentar Certidão de Antecedentes Criminais"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1-M4keZ9ZG_eygbXauxDxhxR70W7EKNOL/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20229",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 001/2026 – Fomento à Execução de Ações Culturais – Seleção de projetos para Termo de Execução Cultural (PNAB) – Réveillon de Itaúna do Sul/PR",
+      "e_central?": true,
+      "data_inicio": "2026-12-04",
+      "data_fim": "2026-12-10",
+      "valor_total": 26665.98
+    },
+    "pipeline_status": "COMPLETED",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/oThNvNMk4VtYLlU8WqL4WzjYB3XeQY_Yvi6yvKYIm8aJH_Ho6HtSZq9ynnlpVKh3/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/176/327/original/pdf-01-itauna-do-sul-cp-001-2026-reveillon-pnab.pdf",
+    "full_text": "Edital de Chamamento Público nº 001/2026 – Fomento à Execução de Ações Culturais – Seleção de projetos para Termo de Execução Cultural (PNAB) – Réveillon de Itaúna do Sul/PR « voltar Desenvolvido por Edital de Chamamento Público nº 001/2026 – Fomento à Execução de Ações Culturais – Seleção de projetos para Termo de Execução Cultural (PNAB) – Réveillon de Itaúna do Sul/PR Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 04/12/26 até 10/12/26 Acessar Edital registrado pela C",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20229",
+    "deep_metadata": {
+      "edital_id": "20229",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de 02 projetos culturais voltados à valorização e difusão da produção musical regional por meio de apresentações gratuitas na programação de Réveillon de Itaúna do Sul-PR, com recursos da PNAB.",
+      "temas_principais": [
+        "cultura",
+        "música",
+        "apresentações artísticas",
+        "patrimônio cultural"
+      ],
+      "prazo_de_inscricao": "2026-12-10",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PR"
+        ],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "pessoa física em nome próprio",
+          "grupos e coletivos informais sem CNPJ"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 26665.98,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 26665.98
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige CNPJ ativo com sede ou atuação cultural comprovada em município da AMUNPAR ou da COMAFEN",
+          "Apresentação de certidão de regularidade dos tributos federais e da dívida ativa da União",
+          "Apresentação de certidões de regularidade fiscal estadual e municipal",
+          "Apresentação de certificado de regularidade do FGTS, quando legalmente exigível",
+          "Apresentação de certidão negativa de débitos trabalhistas"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Microempreendedor Individual (MEI)",
+        "Pessoa jurídica com fins lucrativos",
+        "Pessoa jurídica sem fins lucrativos",
+        "Associação",
+        "Fundação",
+        "Cooperativa"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/105acn3XR6ngmLoqsON2S9ljwd50jokQ2/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20335",
+    "attributes": {
+      "nome": "Chamamento Público nº 012/2026 - Cultura Viva Alagoinhas - Rede Municipal de Pontos e Pontões de Cultura - Premiação de Pontos e Pontões de Cultura (PNAB)",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-12-10",
+      "valor_total": 40000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20335",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/iRr7mdye-U_DvyYFcYg8R1HuoIlisfmWdn5ijIjzd8XKqGzMNL0noOHBZJK0E_hc/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/188/887/original/pdf-08-alagoinhas-ba-chamamento-012-2026-premiacao-pontos-pontoes.pdf",
+    "full_text": "Chamamento Público nº 012/2026 - Cultura Viva Alagoinhas - Rede Municipal de Pontos e Pontões de Cultura - Premiação de Pontos e Pontões de Cultura (PNAB) « voltar Desenvolvido por Chamamento Público nº 012/2026 - Cultura Viva Alagoinhas - Rede Municipal de Pontos e Pontões de Cultura - Premiação de Pontos e Pontões de Cultura (PNAB) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 10/12/26 até 18/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúv",
+    "deep_metadata": {
+      "edital_id": "20335",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Premiação de projetos, iniciativas, atividades ou ações já realizadas por Pontos e Pontões de Cultura de Alagoinhas/BA, no âmbito da Rede Municipal e da Política Nacional de Cultura Viva.",
+      "temas_principais": [
+        "cultura",
+        "culturas populares e tradicionais",
+        "cultura viva"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "BA"
+        ],
+        "municipios_permitidos": [
+          "Alagoinhas - BA"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "instituições de ensino e pesquisa",
+          "sistema s",
+          "partidos políticos",
+          "pessoa física (exceto coletivos informais representados por pessoa física)",
+          "mei"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 10000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 40000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovar no mínimo 2 anos de desenvolvimento de atividades culturais na comunidade local",
+          "Apresentar portfólio ou material de comprovação das atividades culturais",
+          "Não ter recebido Prêmio Cultura Viva há menos de 12 meses"
+        ]
+      },
+      "naturezas_aceitas": [
+        "OSC",
+        "Associação Privada",
+        "Fundação Privada",
+        "Coletivo Informal",
+        "Pessoa Física (representante de coletivo informal)"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1ZZAQUbPYfIUH82aLQpFhPtNFjxTwsUhD/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20308",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 39/2026 - Seleção de Organização da Sociedade Civil para execução integrada do Serviço Municipal de Acolhimento Noturno em Sistema de Pernoite e do Serviço Especializado em Abordagem Social (SEAS) - Itapevi/SP",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-11-17",
+      "valor_total": 1781300,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20308",
+    "pdf_link": "https://chamamentos.itapevi.sp.gov.br/filemanager/files/shares/Edital_CP34-26_AT.pdf",
+    "full_text": "Edital de Chamamento Público nº 39/2026 - Seleção de Organização da Sociedade Civil para execução integrada do Serviço Municipal de Acolhimento Noturno em Sistema de Pernoite e do Serviço Especializado em Abordagem Social (SEAS) - Itapevi/SP « voltar Desenvolvido por Edital de Chamamento Público nº 39/2026 - Seleção de Organização da Sociedade Civil para execução integrada do Serviço Municipal de Acolhimento Noturno em Sistema de Pernoite e do Serviço Especializado em Abordagem Social (SEAS) - Itapevi/SP Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobr",
+    "deep_metadata": {
+      "edital_id": "20308",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de Organização da Sociedade Civil para execução integrada do Serviço Municipal de Acolhimento Noturno em Sistema de Pernoite e do Serviço Especializado em Abordagem Social (SEAS) no Município de Itapevi/SP, por meio de Termo de Colaboração.",
+      "temas_principais": [
+        "assistência social",
+        "população em situação de rua",
+        "direitos humanos"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 1,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Itapevi - SP"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "irregularmente constituída",
+          "estrangeira não autorizada"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 1781300,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 1781300
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": true,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Inscrição da entidade/oferta no CMAS e situação no CNEAS",
+          "Comprovação de experiência prévia efetiva no objeto da parceria ou de natureza semelhante"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Organização da Sociedade Civil",
+        "Associação Privada",
+        "Fundação Privada"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1TRXnEnOP8FgfctaLiUPS1RIrG-ChJuE9/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20334",
+    "attributes": {
+      "nome": "Chamamento Público nº 013/2026 - Cultura Viva Alagoinhas 2026 - Rede Municipal de Pontos de Cultura - Fomento a Projetos Continuados de Pontos de Cultura (PNAB)",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-12-10",
+      "valor_total": 360000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20334",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/Az0GTOixl6Jcgw7wZ_7nXdK1BN6KXdXHka2WpBLCk5Sw_OPrLk20NRxiv_z5SCIB/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/188/884/original/pdf-07-alagoinhas-ba-chamamento-013-2026-cultura-viva-pontos.pdf",
+    "full_text": "Chamamento Público nº 013/2026 - Cultura Viva Alagoinhas 2026 - Rede Municipal de Pontos de Cultura - Fomento a Projetos Continuados de Pontos de Cultura (PNAB) « voltar Desenvolvido por Chamamento Público nº 013/2026 - Cultura Viva Alagoinhas 2026 - Rede Municipal de Pontos de Cultura - Fomento a Projetos Continuados de Pontos de Cultura (PNAB) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 10/12/26 até 18/12/26 Acessar Edital registrado pela Central de Editais. Se tive",
+    "deep_metadata": {
+      "edital_id": "20334",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de projetos de Pontos de Cultura para fomento a projetos continuados que promovam o acesso da população aos bens e serviços culturais nos territórios e comunidades de Alagoinhas/BA.",
+      "temas_principais": [
+        "cultura",
+        "culturas populares e tradicionais",
+        "diversidade cultural",
+        "cidadania cultural"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 3,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "BA"
+        ],
+        "municipios_permitidos": [
+          "Alagoinhas - BA"
+        ],
+        "natureza_juridica_excluida": [
+          "coletivos informais",
+          "pessoas físicas",
+          "Microempreendedores Individuais (MEI)",
+          "instituições privadas com fins lucrativos",
+          "instituições de ensino, pesquisa e desenvolvimento institucional",
+          "Sistema S",
+          "partidos políticos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 90000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 360000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige certificação prévia como Ponto ou Pontão de Cultura no Cadastro Nacional de Pontos e Pontões de Cultura até o encerramento das inscrições",
+          "Comprovação de no mínimo 3 anos de existência e desenvolvimento de atividade cultural",
+          "Apresentação de Plano de Trabalho, Plano de Aplicação de Recursos e Declaração Conjunta"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Entidades privadas sem fins lucrativos"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1761vHF2-tPF5mdx4ultWpJ9QrvHnyob7/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20393",
+    "attributes": {
+      "nome": "Edital de Chamamento Público Fomento Cultural nº 009/2026 – Política Nacional Aldir Blanc – PNAB – Ciclo 02 (Sapé/PB)",
+      "e_central?": true,
+      "data_inicio": "2026-12-10",
+      "data_fim": "2026-12-16",
+      "valor_total": 17000
+    },
+    "pipeline_status": "COMPLETED",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/8bDOL7YUKv6EfJwznswIT15Iz0BsUP3Rh19zkZIxX2wMABPDmkpzDt1tuI5Hggzl/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/196/504/original/pdf-11-sape-pb-fomento-009-2026-pnab.pdf",
+    "full_text": "Edital de Chamamento Público Fomento Cultural nº 009/2026 – Política Nacional Aldir Blanc – PNAB – Ciclo 02 (Sapé/PB) « voltar Desenvolvido por Edital de Chamamento Público Fomento Cultural nº 009/2026 – Política Nacional Aldir Blanc – PNAB – Ciclo 02 (Sapé/PB) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 10/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: O edital fomenta 7 projetos de arte e cultura d",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20393",
+    "deep_metadata": {
+      "edital_id": "20393",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "O edital fomenta projetos de arte e cultura de artistas, fazedores de cultura, produtores, grupos e coletivos de Sapé (PB) com recursos da Política Nacional Aldir Blanc (PNAB), contemplando artesanato e agremiações de Ala Ursa.",
+      "temas_principais": [
+        "cultura",
+        "artesanato",
+        "patrimônio cultural",
+        "arte"
+      ],
+      "prazo_de_inscricao": "2026-12-16",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "PB"
+        ],
+        "municipios_permitidos": [
+          "Sapé - PB"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 17000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 17000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Residir ou ter sede no município de Sapé/PB",
+          "Entrega de inscrição exclusivamente de forma presencial na Secretaria Executiva de Cultura, Esporte e Turismo de Sapé/PB"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Pessoa Jurídica",
+        "MEI",
+        "Entidades Culturais",
+        "Empresas com ou sem fins lucrativos"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1WQhgCrI0PTr_xnkP4KRi-V6MWvSIngYD/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20394",
+    "attributes": {
+      "nome": "Chamamento Público n.º 03/2026 – SECULT – EDITAL DE FOMENTO À MÚSICA: \"VIRADA CULTURAL\" (Sarandi/PR, PNAB Ciclo 2)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/62/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-03-2026-secult-edital-de-fomento-a-musica-virada-cultural.pdf",
+    "full_text": "Chamamento Público n.º 03/2026 – SECULT – EDITAL DE FOMENTO À MÚSICA: \"VIRADA CULTURAL\" (Sarandi/PR, PNAB Ciclo 2) « voltar Desenvolvido por Chamamento Público n.º 03/2026 – SECULT – EDITAL DE FOMENTO À MÚSICA: \"VIRADA CULTURAL\" (Sarandi/PR, PNAB Ciclo 2) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 04/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: fomento.secult@sarandi.pr.gov.br O edital apoia proje",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20394",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20395",
+    "attributes": {
+      "nome": "Chamamento Público n.º 05/2026 – SECULT – EDITAL DE FOMENTO PRINCIPIANTE \"MEU PRIMEIRO PROJETO\" (Sarandi/PR, PNAB Ciclo 2)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/64/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-05-2026-secult-edital-de-fomento-principiante-meu-primeiro-projeto-docx.pdf",
+    "full_text": "Chamamento Público n.º 05/2026 – SECULT – EDITAL DE FOMENTO PRINCIPIANTE \"MEU PRIMEIRO PROJETO\" (Sarandi/PR, PNAB Ciclo 2) « voltar Desenvolvido por Chamamento Público n.º 05/2026 – SECULT – EDITAL DE FOMENTO PRINCIPIANTE \"MEU PRIMEIRO PROJETO\" (Sarandi/PR, PNAB Ciclo 2) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 04/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: fomento.secult@sarandi.pr.gov.br O ed",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20395",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20396",
+    "attributes": {
+      "nome": "Chamamento Público n.º 06/2026 – SECULT – EDITAL DE FOMENTO À DANÇA \"SARANDI EM DANÇA\" (Sarandi/PR, PNAB Ciclo 2)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/80/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-06-2026-secult-edital-de-fomento-a-danca-sarandi-em-danca-docx.pdf",
+    "full_text": "Chamamento Público n.º 06/2026 – SECULT – EDITAL DE FOMENTO À DANÇA \"SARANDI EM DANÇA\" (Sarandi/PR, PNAB Ciclo 2) « voltar Desenvolvido por Chamamento Público n.º 06/2026 – SECULT – EDITAL DE FOMENTO À DANÇA \"SARANDI EM DANÇA\" (Sarandi/PR, PNAB Ciclo 2) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 04/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: fomento.secult@sarandi.pr.gov.br O edital Sarandi em Da",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20396",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20397",
+    "attributes": {
+      "nome": "Chamamento Público n.º 07/2026 – SECULT – EDITAL DE FOMENTO MULTIARTES (Sarandi/PR, PNAB Ciclo 2)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/66/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-07-2026-secult-edital-de-fomento-multiartes-docx.pdf",
+    "full_text": "Chamamento Público n.º 07/2026 – SECULT – EDITAL DE FOMENTO MULTIARTES (Sarandi/PR, PNAB Ciclo 2) « voltar Desenvolvido por Chamamento Público n.º 07/2026 – SECULT – EDITAL DE FOMENTO MULTIARTES (Sarandi/PR, PNAB Ciclo 2) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 04/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: fomento.secult@sarandi.pr.gov.br O edital Multiartes apoia projetos de agentes culturai",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20397",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20398",
+    "attributes": {
+      "nome": "Chamamento Público N.º 08/2026 – SECULT – Edital de Premiação de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/68/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-08-2026-secult-edital-de-premiacao-de-pontos-de-cultura-docx.pdf",
+    "full_text": "Chamamento Público N.º 08/2026 – SECULT – Edital de Premiação de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB) « voltar Desenvolvido por Chamamento Público N.º 08/2026 – SECULT – Edital de Premiação de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 09/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: fomento",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20398",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20399",
+    "attributes": {
+      "nome": "Chamamento Público N.º 09/2026 – SECULT – Edital de Fomento a Projetos Continuados de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB)",
+      "e_central?": true
+    },
+    "pipeline_status": "PENDING_EXTRACTION",
+    "pdf_link": "https://cultura.sarandi.pr.gov.br/files/opportunity/70/resultado-da-analise-tecnica-e-de-merito-habilitacao-e-selecao-de-projetos-chamamento-publico-no-09-2026-secult-edital-de-fomento-a-projetos-continuados-de-pontos-de-cultura-docx.pdf",
+    "full_text": "Chamamento Público N.º 09/2026 – SECULT – Edital de Fomento a Projetos Continuados de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB) « voltar Desenvolvido por Chamamento Público N.º 09/2026 – SECULT – Edital de Fomento a Projetos Continuados de Pontos de Cultura (Sarandi/PR, Política Nacional de Cultura Viva – PNAB) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 09/12/26 até 16/12/26 Acessar Edital registrado pela Central de Editais. Se tiver al",
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20399",
+    "retry_count": 1,
+    "last_error": "fetch failed",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20426",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 005/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos da Lei nº 14.399/2022 (PNAB) – Fomento às Demais Áreas da Cultura (Festival Multicultural de Independência/CE)",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-12-14",
+      "valor_total": 15000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20426",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/rN1hW-HYkNnjuFTlKNc2UtgQq_80ANRSqUOaHwdSZE2HqIwN8VWjqzJEx2i4O3DD/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/201/019/original/pdf-02-independencia-ce-cp-005-2026-festival-multicultural-pnab.pdf",
+    "full_text": "Edital de Chamamento Público nº 005/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos da Lei nº 14.399/2022 (PNAB) – Fomento às Demais Áreas da Cultura (Festival Multicultural de Independência/CE) « voltar Desenvolvido por Edital de Chamamento Público nº 005/2026 – Seleção de projetos para firmar Termo de Execução Cultural com recursos da Lei nº 14.399/2022 (PNAB) – Fomento às Demais Áreas da Cultura (Festival Multicultural de Independência/CE) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais ",
+    "deep_metadata": {
+      "edital_id": "20426",
+      "tipo_oportunidade": "fomento_osc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de projeto cultural para firmar Termo de Execução Cultural com recursos da Lei Aldir Blanc (PNAB) para apoiar a realização do Festival Multicultural de Independência/CE.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "festival multicultural",
+        "tradições populares",
+        "Sertão Central"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "CE"
+        ],
+        "municipios_permitidos": [
+          "Independência - CE"
+        ],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 15000,
+        "exige_contrapartida": true,
+        "moeda": "BRL",
+        "valor_total_edital": 15000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Ser agente cultural residente no município de Independência-CE há pelo menos dois anos",
+          "O proponente não pode exercer apenas funções administrativas e deve exercer função de criação, direção, produção ou gestão artística"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Microempreendedor Individual (MEI)",
+        "Pessoa Jurídica com fins lucrativos",
+        "Pessoa Jurídica sem fins lucrativos",
+        "Coletivo/Grupo sem CNPJ representado por pessoa física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1_nfX4vwRAU9-niHkB8jfm8smsT8sG5C-/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20401",
+    "attributes": {
+      "nome": "Chamamento Público SMDETC nº 06/2026 – Cidade em Ritmo – Viva o Bloco: Fomento, Formação e Incubação Cultural – Blocos de Carnaval",
+      "e_central?": true,
+      "data_inicio": "2026-12-09",
+      "data_fim": "2026-12-18",
+      "valor_total": 200000
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20401",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/HTA8u-heCg365wMoMwied9RHLxdOuuPbC0gts-ms5L_8tmqgvzk13dS44PlCZqQr/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/196/567/original/pdf-19-lagoa-santa-mg-cp-06-2026-viva-o-bloco.pdf",
+    "full_text": "Chamamento Público SMDETC nº 06/2026 – Cidade em Ritmo – Viva o Bloco: Fomento, Formação e Incubação Cultural – Blocos de Carnaval « voltar Desenvolvido por Chamamento Público SMDETC nº 06/2026 – Cidade em Ritmo – Viva o Bloco: Fomento, Formação e Incubação Cultural – Blocos de Carnaval Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 09/12/26 até 18/12/26 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: turismoecultura@lagoa",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20401",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de 12 projetos culturais de blocos de carnaval independentes em Lagoa Santa (MG) para apoio financeiro ao desfile ou apresentação no Carnaval 2027.",
+      "temas_principais": [
+        "cultura",
+        "carnaval",
+        "manifestações populares",
+        "economia criativa"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "MG"
+        ],
+        "municipios_permitidos": [
+          "Lagoa Santa - MG"
+        ],
+        "natureza_juridica_excluida": [
+          "partidos políticos",
+          "órgãos públicos"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 25000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 200000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Exige comprovação de residência da maioria dos integrantes em Lagoa Santa",
+          "Exige comprovação prévia de atuação do bloco conforme a categoria (veterano ou intermediário)",
+          "Proibido acúmulo de inscrições pelo mesmo proponente"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Microempreendedor Individual",
+        "Empresário Individual",
+        "Instituição Cultural (PJ sem fins lucrativos)",
+        "Coletivos Culturais sem CNPJ"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1VyDnqCyx08ZXriruaEoJRULfKJRk24mu/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20451",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 019/2026 – Atendimento a alunos com TEA e deficiência intelectual da rede municipal (Termo de Colaboração, Processo 2691/2026) – Santo Antônio de Posse/SP",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-12-15",
+      "valor_total": 504000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20451",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/A0KQytOkXPiiPj9VdmWsTdtShEXaA0yKn0TGO6IEm67RyPv_Mxf7ozTMqMhuujqo/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/207/351/original/pdf-07-santo-antonio-de-posse-sp-chamamento-019-2026-alunos-tea.pdf",
+    "full_text": "Edital de Chamamento Público nº 019/2026 – Atendimento a alunos com TEA e deficiência intelectual da rede municipal (Termo de Colaboração, Processo 2691/2026) – Santo Antônio de Posse/SP « voltar Desenvolvido por Edital de Chamamento Público nº 019/2026 – Atendimento a alunos com TEA e deficiência intelectual da rede municipal (Termo de Colaboração, Processo 2691/2026) – Santo Antônio de Posse/SP Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Público-Alvo Mídias Complementares 15/12/26 até 18",
+    "deep_metadata": {
+      "edital_id": "20451",
+      "tipo_oportunidade": "chamamento_mrosc",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Chamamento público para seleção de Organização da Sociedade Civil (OSC) visando à celebração de Termo de Colaboração para execução de atendimento educacional especializado a alunos com Transtorno do Espectro Autista (TEA) e deficiência intelectual pervasiva matriculados na rede municipal de ensino de Santo Antônio de Posse/SP.",
+      "temas_principais": [
+        "educação",
+        "educação especial",
+        "inclusão",
+        "saúde"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 2,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "SP"
+        ],
+        "municipios_permitidos": [
+          "Santo Antônio de Posse - SP"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoas físicas"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 504000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 504000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Apresentação de atestado de desempenho anterior compatível com o objeto",
+          "Comprovação de disponibilidade de imóvel apto à execução do objeto"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Organização da Sociedade Civil",
+        "Associação Privada",
+        "Fundação Privada"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1XidaKTPIJJ9JORbmhXfVMkHES_9IoRzI/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20427",
+    "attributes": {
+      "nome": "Edital de Chamamento Público nº 002/2026 – Premiação de Instituição Cultural com recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB (Martins/RN)",
+      "data_fim": "2026-12-18",
+      "data_inicio": "2026-12-11",
+      "valor_total": 10000,
+      "e_central?": true
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20427",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/Ttt95krnYejPfLIgkpjkbJodYJuRq1LKOynYRUU2ICc7tUR_V8pOxT_eaEnniFCd/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/201/028/original/pdf-03-martins-rn-cp-002-2026-premiacao-instituicao-cultural-pnab.pdf",
+    "full_text": "Edital de Chamamento Público nº 002/2026 – Premiação de Instituição Cultural com recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB (Martins/RN) « voltar Desenvolvido por Edital de Chamamento Público nº 002/2026 – Premiação de Instituição Cultural com recursos da Política Nacional Aldir Blanc de Fomento à Cultura – PNAB (Martins/RN) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 11/12/26 até 18/12/26 Acessar Edital registrado pela Central de Editais. S",
+    "deep_metadata": {
+      "edital_id": "20427",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Premiação de instituição cultural sem fins lucrativos que tenha prestado relevante contribuição ao desenvolvimento artístico e cultural do Município de Martins (RN), utilizando recursos da Política Nacional Aldir Blanc (PNAB).",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "patrimônio cultural",
+        "memória"
+      ],
+      "prazo_de_inscricao": "2026-12-18",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": false,
+        "estados_permitidos": [
+          "RN"
+        ],
+        "municipios_permitidos": [
+          "Martins - RN"
+        ],
+        "natureza_juridica_excluida": [
+          "fins lucrativos",
+          "pessoa física"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 10000,
+        "exige_contrapartida": false,
+        "moeda": "BRL",
+        "valor_total_edital": 10000
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Atuação cultural comprovada no Município de Martins há pelo menos 02 anos",
+          "Apresentação de portfólio ou histórico com no mínimo 03 documentos comprobatórios",
+          "Estatuto social e ata de eleição da diretoria em vigor"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Associação civil sem fins lucrativos",
+        "Fundação de direito privado",
+        "Organização da sociedade civil sem fins lucrativos"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1lgPdJoFM9itFl9jxEuMblkAQaLJ15BYZ/view?usp=drivesdk"
+    },
+    "pipeline_status": "COMPLETED",
+    "archived_at": "2026-12-19",
+    "archived_reason": "EXPIRED"
+  },
+  {
+    "id": "20377",
+    "attributes": {
+      "nome": "Edital - Ciclo Carnavalesco de Garanhuns 2027 - Garanhuns Jazz Festival, Carnaval nos Bairros e Bloco das Virgens",
+      "e_central?": false,
+      "data_inicio": "2026-12-15",
+      "data_fim": "2027-01-05"
+    },
+    "public_url": "https://prosas.com.br/editais/20377",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/8i6Xoy75e1aZP-iI_fOGP_XLwGrwuZ0YdvD1wE7kW4wZv7BXRMCnXZOxpi3HIdwC/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/203/691/original/EDITAL_003_2026_CICLO_CARNAVALESCO_DE_GARANHUNS_2027.pdf",
+    "full_text": "Menu Editais Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Arquivos Complementares Mídia Compartilhe esta página Sites Portal da Prefeitura de Garanhuns Vídeos Inscrições a partir de: 15/12/2026 23:00 05/01/2027 20:00 GMT+00 (Horário Universal Coordenado) Secretaria de Cultura - Prefeitura de Garanhuns https://garanhuns.pe.gov.br/editais/public... Edital - Ciclo Carnavalesco de Garanhuns 2027 - Garanhuns Jazz Festival, Carnaval nos Bairros e Bloco das Virgens até Inscreva-se insert_link EDITA",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20377",
+      "tipo_oportunidade": "credenciamento_servico",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de propostas artísticas e culturais para compor a programação do Ciclo Carnavalesco de Garanhuns 2027, incluindo o Garanhuns Jazz Festival, Carnaval nos Bairros e Bloco das Virgens.",
+      "temas_principais": [
+        "cultura",
+        "arte",
+        "carnaval",
+        "música"
+      ],
+      "prazo_de_inscricao": "2027-01-05",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": true,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Comprovação de atuação na atividade artístico-cultural há pelo menos 6 meses"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "Coletivo e Grupo sem personalidade jurídica",
+        "Pessoa Jurídica de direito privado",
+        "Microempreendedor Individual"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1Z_7mWVqkvbCQ6tp2wW0cfl8KRJqrow49/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20244",
+    "attributes": {
+      "nome": "Prêmio Da Raiz à Mesa",
+      "e_central?": false,
+      "data_inicio": "2026-12-14",
+      "data_fim": "2027-02-01"
+    },
+    "public_url": "https://prosas.com.br/editais/20244",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/v3csgRvOuXDJPS9Tux0yRSeVe597GULRwvoAUCXAl-CdZsJNXzfG2kxz8n7lbaLr/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/202/021/original/EDITAL_ASSAI_DA_RAIZ_A_MESA_%282%29.pdf",
+    "full_text": "Menu Editais Para um melhor aproveitamento dos recursos da plataforma, utilize o navegador Google Chrome! Caso queira utiliza-lo, faça o download clicando . aqui Arquivos Complementares Compartilhe esta página Inscrições a partir de: 14/12/2026 21:00 01/02/2027 21:00 GMT+00 (Horário Universal Coordenado) Instituto Feira Preta Prêmio Da Raiz à Mesa até Inscreva-se EDITAL ASSAI DA RAIZ A MESA INFORMAÇÕES INFORMAÇÕES Sobre Editar Ver descrição completa Diminuir Tipos de perfis que podem se inscrever mode_edit O Prêmio Da Raiz à Mesa é realizado pelo Instituto Feira Preta em parceria com o Institu",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20244",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": false,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "O Prêmio Da Raiz à Mesa reconhece, forma e fortalece empreendedoras e empreendedores negros e indígenas da gastronomia de todo o Brasil, concedendo apoio financeiro a negócios formais ou informais.",
+      "temas_principais": [
+        "gastronomia",
+        "empreendedorismo",
+        "diversidade",
+        "povos indigenas",
+        "populacao negra"
+      ],
+      "prazo_de_inscricao": "2027-02-01",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": [
+          "pessoa juridica nao elegivel - edital restrito a pessoa fisica"
+        ]
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": 10000,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Participação exclusiva de pessoa física negra (autodeclarada preta ou parda) ou indígena",
+          "Idade mínima de 18 anos",
+          "Negócio ativo há pelo menos um ano",
+          "Conclusão obrigatória da trilha Da Raiz à Mesa na Academia Assaí",
+          "Envio de vídeo de apresentação de até 2 minutos"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1qoDrM_wFc0kPMziydCYIoJYVw4JA_jJX/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20493",
+    "attributes": {
+      "nome": "Prêmio de Direitos Humanos da União Europeia 2027 – Juntos pela Igualdade e Inclusão através do Esporte (Delegação da União Europeia no Brasil)",
+      "e_central?": true,
+      "data_inicio": "2026-12-10",
+      "data_fim": "2027-03-05"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20493",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/xJH4ke-Vh1bddk81GvTzRXe2eynnRRA96kDOGp0q4O6FVlMKUrT4J8oJTcq78Uew/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/228/712/original/pdf-07-premio-direitos-humanos-uniao-europeia-2027-esporte.pdf",
+    "full_text": "Prêmio de Direitos Humanos da União Europeia 2027 – Juntos pela Igualdade e Inclusão através do Esporte (Delegação da União Europeia no Brasil) « voltar Desenvolvido por Prêmio de Direitos Humanos da União Europeia 2027 – Juntos pela Igualdade e Inclusão através do Esporte (Delegação da União Europeia no Brasil) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 10/12/26 até 05/03/27 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato ",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20493",
+      "tipo_oportunidade": "premio",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": true,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": false,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Reconhecer um projeto em andamento realizado por uma organização da sociedade civil brasileira com foco na promoção da igualdade e da inclusão por meio do esporte.",
+      "temas_principais": [
+        "direitos humanos",
+        "esporte",
+        "igualdade",
+        "inclusão",
+        "mulheres e meninas",
+        "combate ao racismo",
+        "pessoas com deficiência",
+        "juventude"
+      ],
+      "prazo_de_inscricao": "2027-03-05",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": 3,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": null
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Apresentar resumo descritivo em português de no máximo 2 páginas",
+          "Apresentar carta de motivação em português de no máximo 2 páginas",
+          "A pessoa representante da OSC vencedora indicada para a viagem temática deve dominar o inglês ou o francês"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Organização da Sociedade Civil",
+        "OSC"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/11N1ij7gjkNjlqhkD8R8n2Y59XOsfBCS-/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "HARD_NOISE"
+  },
+  {
+    "id": "20498",
+    "attributes": {
+      "nome": "IFRS Campus Canoas – Edital nº 51/2026 – SocialTec (Pré-Incubação de Empreendimentos Sociais)",
+      "e_central?": true,
+      "data_inicio": "2026-12-17",
+      "data_fim": "2027-03-15"
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20498",
+    "pdf_link": "https://objectstorage.sa-saopaulo-1.oraclecloud.com/p/cOBkoEVxgRWT-fjumeVtPvCmATQuHgK5Aogycuz0sA9jKOd1k3JY5rBjv9pLYL_r/n/gr1ojmmb7tst/b/prosas-prod/o/arquivos/arquivos/005/229/758/original/pdf-05-ifrs-canoas-edital-51-2026-socialtec-pre-incubacao.pdf",
+    "full_text": "IFRS Campus Canoas – Edital nº 51/2026 – SocialTec (Pré-Incubação de Empreendimentos Sociais) « voltar Desenvolvido por IFRS Campus Canoas – Edital nº 51/2026 – SocialTec (Pré-Incubação de Empreendimentos Sociais) Compartilhar edital Informações Inscrições de : GMT-03 ( Horário Padrão de Brasília ) Sobre Fonte de financiamento Locais de Atuação Áreas de Atuação Mídias Complementares 17/12/26 até 15/03/27 Acessar Edital registrado pela Central de Editais. Se tiver alguma dúvida, entre em contato com: incubadora@canoas.ifrs.edu.br ver mais Recursos próprios Canoas - RS Ver menos Ver menos E-mail",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20498",
+      "tipo_oportunidade": "outro",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": false,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "Seleção de propostas de empreendedorismo, inovação e criatividade nas áreas social e tecnológica para ingresso na Incubadora Social e Tecnológica (SocialTec) do IFRS Campus Canoas, na modalidade pré-incubação.",
+      "temas_principais": [
+        "inovação",
+        "tecnologia",
+        "empreendedorismo social",
+        "incubação"
+      ],
+      "prazo_de_inscricao": "2027-03-15",
+      "criterios_eliminatorios": {
+        "idade_minima_cnpj_anos": null,
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "natureza_juridica_excluida": []
+      },
+      "financeiro": {
+        "valor_maximo_ou_global_reais": null,
+        "exige_contrapartida": false,
+        "moeda": "BRL"
+      },
+      "burocracia_e_documentos": {
+        "exige_cnd": false,
+        "exige_balanco_patrimonial": false,
+        "exige_cebas": false,
+        "exigencias_especificas_adicionais": [
+          "Responsável pela proposta deve ter no mínimo 18 anos",
+          "Participação obrigatória na formação sobre Empreendedorismo e Modelo de Negócios"
+        ]
+      },
+      "naturezas_aceitas": [
+        "Pessoa Física",
+        "OSC",
+        "Organizações da Sociedade Civil",
+        "Negócios de Impacto Socioambiental (NIS)"
+      ],
+      "fonte_dados": "pdf",
+      "drive_pdf_link": "https://drive.google.com/file/d/1x4gxdx8rp6w4fvzdBThFPG3feZLb5D9W/view?usp=drivesdk"
+    },
+    "archived_at": "2026-12-19",
+    "archived_reason": "HARD_NOISE"
   }
 ]
