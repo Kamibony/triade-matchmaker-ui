@@ -593,41 +593,70 @@ async function transcribeMetaWhatsAppAudio(mediaId: string, fallbackMimeType = '
     const geminiKey = (env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '').trim();
     if (provider !== 'meta' || !apiToken || !geminiKey) return null;
 
-    // 1. Resolve temporary download URL from Meta Graph API
-    const metaInfoRes = await fetch(`${apiUrl}/${encodeURIComponent(mediaId)}`, {
-      headers: { Authorization: `Bearer ${apiToken}` }
+    // 1. Always resolve clean Meta Graph API base (e.g. https://graph.facebook.com/v22.0)
+    // even if WHATSAPP_API_URL includes a phoneNumberId suffix
+    let graphBase = 'https://graph.facebook.com/v22.0';
+    try {
+      const u = new URL(apiUrl || graphBase);
+      const ver = u.pathname.split('/').filter(Boolean).find((seg) => /^v\d+(\.\d+)?$/i.test(seg));
+      graphBase = `${u.origin}/${ver || 'v22.0'}`;
+    } catch {
+      graphBase = 'https://graph.facebook.com/v22.0';
+    }
+
+    const metaInfoRes = await fetch(`${graphBase}/${encodeURIComponent(mediaId)}`, {
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        'User-Agent': 'TriadeMatchmaker/1.0'
+      },
+      signal: AbortSignal.timeout(8000)
     });
-    if (!metaInfoRes.ok) return null;
+    if (!metaInfoRes.ok) {
+      console.warn('[whatsapp-webhook] Meta media info HTTP', metaInfoRes.status);
+      return null;
+    }
     const metaInfo: any = await metaInfoRes.json().catch(() => null);
     const downloadUrl = metaInfo?.url;
     if (!downloadUrl) return null;
 
-    // 2. Download binary audio (limit 10MB)
+    // 2. Download binary audio (Meta CDN requires User-Agent header)
     const audioRes = await fetch(downloadUrl, {
-      headers: { Authorization: `Bearer ${apiToken}` }
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        'User-Agent': 'curl/8.5.0'
+      },
+      signal: AbortSignal.timeout(12000)
     });
-    if (!audioRes.ok) return null;
+    if (!audioRes.ok) {
+      console.warn('[whatsapp-webhook] Meta audio download HTTP', audioRes.status);
+      return null;
+    }
     const buffer = Buffer.from(await audioRes.arrayBuffer());
     if (!buffer.length || buffer.length > 10 * 1024 * 1024) return null;
 
     const cleanMime = String(metaInfo?.mime_type || fallbackMimeType || 'audio/ogg').split(';')[0].trim();
+    const base64Audio = buffer.toString('base64');
 
-    // 3. Transcribe in PT-BR using Gemini 2.5 Flash
+    // 3. Transcribe in PT-BR using Gemini (2.5 Flash with 2.0 Flash fallback)
     const genAI = new GoogleGenerativeAI(geminiKey);
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-    const result = await model.generateContent([
-      {
-        inlineData: {
-          mimeType: cleanMime,
-          data: buffer.toString('base64')
-        }
-      },
+    const promptParts = [
+      { inlineData: { mimeType: cleanMime, data: base64Audio } },
       {
         text: 'Transcreva fielmente este áudio em português do Brasil. Retorne apenas o texto falado, de forma limpa e direta, sem comentários extras.'
       }
-    ]);
-    const transcript = result.response.text().trim();
-    return transcript || null;
+    ];
+
+    for (const modelName of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+      try {
+        const model = genAI.getGenerativeModel({ model: modelName });
+        const result = await model.generateContent(promptParts);
+        const transcript = result.response.text().trim();
+        if (transcript) return transcript;
+      } catch (modelErr: any) {
+        console.warn(`[whatsapp-webhook] Falha transcrição ${modelName}:`, modelErr?.message || modelErr);
+      }
+    }
+    return null;
   } catch (err: any) {
     console.warn('[whatsapp-webhook] Falha ao transcrever áudio Meta:', err?.message || err);
     return null;

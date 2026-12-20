@@ -152,6 +152,12 @@
       </div>
       <div class="flex items-center gap-2">
         <a
+          href="/dossie"
+          class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-xs"
+        >
+          📋 Dossiês (Tier A/B)
+        </a>
+        <a
           href="/diagnostico"
           class="px-3 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-700 text-xs font-semibold text-teal-100 border border-teal-700"
         >
@@ -328,14 +334,24 @@
                 {/if}
               </div>
 
-              <a
-                href={`https://wa.me/${selectedThread.phone.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
-              >
-                Abrir no WhatsApp pessoal →
-              </a>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                {#if selectedThread.completedDiagnostico && selectedThread.cnpj}
+                  <a
+                    href={`/dossie/${selectedThread.cnpj.replace(/\D/g, '')}`}
+                    class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs"
+                  >
+                    📋 Dossiê + Roteiro 15 min
+                  </a>
+                {/if}
+                <a
+                  href={`https://wa.me/${selectedThread.phone.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                >
+                  Abrir no WhatsApp pessoal →
+                </a>
+              </div>
             </div>
           </div>
 

@@ -2,21 +2,10 @@ import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { google } from 'googleapis';
 import type { RequestHandler } from './$types';
-import { calculateMatches } from '../../../lib/matcher';
-import editaisData from '../../../data/editais_prosas.json';
 import { normalizeBrazilPhone, sendWhatsAppText } from '$lib/server/whatsapp-gateway';
 import { checkPartnerBlocklist } from '$lib/server/outbound-blocklist';
-import {
-  DEFAULT_MIN_DEADLINE_DAYS,
-  PORTUGUESE_STOPWORDS,
-  isAudiovisualMismatch,
-  isEditalSuitableForNgos,
-  isEditalWithinDeadlineBuffer,
-  isValidCnpj,
-  normalizeText,
-  resolveEditalUrl,
-  resolveEditalValorBrl
-} from '$lib/edital-filters';
+import { findTopOpenEditaisForOsc } from '$lib/server/diagnostico-matcher';
+import { isValidCnpj } from '$lib/edital-filters';
 import {
   AREAS_ATUACAO_OPTIONS,
   LGPD_CONSENT_VERSION,
@@ -170,107 +159,14 @@ function findTop3OpenEditais(params: {
   necessidade_principal: string;
   porte_orcamento: PorteOrcamento;
 }) {
-  const areaKeywords = params.areas.flatMap((id) => {
-    const found = AREAS_ATUACAO_OPTIONS.find((a) => a.id === id);
-    return found ? [...found.keywords, normalizeText(found.label)] : [normalizeText(id)];
-  });
-
-  const oscProfile: any = {
-    cnpj: params.cnpj,
-    nome: params.nome,
-    uf: params.uf,
-    municipio: params.municipio,
-    natureza_juridica: params.natureza_juridica,
-    cnae_principal: params.cnae_principal,
-    idade_anos: params.idade_anos,
-    foco_atividades: `${areaKeywords.join(' ')} ${params.necessidade_principal} ${params.cnae_principal}`
-  };
-
-  const contextTokens = [
-    ...new Set(
-      normalizeText(`${areaKeywords.join(' ')} ${params.necessidade_principal} ${params.cnae_principal}`)
-        .split(/[\s,.;:()/-]+/)
-        .filter((w) => w.length > 3 && !PORTUGUESE_STOPWORDS.has(w))
-    )
-  ];
-
-  const ranked: Array<{ edital: any; score: number; prazo: string; valor: number | null; nacional: boolean }> = [];
-
-  for (const edital of editaisData as any[]) {
-    if (!isEditalSuitableForNgos(edital)) continue;
-
-    // Unified 21-day BRT deadline check (including full_text header parsing!)
-    const deadlineCheck = isEditalWithinDeadlineBuffer(edital, DEFAULT_MIN_DEADLINE_DAYS);
-    if (!deadlineCheck.valid) continue;
-
-    const matchResult = calculateMatches(edital.deep_metadata, [oscProfile]);
-    if (!matchResult.length || !matchResult[0].eligibility.isEligible) continue;
-
-    if (isAudiovisualMismatch(edital, params.areas, `${params.necessidade_principal} ${params.cnae_principal}`)) {
-      continue;
-    }
-
-    const temasNorm = normalizeText((edital.deep_metadata.temas_principais || []).join(' '));
-    const resumoNorm = normalizeText(`${edital.attributes?.nome || ''} ${edital.deep_metadata.resumo_objetivo || ''}`);
-
-    let themeScore = 0;
-    let themeHits = 0;
-    for (const token of contextTokens) {
-      if (temasNorm.includes(token)) {
-        themeScore += 30;
-        themeHits++;
-      } else if (resumoNorm.includes(token)) {
-        themeScore += 12;
-        themeHits++;
-      }
-    }
-
-    if (contextTokens.length > 0 && themeHits === 0) continue;
-
-    const crit = edital.deep_metadata.criterios_eliminatorios;
-    const hasExplicitGeo =
-      (Array.isArray(crit?.estados_permitidos) && crit.estados_permitidos.length > 0) ||
-      (Array.isArray(crit?.municipios_permitidos) && crit.municipios_permitidos.length > 0);
-    const nacional = Boolean(crit?.abrangencia_nacional) && !hasExplicitGeo;
-
-    const regionalBonus = nacional ? 10 : 30;
-    const deadlineBonus = deadlineCheck.deadlineIso ? 15 : 0;
-
-    // Factor porte_orcamento gently into ranking (smaller orgs prefer smaller/accessible tickets)
-    const valor = resolveEditalValorBrl(edital);
-    let porteBonus = 0;
-    if (valor !== null) {
-      if (params.porte_orcamento === 'ate_100k' && valor <= 300_000) porteBonus = 10;
-      else if (params.porte_orcamento === '100k_500k' && valor >= 50_000 && valor <= 1_500_000) porteBonus = 10;
-      else if ((params.porte_orcamento === '500k_2m' || params.porte_orcamento === 'acima_2m') && valor >= 200_000) {
-        porteBonus = 10;
-      }
-    }
-
-    const score = regionalBonus + deadlineBonus + porteBonus + themeScore;
-
-    ranked.push({
-      edital,
-      score,
-      prazo: deadlineCheck.deadlineIso || 'Fluxo contínuo / verificar edital',
-      valor,
-      nacional
-    });
-  }
-
-  ranked.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    return (b.valor || 0) - (a.valor || 0);
-  });
-
-  return ranked.slice(0, 3).map((item) => ({
-    edital_id: String(item.edital.id),
-    titulo: item.edital.attributes?.nome || String(item.edital.id),
-    resumo: String(item.edital.deep_metadata?.resumo_objetivo || '').slice(0, 220),
+  return findTopOpenEditaisForOsc(params, 3).map((item) => ({
+    edital_id: item.id,
+    titulo: item.titulo,
+    resumo: item.resumo.slice(0, 220),
     prazo: item.prazo,
     valor_maximo_reais: item.valor,
     abrangencia: item.nacional ? 'Nacional' : `Regional (${params.uf || 'UF específica'})`,
-    url: resolveEditalUrl(item.edital)
+    url: item.url
   }));
 }
 

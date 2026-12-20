@@ -17,6 +17,11 @@
     type PorteOrcamento
   } from '../../lib/diagnostico-scoring';
   import { resolveCampaignProfile } from '../../lib/diagnostico-campaign-profiles';
+  import { env as publicEnv } from '$env/dynamic/public';
+
+  const consultantBookingUrl = String(
+    (publicEnv as Record<string, string | undefined>)['PUBLIC_CONSULTANT_BOOKING_URL'] || ''
+  ).trim();
 
   // Organization & URL query state
   let cnpjInput = $state('');
@@ -588,6 +593,16 @@
         </button>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          {#if ev.score >= 80 && consultantBookingUrl}
+            <a
+              href={consultantBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 shadow-sm"
+            >
+              📅 Agendar Reunião Gratuita (15 min • Google Meet)
+            </a>
+          {/if}
           <a
             href={`mailto:${LGPD_PRIVACY_EMAIL}?subject=${encodeURIComponent(`Reunião Virtual — Autodiagnóstico Tríade (${result.razaoSocial} • ${ev.tier} / ${ev.score} pts)`)}&body=${encodeURIComponent(`Olá, equipe da Tríade!\n\nAcabamos de concluir o autodiagnóstico da ${result.razaoSocial} (CNPJ ${result.cnpj}), com índice de prontidão documental ${ev.score}/100 (${ev.tier} — ${ev.tierLabel}), e gostaríamos de agendar uma reunião virtual de 20 minutos para conhecer as oportunidades compatíveis e próximos passos.${socialSuffix ? `\n\n${socialSuffix}` : ''}`)}`}
             class="px-4 py-2.5 rounded-xl border border-teal-700 bg-white text-teal-800 text-sm font-bold hover:bg-teal-50"
