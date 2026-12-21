@@ -537,5 +537,16 @@
     "provider": "meta",
     "messageId": "wamid.HBgMNTUxMjMwMjgzMzMzFQIAERgSNUM4ODdENDQzNTA4MTZEQ0U1AA==",
     "sentAt": "2026-12-18T11:54:58.697Z"
+  },
+  {
+    "ref": "SJC-22",
+    "cnpj": "01372496000197",
+    "nome": "ASSOCIACAO SOCIOEDUCATIVA CIDADE SOCIAL",
+    "phone": "5512982999506",
+    "simAtBrt": "21/12/2026, 11:37:43",
+    "status": "sent",
+    "provider": "meta",
+    "messageId": "wamid.HBgNNTUxMjk4Mjk5OTUwNhUCABEYEkVCMzg0NERDRkJEM0Q1RTAxRgA=",
+    "sentAt": "2026-12-21T19:47:36.506Z"
   }
 ]
