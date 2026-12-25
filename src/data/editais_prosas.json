@@ -1,5 +1,91 @@
 [
   {
+    "id": "20499",
+    "source_portal": "FINEP / Prosas",
+    "attributes": {
+      "nome": "MCTI/FINEP/FNDCT — Mais Inovação Brasil: Tecnologias para Cooperativas de Reciclagem (R$ 50M)",
+      "patrocinador": "MCTI / FINEP / FNDCT",
+      "nome_do_patrocinador": "MCTI / FINEP / FNDCT",
+      "descricao": "Subvenção econômica não reembolsável de R$ 50 milhões (R$ 1M a R$ 5M por projeto, até 36 meses) para empresas brasileiras desenvolverem tecnologias em parceria obrigatória com cooperativas ou associações de catadores cadastradas no Módulo Catadores do SINIR. Linhas: logística/coleta, triagem/processamento/gestão e agregação de valor. Prevê remuneração da cooperativa no orçamento e disponibilização gratuita da solução/equipamento ao final.",
+      "valor_minimo": 1000000,
+      "valor_maximo": 5000000,
+      "data_inicio": "2026-12-21",
+      "data_fim": "2027-03-25",
+      "data_de_inicio": "2026-12-21T00:00:00.000Z",
+      "data_de_encerramento": "2027-03-25T23:59:59.000Z",
+      "prazo": "2027-03-25",
+      "status": "Aberto",
+      "locais": [
+        "Nacional"
+      ],
+      "areas_interesse": [
+        "Meio Ambiente",
+        "Reciclagem",
+        "Economia Circular",
+        "Inovação Tecnológica",
+        "Cooperativismo",
+        "Geração de Renda"
+      ],
+      "areas_de_interesse": [
+        "Meio Ambiente",
+        "Reciclagem",
+        "Economia Circular",
+        "Inovação Tecnológica",
+        "Cooperativismo",
+        "Geração de Renda"
+      ],
+      "elegibilidade": "Empresa brasileira como proponente + parceria obrigatória com cooperativa ou associação de catadores cadastrada no Módulo Catadores do SINIR (Carta de Manifestação de Interesse + remuneração prevista no projeto)."
+    },
+    "public_url": "https://produtos.prosas.com.br/editais/edital?edital_id=20499",
+    "full_text": "SELEÇÃO PÚBLICA MCTI/FINEP/FNDCT Subvenção Econômica à Inovação Mais Inovação Brasil – Tecnologias para Cooperativas de Reciclagem. Orçamento total: R$ 50 milhões (R$ 1M a R$ 5M por projeto, até 36 meses). Inscrições até 25/03/2027. Proponente: empresa brasileira com parceria obrigatória com cooperativa/associação de catadores cadastrada no SINIR (Módulo Catadores). TRL 3 a TRL 8.",
+    "pipeline_status": "COMPLETED",
+    "deep_metadata": {
+      "edital_id": "20499",
+      "tipo_oportunidade": "Subvenção Econômica / Parceria Empresa + Cooperativa/OSC",
+      "aceita_osc_sem_fins_lucrativos": true,
+      "exige_sem_fins_lucrativos": false,
+      "elegivel_brasil": true,
+      "possui_repasse_financeiro": true,
+      "e_fluxo_continuo": false,
+      "resumo_objetivo": "R$ 50 milhões da FINEP (R$ 1M a R$ 5M por projeto, até 25/03/2027) para projetos de inovação em reciclagem desenvolvidos por empresas em parceria obrigatória com cooperativas ou associações de catadores cadastradas no SINIR.",
+      "temas_principais": [
+        "reciclagem",
+        "economia circular",
+        "cooperativas de catadores",
+        "meio ambiente",
+        "inovacao tecnologica",
+        "residuos solidos",
+        "geracao de renda"
+      ],
+      "prazo_de_inscricao": "2027-03-25",
+      "criterios_eliminatorios": {
+        "abrangencia_nacional": true,
+        "estados_permitidos": [],
+        "municipios_permitidos": [],
+        "tempo_minimo_cnpj_anos": 0,
+        "exige_parceria_empresa_cooperativa": true
+      },
+      "financeiro": {
+        "valor_total_edital_reais": 50000000,
+        "valor_minimo_projeto_reais": 1000000,
+        "valor_maximo_projeto_reais": 5000000,
+        "exige_contrapartida": true,
+        "detalhe_contrapartida": "Contrapartida da empresa proponente (2% a 15% conforme porte de receita)."
+      },
+      "burocracia_e_documentos": [
+        "Cadastro da cooperativa/associação no Módulo Catadores do SINIR até o prazo final",
+        "Carta de Manifestação de Interesse da cooperativa parceira",
+        "Proposta técnica TRL 3 a TRL 8 com participação e remuneração da cooperativa"
+      ],
+      "naturezas_aceitas": [
+        "Empresa Brasileira (proponente)",
+        "Cooperativa de Catadores (parceira obrigatória)",
+        "Associação de Catadores / OSC (parceira obrigatória)"
+      ],
+      "fonte_dados": "Prosas Newsletter 24/12/2026 + FINEP"
+    }
+  },
+  {
     "id": "mapas_ce_8645",
     "source_portal": "Mapas Culturais CE",
     "attributes": {
